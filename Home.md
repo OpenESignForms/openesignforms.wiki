@@ -1,1 +1,1 @@
-Welcome to the openesignforms wiki!
+Use the Pages links on the right side for the various wikis we have. Wikis are currently being converted from Google Code, so [those still awaiting a conversion to GitHub's Markdown are here](https://github.com/OpenESignForms/openesignforms/tree/master/wiki).
