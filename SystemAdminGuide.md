@@ -1,5 +1,7 @@
 # System Administrator's Guide for Open eSignForms
 
+![OpenESF logo](http://open.esignforms.com/images/OpenESignFormsLogo.gif)
+
 <table width="100%"><tr>
 <td width="50%">![OpenESF logo](http://open.esignforms.com/images/OpenESignFormsLogo.gif)</td>
 <td width="50%" align="right">![Yozons logo](http://www.yozons.com/images/logoSmall.gif)</td>
@@ -7,17 +9,14 @@
 
 <h1>System Administrator's Guide</h1>
 
-==== How-To Guides ====
-  * [HowToGuides Concepts, Tips & Tricks] (Read first)
-  * [UserGuide User's Guide] (Read first)
-  * *[SystemAdminGuide System Administrator's Guide]* (this guide)
-  * [ProgrammingGuide Point & Click Programming Guide]
-  * [ReportsAndTransactionSetup Reports and Transaction Setup Guide]
-  * [ProgrammingGuide_Integration_API Point & Click Programming Integration API Guide]
-  * [ProgrammingTutorial Point & Click Programming Tutorial]
-
-==== Table of contents ====
-<wiki:toc max_depth="3" />
+### How-To Guides
+  * [Concepts, Tips & Tricks](HowToGuides) (Read first)
+  * [User's Guide](UserGuide) (Read first)
+  * *[System Administrator's Guide](SystemAdminGuide)* (this guide)
+  * [Point & Click Programming Guide](ProgrammingGuide)
+  * [Reports and Transaction Setup Guide](ReportsAndTransactionSetup)
+  * [Point & Click Programming Integration API Guide](ProgrammingGuide_Integration_API)
+  * [Point & Click Programming Tutorial](ProgrammingTutorial)
 
 # Introduction
 
