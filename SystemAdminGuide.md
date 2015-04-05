@@ -1,13 +1,11 @@
-# System Administrator's Guide for Open eSignForms
+![OpenESF logo](http://open.esignforms.com/images/OpenESignFormsLogo.gif)   ![Yozons logo](http://www.yozons.com/images/logoSmall.gif)
 
-![OpenESF logo](http://open.esignforms.com/images/OpenESignFormsLogo.gif)
+# System Administrator's Guide for Open eSignForms
 
 <table width="100%"><tr>
 <td width="50%">![OpenESF logo](http://open.esignforms.com/images/OpenESignFormsLogo.gif)</td>
 <td width="50%" align="right">![Yozons logo](http://www.yozons.com/images/logoSmall.gif)</td>
 </tr></table>
-
-<h1>System Administrator's Guide</h1>
 
 ### How-To Guides
   * [Concepts, Tips & Tricks](HowToGuides) (Read first)
