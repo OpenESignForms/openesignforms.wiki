@@ -3,8 +3,8 @@
 # System Administrator's Guide for Open eSignForms
 
 <table width="100%"><tr>
-<td width="50%">![OpenESF logo](http://open.esignforms.com/images/OpenESignFormsLogo.gif)</td>
-<td width="50%" align="right">![Yozons logo](http://www.yozons.com/images/logoSmall.gif)</td>
+<td width="50%"><a href="http://open.esignforms.com" alt="OpenESF logo"><img src="http://open.esignforms.com/images/OpenESignFormsLogo.gif"/></a></td>
+<td width="50%" align="right"><a href="http://www.yozons.com" alt="Yozons logo"><img src="http://www.yozons.com/images/logoSmall.gif"/></a></td>
 </tr></table>
 
 ### How-To Guides
