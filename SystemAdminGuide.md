@@ -1,8 +1,8 @@
 # System Administrator's Guide for Open eSignForms
 
 <table width="100%"><tr>
-<td width="50%">![http://open.esignforms.com/images/OpenESignFormsLogo.gif](http://open.esignforms.com)</td>
-<td width="50%" align="right">![http://www.yozons.com/images/logoSmall.gif](http://www.yozons.com)</td>
+<td width="50%">![OpenESF logo](http://open.esignforms.com/images/OpenESignFormsLogo.gif)</td>
+<td width="50%" align="right">![Yozons logo](http://www.yozons.com/images/logoSmall.gif)</td>
 </tr></table>
 
 <h1>System Administrator's Guide</h1>
