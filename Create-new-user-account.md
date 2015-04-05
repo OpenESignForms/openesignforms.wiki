@@ -2,8 +2,7 @@
 
 # Introduction
 
-These are the steps to create a new user account. You can see more in the [SystemAdminGuide#Create_a_new_user_account System Administrator Guide].
-
+These are the steps to create a new user account. You can see more in the [System Administrator Guide](SystemAdminGuide#Create_a_new_user_account).
 
 # Details
 
