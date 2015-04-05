@@ -55,13 +55,13 @@ Watch our [How-To Video on YouTube: HTV Users, Groups and Permissions](http://ww
 
 If you have View Details and Update permission for a given record, you can change the groups who have permission to manipulate that record, too. For example, for a given Group record's *List* permission:
 
-http://open.esignforms.com/images/HowToGuidesWiki/groupListPermission.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/groupListPermission.png)
 
 Select one or more groups from the left column (available groups you can choose from -- because you have *List* permission to those groups), and click the *>>* button to move them to the right side, which is the list of Groups that will have the specified permission. 
 
 Of course, you will have to click the *Save* button after your have made your changes.
 
-# Users http://open.esignforms.com/images/HowToGuidesWiki/usersIcon.png
+# Users ![](http://open.esignforms.com/images/HowToGuidesWiki/usersIcon.png)
 
 Click on *Access control->Users* to list and update user records.
 
@@ -168,7 +168,7 @@ If the user does not receive the email in after a normal amount of time, you can
 
 Watch our [How-To Video on YouTube: HTV Password Reset & Add New Users](http://www.youtube.com/watch?v=VnJGjbEwIfI&hd=1).
 
-# Groups http://open.esignforms.com/images/HowToGuidesWiki/groupsIcon.png
+# Groups ![](http://open.esignforms.com/images/HowToGuidesWiki/groupsIcon.png)
 
 Click on *Access control->Groups* to list and update group records.
 
