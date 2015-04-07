@@ -22,7 +22,7 @@ If the new server will be able to reuse the original IP address, you generally h
 
   1. Create the new server using the latest CentOS release. Note the IP address for use in data transfers, as well as root password, to make transfers using `scp` and `rsync` easier. Once the migration is complete, root logins and password-based logins are generally disabled.
   2. You may want to check the new server IP address to ensure it's not on any anti-SPAM lists if you are using a third-party data center.
-  3. Follow the [basic Linux installation instructions](Installation#General_Linux_X64_server_setup_information) for the initial `root` steps, but generally don't limit SSH access until the migration is completed. Note that you will use the same hostname as the original server. You may also want to take this opportunity to use new passwords for the `root` and `esignforms` (your deployment user account).
+  3. Follow the [basic Linux installation instructions](InstallationUsingVaadin7#General_Linux_X64_server_setup_information) for the initial `root` steps, but generally don't limit SSH access until the migration is completed. Note that you will use the same hostname as the original server. You may also want to take this opportunity to use new passwords for the `root` and `esignforms` (your deployment user account).
 
 # Pre-migration configuration for `root` 
 
@@ -99,4 +99,4 @@ While logged in as `root`:
 
   1. Activate the cron scripts: `crontab mycrontab`
   2. Install the init script: ./esignforms install
-  3. Complete any remaining items not done earlier from the [basic Linux installation instructions](Installation#General_Linux_X64_server_setup_information).
+  3. Complete any remaining items not done earlier from the [basic Linux installation instructions](InstallationUsingVaadin7#General_Linux_X64_server_setup_information).
