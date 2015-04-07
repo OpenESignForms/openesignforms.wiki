@@ -16,7 +16,7 @@ Use the Pages links on the right side for the various wikis we have. Wikis are c
   * [Tips for a server migration using CentOS Linux](ServerMigrationForLinux)
   * [How-To Videos on YozonsHTV channel of YouTube](Videos)
   * [Database updates for new releases](Database-Updates-For-New-Releases)
-    * [Describes the DB updates prior to v11.8.9](DdUpdatesPriorToVersion11_8_9)
+    * [Describes the DB updates prior to v11.8.9](DB-Updates-Prior-To-Version-11.8.9-(obsolete))
   * [Email tips including SPF and Sender ID setup to reduce spam-blocking](SPFAndSenderID)
 	  
   * [Open eSignForms user interface changed with the Vaadin 7 port in releaes 13.6.8](OpenESF_UI_Changes_v13_6_8)
