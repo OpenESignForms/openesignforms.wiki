@@ -13,6 +13,7 @@ Use the Pages links on the right side for the various wikis we have. Wikis are c
   * [System Administrator's Guide for Open eSignForms](SystemAdminGuide)
   * [Point & Click Programming Tutorial for Open eSignForms](ProgrammingTutorial)
   * [Point & Click Programming Guide for Open eSignForms](ProgrammingGuide)
+  * [Point & Click Programming Integration API Guide](ProgrammingGuide_Integration_API)
   * [Configuring wkhtmltopdf on Linux](wkhtmltopdf)
   * [Basic installation instructions](InstallationUsingVaadin7)
     * [HOWTO Install Open eSignForms on Amazon EC2 for Free](HowtoInstallOpeneSignFormsonAmazonEC2forFree)
