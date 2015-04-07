@@ -20,7 +20,7 @@ Use the Pages links on the right side for the various wikis we have. Wikis are c
   * [Create a new user account](Create-new-user-account)
   * [Encoding name-value pairs for use in URLs and in HTTP(S) POST bodies](URL-Encoding-Name-Value-Params-for-HTTP-GET-POST)
   * [Tips for adding a new field type](Add-New-Field-Type-to-OpenESF-platform)
-  * [Tips for a server migration using CentOS Linux](ServerMigrationForLinux)
+  * [Tips for a server migration using CentOS Linux](Server-Migration-For-Linux)
   * [How-To Videos on YozonsHTV channel of YouTube](Videos)
   * [Database updates for new releases](Database-Updates-For-New-Releases)
     * [Describes the DB updates prior to v11.8.9](DB-Updates-Prior-To-Version-11.8.9-(obsolete))
