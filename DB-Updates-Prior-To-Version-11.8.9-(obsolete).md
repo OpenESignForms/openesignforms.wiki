@@ -2,7 +2,7 @@
 
 # Introduction
 
-This shows the DB updates we did in earlier releases as they were otherwise not documented in an open manner. 
+This shows the DB updates we did in earlier releases as they were otherwise not documented in an open manner. **This document is obsolete for all new deployments.**
 
 Note that now each release that has DB updates will include a folder/directory in the postgresql/ddl folder. When present, a 'pre' script should be run before 'rundbsetup' is run; a 'post' script should be run after 'rundbsetup' is run to do whatever updates it needs to do; while just an 'update' script can be run without any need for 'rundbsetup' updates.
 
