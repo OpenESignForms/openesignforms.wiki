@@ -18,7 +18,7 @@ Use the Pages links on the right side for the various wikis we have. Wikis are c
   * [Basic installation instructions](InstallationUsingVaadin7)
     * [HOWTO Install Open eSignForms on Amazon EC2 for Free](HowtoInstallOpeneSignFormsonAmazonEC2forFree)
   * [Create a new user account](Create-new-user-account)
-  * [Encoding name-value pairs for use in URLs and in HTTP(S) POST bodies](URLEncodingNameValueParams)
+  * [Encoding name-value pairs for use in URLs and in HTTP(S) POST bodies](URL-Encoding-Name-Value-Params-for-HTTP-GET-POST)
   * [Tips for adding a new field type](Add-New-Field-Type-to-OpenESF-platform)
   * [Tips for a server migration using CentOS Linux](ServerMigrationForLinux)
   * [How-To Videos on YozonsHTV channel of YouTube](Videos)
