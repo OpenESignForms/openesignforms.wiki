@@ -10,7 +10,7 @@ Use the Pages links on the right side for the various wikis we have. Wikis are c
   * [Configuring wkhtmltopdf on Linux](wkhtmltopdf)
   * [Basic installation instructions](InstallationUsingVaadin7)
     * [HOWTO Install Open eSignForms on Amazon EC2 for Free](HowtoInstallOpeneSignFormsonAmazonEC2forFree)
-  * [Create a new user account](CreateNewUserAccount)
+  * [Create a new user account](Create-new-user-account)
   * [Encoding name-value pairs for use in URLs and in HTTP(S) POST bodies](URLEncodingNameValueParams)
   * [Tips for adding a new field type](AddNewFieldTemplateType)
   * [Tips for a server migration using CentOS Linux](ServerMigrationForLinux)
