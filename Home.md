@@ -1,3 +1,9 @@
+<table><tr>
+<td><a href="http://open.esignforms.com" alt="OpenESF logo"><img src="http://open.esignforms.com/images/OpenESignFormsLogo.gif"/></a></td>
+<td>&nbsp; &nbsp; &nbsp; &nbsp; is brought to you by &nbsp; &nbsp; &nbsp; &nbsp;</td>
+<td><a href="http://www.yozons.com" alt="Yozons logo"><img src="http://www.yozons.com/images/logoSmall.gif"/></a></td>
+</tr></table>
+
 Use the Pages links on the right side for the various wikis we have. Wikis are currently being converted from Google Code, so [those still awaiting a conversion to GitHub's Markdown are here](https://github.com/OpenESignForms/openesignforms/tree/master/wiki).
 
 # Table of Contents
