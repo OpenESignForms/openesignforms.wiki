@@ -503,7 +503,7 @@ COMMIT
   * `service dovecot start`
   * `chkconfig dovecot on`
   * Here is a sample init script for auto-starting/stopping the application on boot and shutdown (so you can use `service esignforms start` and `service esignforms stop` for example). The latest Red Hat and CentOS has programs named `start` and `stop` so our start/stop scripts are often renamed to `yostart` and `yostop` along with similar changes in their contents in the `bin` subdirectory:
-{{{
+```
 #!/bin/bash
 #
 # Copyright (c) 2012 Yozons Inc.  All rights reserved worldwide.
@@ -577,46 +577,39 @@ case "$1" in
                 RETVAL=1
 esac
 exit $RETVAL
-}}}
+```
 
-=== IPv6 use ===
+### IPv6 use 
 
 We have no IPv6 expertise yet, but you may consider the following changes if you do not want IPv6 connections on your server if IPv6 is otherwise configured. The application has no specific knowledge of IPv6.
 
   * Add to `/etc/sysctl.conf`:
-{{{
+```
 net.ipv6.conf.all.disable_ipv6 = 1
 net.ipv6.conf.default.disable_ipv6 = 1
-}}}
+```
   * For a running system:
-{{{
+```
 sysctl -w net.ipv6.conf.all.disable_ipv6=1
 sysctl -w net.ipv6.conf.default.disable_ipv6=1
-}}}
+```
   * Change `/etc/sysconfig/network`:
-{{{
-NETWORKING_IPV6=no
-}}}
-
+`NETWORKING_IPV6=no`
   * You may want to turn it off for Postfix, too, in /etc/postfix/main.cf:
-{{{
-inet_protocols=ipv4
-}}}
+`inet_protocols=ipv4`
 
-=== Other considerations ===
+### Other considerations
 
 If your installation reports errors like the following:
-{{{
+```
 su: PAM adding faulty module: /lib64/security/pam_fprintd.so
 su: PAM unable to dlopen(/lib64/security/pam_fprintd.so): /lib64/security/pam_fprintd.so: cannot open shared object file: No such file or directory
-}}}
+```
 
 You may want to run the command to suppress them: 
-{{{
-authconfig --disablefingerprint --update
-}}}
+`authconfig --disablefingerprint --update`
 
-= Upgrading to new releases =
+# Upgrading to new releases
 
 In general, all new release need the following pattern of updates from the release code to the corresponding deployment location.
 
