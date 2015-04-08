@@ -278,73 +278,69 @@ Click on a field to change its configuration:
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/fieldEditorGeneral.png)
 
-**_(WIKI PORT OF THIS DOCUMENT RESUME HERE)_**
-
 By default, new fields are given the **General** type, meaning they are standard text input fields:
-  * *[HowToGuides#EsfNames_and_PathNames EsfName]* specifies the field's name, which must be unique in the document.
-  * Use the *Set from library* drop down to select any pre-defined fields from the library. Note that using this will update all fields on the form.
-  * Use the *Type* drop down to choose the correct type for this field:
-    * *General* is a text input field for entering a single value, like a name.
-    * *Checkbox* is a traditional checkbox field, either checked or not.
-    * *Credit card #* is a text input field that expects a legal credit card number. This type currently supports Visa, MasterCard, American Express, Discover numbers.
-    * *Date* is a text input field that includes a calendar selector or lets the user enter the date directly.
-    * *Date+time* is a text input field that includes a calendar selector or lets the user enter the date directly, followed by drop downs to select the hour, minute, seconds and timezone.
-    * *Decimal* is a text input field that expects a valid decimal number, like 123.4. It differs from the Money type only in that it doesn't show a currency symbol.
-    * *Drop down list* lets you choose a drop down list defined in your library so that parties can select a valid value from the list.
-    * *Email address* is a text input field that expects a valid email address.
-    * *File confirm click* is a special way to select a file from the document or library that will track whether parties have clicked on the link to view/download it if the field is required for the party. You can also set this field to another File EsfName at runtime if the required file is not known when configured. For a given party, you may use one of the "Blank" condition checks to see if an optional file confirm click field has been clicked or not.
-    * *File upload* is a special field that allows files to be attached (or removed) when in edit mode, or listed and viewed when in display mode. When assigned to a party, that party will be able to upload/remove files. You can specify a *Limit # files* value to restrict the number of files that can be uploaded. All parties are required, by default, to click on these files before continuing. (See the custom logic action [#Change_File_field_access_action Change File field access] to change this behavior for parties who are not uploading if you'd like to block their ability to view/download, or to make it optional that they view/download the files.) The value of this field is the number of files uploaded so you can use a standard number-based comparison to check how many files have been uploaded.
-    * *HTML editor* puts a CKEditor field in your document, allowing the party to enter rich text, or paste from Word, etc. We recommend you only provide this feature to parties who are part of your company.
-    * *Integer* is a text field that expects an integer/counting number value, such as -5 or 20. Decimal points are not allowed. This type also supposed an *Extra options* value to specify whether to show normal integers like 1, 2, 3, or to show the value as an ordinal number, like 1st, 2nd, 3rd.
-    * *Money* is a text input field that expects a valid amount of money to be entered, like 15.25 or $20. It differs from the Decimal type in that it displays a currency symbol rather than just the number.
-    * *Phone* is a text input field that expects a valid phone number. You can specify what the default country is for phone number so it can be properly interpreted and formatted.
-    * *Radio button* is a traditional radio button that is typically defined with other values and are put in a group so that only one of the radio buttons in the group can be selected at a time.
-    * *Radio button group* is a non-visual field type that actually holds the value of the selected radio button defined as part of the group.
-    * *Signature* is a text field stylized for the purpose of having the party type their name to indicate they are signing. It will also trigger the additional of the electronic signature process record for the party who signs.
-    * *SignatureDate* is a non-entry field associated with a Signature field by having the same name as the Signature field, but with "Date" added. So if you define a signature field as "CustomerSignature" you can have a date field added and automatically assigned with the actual signing date by defining a SignatureDate field named "CustomerSignatureDate" ("CustomerSignature" with "Date" added at the end).
-    * *SSN* is a text field suitable for the entry of US-based social security numbers. It can also be used to format as an employer identification number (EIN).
-    * *Text area* is a multi-line text field that allows for greater input by a user. It is generally used to enter plain text comments, additional contract terms, descriptions, free form mailing addresses, etc.
-    * *Zip code* is a text field suitable for the entry of US-based zip codes, either 5 or 9 digits.
-  * Use the *Align* drop down to change the alignment of the field. "Inherit" is commoly used.
-  * Check the *Required* checkbox if the field is required.
-  * Click the *Security options* list to add special options such as whether the field should support "Auto complete" or not (meaning that if the user has entered similar data elsewhere, the browser will offer up alternative choices, and if not checked, the browser will not offer suggestions); "Mask in data snapshot" is for sensitive data that you may store in your forms, but if the data is exported it must be masked; and "Copy value on tran clone" specifying whether this field's value can be copied if a new transaction is created from an existing transaction (for example, signature fields generally should not be copied since the new transaction should not assume they have typed to sign).
-  * Enter the *Minimum length* this field may have in number of characters.
-  * Enter the *Maximum length* this may have in number of characters.
-  * Enter the *Width* and *Units* to specify how big the field should be. If your fields are defined in a table column, you may want to choose 100% to have it fill the available space. Or choose "Auto" in the Units (Width value is hidden) to have the field sized according to its natural size, which is useful for fields like checkboxes, drop downs, radio buttons, etc.
-  * Check the *Resize display* field if you want the field to display in its natural size when in view/display mode (not in input/edit mode).
-  * Check *Top*, *Bottom*, *Left* and/or *Right* to include borders around the field.
-  * The *Initial value* specifies a fixed value or a field specification, like `${transaction:firstName}`, which is used to set the field's initial value when the transaction is started. Furthermore, the system will attempt to set the value again whenever a party retrieves a document and no value has yet been set so you can set it to a value from a prior document or even the current document. You generally cannot reference other fields in the document (since the order they are initialized is not defined), but you can set it to values posted when the transaction was started by an external process or a document field from a prior document or the current document when you know it's reference value is set. If the initial value field specification cannot be found and the *Display if empty value* option is enabled, then the field will be left blank rather than set to the missing field name.
-  * The *Display if empty value* specifies a fixed value or a field specification, which is displayed for this field when the value is blank (null, spaces, empty string, etc.) To activate this, you need to check the box to its left.
-  * The *Auto POST* checkbox allows you to submit all data on the form to the server when it's value changes. This is generally only done when linking two drop boxes such that the second drop box list is set dynamically based on the value of the first drop down list.
-  * The *Dynamic drop down list name spec* appears for drop down list fields so that the actual drop down list used can be based on the value of other fields.
-  * The *User tooltip* allows you to enter a tooltip that will display when the party hovers the mouse over the field on the document.
-  * The *Input prompt* allows you to set a short tip that will appear inside the field when it's in input mode. Once any data is entered into the field, the input prompt will disappear. It is often used for a simple tip (and it is not recommended to be used in place of a label), such as put 'mm/dd/yyyy' in a date selection field, for example, or '(999) 555-5555' for a phone field, etc. Note that field has no value set until something is entered into the field and the input prompt disappears.
-  * The *Input format* specifies the expected format for input into the field.
-  * The *Display format* specifies the format to use when displaying the field (not in input/edit mode).
+  * **[EsfName](HowToGuides#EsfNames_and_PathNames)** specifies the field's name, which must be unique in the document.
+  * Use the **Set from library** drop down to select any pre-defined fields from the library. Note that using this will update all fields on the form.
+  * Use the **Type** drop down to choose the correct type for this field:
+    * **General** is a text input field for entering a single value, like a name.
+    * **Checkbox** is a traditional checkbox field, either checked or not.
+    * **Credit card #** is a text input field that expects a legal credit card number. This type currently supports Visa, MasterCard, American Express, Discover numbers.
+    * **Date** is a text input field that includes a calendar selector or lets the user enter the date directly.
+    * **Date+time** is a text input field that includes a calendar selector or lets the user enter the date directly, followed by drop downs to select the hour, minute, seconds and timezone.
+    * **Decimal** is a text input field that expects a valid decimal number, like 123.4. It differs from the Money type only in that it doesn't show a currency symbol.
+    * **Drop down list** lets you choose a drop down list defined in your library so that parties can select a valid value from the list.
+    * **Email address** is a text input field that expects a valid email address.
+    * **File confirm click** is a special way to select a file from the document or library that will track whether parties have clicked on the link to view/download it if the field is required for the party. You can also set this field to another File EsfName at runtime if the required file is not known when configured. For a given party, you may use one of the "Blank" condition checks to see if an optional file confirm click field has been clicked or not.
+    * **File upload** is a special field that allows files to be attached (or removed) when in edit mode, or listed and viewed when in display mode. When assigned to a party, that party will be able to upload/remove files. You can specify a **Limit # files** value to restrict the number of files that can be uploaded. All parties are required, by default, to click on these files before continuing. (See the custom logic action [Change File field access](#Change_File_field_access_action) to change this behavior for parties who are not uploading if you'd like to block their ability to view/download, or to make it optional that they view/download the files.) The value of this field is the number of files uploaded so you can use a standard number-based comparison to check how many files have been uploaded.
+    * **HTML editor** puts a CKEditor field in your document, allowing the party to enter rich text, or paste from Word, etc. We recommend you only provide this feature to parties who are part of your company.
+    * **Integer** is a text field that expects an integer/counting number value, such as -5 or 20. Decimal points are not allowed. This type also supposed an **Extra options** value to specify whether to show normal integers like 1, 2, 3, or to show the value as an ordinal number, like 1st, 2nd, 3rd.
+    * **Money** is a text input field that expects a valid amount of money to be entered, like 15.25 or $20. It differs from the Decimal type in that it displays a currency symbol rather than just the number.
+    * **Phone** is a text input field that expects a valid phone number. You can specify what the default country is for phone number so it can be properly interpreted and formatted.
+    * **Radio button** is a traditional radio button that is typically defined with other values and are put in a group so that only one of the radio buttons in the group can be selected at a time.
+    * **Radio button group** is a non-visual field type that actually holds the value of the selected radio button defined as part of the group.
+    * **Signature** is a text field stylized for the purpose of having the party type their name to indicate they are signing. It will also trigger the additional of the electronic signature process record for the party who signs.
+    * **SignatureDate** is a non-entry field associated with a Signature field by having the same name as the Signature field, but with "Date" added. So if you define a signature field as "CustomerSignature" you can have a date field added and automatically assigned with the actual signing date by defining a SignatureDate field named "CustomerSignatureDate" ("CustomerSignature" with "Date" added at the end).
+    * **SSN** is a text field suitable for the entry of US-based social security numbers. It can also be used to format as an employer identification number (EIN).
+    * **Text area** is a multi-line text field that allows for greater input by a user. It is generally used to enter plain text comments, additional contract terms, descriptions, free form mailing addresses, etc.
+    * **Zip code** is a text field suitable for the entry of US-based zip codes, either 5 or 9 digits.
+  * Use the **Align** drop down to change the alignment of the field. "Inherit" is commonly used.
+  * Check the **Required** checkbox if the field is required.
+  * Click the **Security options** list to add special options such as whether the field should support "Auto complete" or not (meaning that if the user has entered similar data elsewhere, the browser will offer up alternative choices, and if not checked, the browser will not offer suggestions); "Mask in data snapshot" is for sensitive data that you may store in your forms, but if the data is exported it must be masked; and "Copy value on tran clone" specifying whether this field's value can be copied if a new transaction is created from an existing transaction (for example, signature fields generally should not be copied since the new transaction should not assume they have typed to sign).
+  * Enter the **Minimum length** this field may have in number of characters.
+  * Enter the **Maximum length** this may have in number of characters.
+  * Enter the **Width** and **Units** to specify how big the field should be. If your fields are defined in a table column, you may want to choose 100% to have it fill the available space. Or choose "Auto" in the Units (Width value is hidden) to have the field sized according to its natural size, which is useful for fields like checkboxes, drop downs, radio buttons, etc.
+  * Check the **Resize display** field if you want the field to display in its natural size when in view/display mode (not in input/edit mode).
+  * Check **Top**, **Bottom**, **Left** and/or **Right** to include borders around the field.
+  * The **Initial value** specifies a fixed value or a field specification, like `${transaction:firstName}`, which is used to set the field's initial value when the transaction is started. Furthermore, the system will attempt to set the value again whenever a party retrieves a document and no value has yet been set so you can set it to a value from a prior document or even the current document. You generally cannot reference other fields in the document (since the order they are initialized is not defined), but you can set it to values posted when the transaction was started by an external process or a document field from a prior document or the current document when you know it's reference value is set. If the initial value field specification cannot be found and the *Display if empty value* option is enabled, then the field will be left blank rather than set to the missing field name.
+  * The **Display if empty value** specifies a fixed value or a field specification, which is displayed for this field when the value is blank (null, spaces, empty string, etc.) To activate this, you need to check the box to its left.
+  * The **Auto POST** checkbox allows you to submit all data on the form to the server when it's value changes. This is generally only done when linking two drop boxes such that the second drop box list is set dynamically based on the value of the first drop down list.
+  * The **Dynamic drop down list name spec** appears for drop down list fields so that the actual drop down list used can be based on the value of other fields.
+  * The **User tooltip** allows you to enter a tooltip that will display when the party hovers the mouse over the field on the document.
+  * The **Input prompt** allows you to set a short tip that will appear inside the field when it's in input mode. Once any data is entered into the field, the input prompt will disappear. It is often used for a simple tip (and it is not recommended to be used in place of a label), such as put 'mm/dd/yyyy' in a date selection field, for example, or '(999) 555-5555' for a phone field, etc. Note that field has no value set until something is entered into the field and the input prompt disappears.
+  * The **Input format** specifies the expected format for input into the field.
+  * The **Display format** specifies the format to use when displaying the field (not in input/edit mode).
 
 Each field can also be displayed with its label, automatically. By defining the label that goes with the field, when there is a data validation error, the field and label can be highlighted to help the party know what is wrong.  We recommend laying out your forms with the label in the "Above left" position to create a professional, consistent look that is clear to your users (although for checkbox and radio buttons, we recommend "Right").
 
-  * Select the *Label position* to use when allowing the label to be automatically shown with the field.  Select "None" to prevent the label from automatically appearing with the field. We recommend you do put the label somewhere nearby, though, using the syntax `${label:fieldName}`.
-  * Check *Show input only* if the label should only be shown when the field is open for input (edit mode). This is mostly useful for a field inside a paragraph of text where the label is useful as a field prompt, but once populated the label no longer is necessary.
-  * For *Label to show* enter the value to show as the field's label.
-  * Choose the *Separator* drop down to define the separation of the label and the field as "None" (no separator), "Colon :" (put a colon and space between), or "Space" (put a space between).
-  * Choose the *Size* of the label as "Small" (use a smaller font, which is typical when using a label position of "Above Left") or "Normal" (use the same font size for the label).
+  * Select the **Label position** to use when allowing the label to be automatically shown with the field.  Select "None" to prevent the label from automatically appearing with the field. We recommend you do put the label somewhere nearby, though, using the syntax `${label:fieldName}`.
+  * Check **Show input only** if the label should only be shown when the field is open for input (edit mode). This is mostly useful for a field inside a paragraph of text where the label is useful as a field prompt, but once populated the label no longer is necessary.
+  * For **Label to show** enter the value to show as the field's label.
+  * Choose the **Separator** drop down to define the separation of the label and the field as "None" (no separator), "Colon :" (put a colon and space between), or "Space" (put a space between).
+  * Choose the **Size** of the label as "Small" (use a smaller font, which is typical when using a label position of "Above Left") or "Normal" (use the same font size for the label).
 
-Click the *Ok* button to save your changes to the field template.
+Click the **Ok** button to save your changes to the field template.
 
-Click the *Cancel* button to discard the changes made to the field template.
+Click the **Cancel** button to discard the changes made to the field template.
 
-Click the *Create new like* button to create a new field like this one. Note that you will want to update your document to reference the new field using `${ }` notation.
+Click the **Create new like** button to create a new field like this one. Note that you will want to update your document to reference the new field using `${ }` notation.
 
-Click the *Delete* button to delete the field. Note that you must also remove the associated `${ }` specification in the document because when you save the document page, all undefined fields will be re-created as a General type field.
+Click the **Delete** button to delete the field. Note that you must also remove the associated `${ }` specification in the document because when you save the document page, all undefined fields will be re-created as a General type field.
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
-
-=== Parties to document ===
+### Parties to document
 
 On the right side is the *Parties* tab and list of parties who work on this document:
 
-http://open.esignforms.com/images/HowToGuidesWiki/partyInDocumentList.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/partyInDocumentList.png)
 
 This shows all parties defined in the document. You only need to define parties who are expected to fill out portions of the document.  You do not need to specify any parties who will only view the document.  You can drag to reorder the parties listed so that they appear in the expected order that the document will be completed.
 
@@ -352,87 +348,82 @@ Use the special party ESF_reports_template to define special access for updating
 
 Click on a party to change its configuration:
 
-http://open.esignforms.com/images/HowToGuidesWiki/partyEditor.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/partyEditor.png)
 
-  * *[HowToGuides#EsfNames_and_PathNames EsfName]* is the unique name of a party to this document who is expected to enter data or sign.
-  * Choose from the *Set name from library* drop down to select a pre-defined party in your library. This only changes the EsfName and Display name fields, but keeps them consistent across your documents. Consistent names will make it easier to configure packages when you add multiple documents in.
-  * The *Display name* is the name of this party when displayed on a document or otherwise describing the party's step or role.
-  * Select fields from *Fields party can view* and click the *>>* button to convert them into *Fields party can update*.  The fields listed on the right side are the fields the party will be allowed to type into.  Use the *<<* button to remove the selected fields from the update column if the party should not be allowed to update them.
-  * Select fields from *Required fields party can update* and click the *>>* button to make those fields defined with the *Required* checkbox optional for this party. Often a required field may not be known by an early party (like the person who starts the transaction and then sends it along for processing by another party), so while the field truly is required, it may be considered optional for another party.  Use the *<<* button to remove the optional nature of that field for the party so it's required as defined in the field template.
+  * **[EsfName](HowToGuides#EsfNames_and_PathNames)** is the unique name of a party to this document who is expected to enter data or sign.
+  * Choose from the **Set name from library** drop down to select a pre-defined party in your library. This only changes the EsfName and Display name fields, but keeps them consistent across your documents. Consistent names will make it easier to configure packages when you add multiple documents in.
+  * The **Display name** is the name of this party when displayed on a document or otherwise describing the party's step or role.
+  * Select fields from **Fields party can view** and click the **>>** button to convert them into **Fields party can update**.  The fields listed on the right side are the fields the party will be allowed to type into.  Use the **<<** button to remove the selected fields from the update column if the party should not be allowed to update them.
+  * Select fields from **Required fields party can update** and click the **>>** button to make those fields defined with the **Required** checkbox optional for this party. Often a required field may not be known by an early party (like the person who starts the transaction and then sends it along for processing by another party), so while the field truly is required, it may be considered optional for another party.  Use the **<<** button to remove the optional nature of that field for the party so it's required as defined in the field template.
 
-Click the *Ok* button to save your changes to the party.
+Click the **Ok** button to save your changes to the party.
 
-Click the *Cancel* button to discard the changes made to the party.
+Click the **Cancel** button to discard the changes made to the party.
 
-Click the *Create new like* button to create a new party like this one.
+Click the **Create new like** button to create a new party like this one.
 
-Click the *Delete* button to delete the party. 
+Click the **Delete** button to delete the party. 
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+### Files linked in document
 
-=== Files linked in document ===
+On the right side is the **Files** tab and list of files linked to in this document:
 
-On the right side is the *Files* tab and list of files linked to in this document:
-
-http://open.esignforms.com/images/HowToGuidesWiki/fileInDocumentList.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/fileInDocumentList.png)
 
 This shows all files defined in the document. For files like HR policies that will likely appear in more than one document, we recommend you define those in the library. But many files are tied specifically to a single document, and this is the place to add those files.
 
 Click on a file to change its configuration:
 
-http://open.esignforms.com/images/HowToGuidesWiki/fileEditor.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/fileEditor.png)
 
-  * *[HowToGuides#EsfNames_and_PathNames EsfName]* is the unique name of an file in this document.
-  * *Display name* is the auto-generated text shown in the link to this file.
-  * *Description* is a short description of the file.
-  * *Comments* is any other information you want to maintain about the file.
+  * **[EsfName](HowToGuides#EsfNames_and_PathNames)** is the unique name of an file in this document.
+  * **Display name** is the auto-generated text shown in the link to this file.
+  * **Description** is a short description of the file.
+  * **Comments** is any other information you want to maintain about the file.
   
-If the file has already been specified, click the *Replace file...* button to select a different file to use. When you first create a new file, use the *Set file* button to select the file to upload.
+If the file has already been specified, click the **Replace file...** button to select a different file to use. When you first create a new file, use the **Set file** button to select the file to upload.
 
-Click on the *File link (view/download)* link to download the file.
+Click on the **File link (view/download)** link to download the file.
 
-Click the *Ok* button to save your changes to the file.
+Click the **Ok** button to save your changes to the file.
 
-Click the *Cancel* button to discard the changes made to the file.
+Click the **Cancel** button to discard the changes made to the file.
 
-Click the *Delete* button to delete the file. 
+Click the **Delete** button to delete the file. 
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+### Images in document
 
-=== Images in document ===
+On the right side is the **Images** tab and list of images that are used only in this document:
 
-On the right side is the *Images* tab and list of images that are used only in this document:
-
-http://open.esignforms.com/images/HowToGuidesWiki/imageInDocumentList.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/imageInDocumentList.png)
 
 This shows all images defined in the document. For images like logos that will likely appear in more than one document, we recommend you define those in the library. But some images are tied specifically to a single document, and this is the place to add those images.
 
 Click on an image to change its configuration:
 
-http://open.esignforms.com/images/HowToGuidesWiki/imageEditor.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/imageEditor.png)
 
-  * *[HowToGuides#EsfNames_and_PathNames EsfName]* is the unique name of an image in this document.
-  * Check *Embed image in HTML* to include the image data directly in the HTML web page using a 'data URI'.  If not checked, the image will be served using a separate link/URL and request. Normally, this should not be checked, but it may be desirable when using image field overlays so the base document image is included in digitally signed HTML.
-  * *Description* is a short description of the image.
-  * *Comments* is any other information you want to maintain about the image.
+  * **[EsfName](HowToGuides#EsfNames_and_PathNames)** is the unique name of an image in this document.
+  * Check **Embed image in HTML** to include the image data directly in the HTML web page using a 'data URI'.  If not checked, the image will be served using a separate link/URL and request. Normally, this should not be checked, but it may be desirable when using image field overlays so the base document image is included in digitally signed HTML.
+  * **Description** is a short description of the image.
+  * **Comments** is any other information you want to maintain about the image.
   
-If the image has already been specified, click the *Replace image file* button to select a different image to use. When you first create a new image, use the *Set image file* button to select the image to upload.
+If the image has already been specified, click the **Replace image file** button to select a different image to use. When you first create a new image, use the **Set image file** button to select the image to upload.
 
-Click on the *View full image* link to display the image "as is".
+Click on the **View full image** link to display the image "as is".
 
 _Note that the thumbnail image may appear to have a black background when the original images uses a transparent background._
 
-For images that have fields defined on top of them, select from the *Field in document* left-side list and move to the *Fields that overlay this image* right-side list.  If fields are defined to overlay the image, a *[#Position_overlay_fields Position overlay fields...]* button will appear to allow you to set the top, left, width and height values relative to the image where the fields will be positioned.
+For images that have fields defined on top of them, select from the **Field in document** left-side list and move to the **Fields that overlay this image** right-side list.  If fields are defined to overlay the image, a **[Position overlay fields...](#Position_overlay_fields)** button will appear to allow you to set the top, left, width and height values relative to the image where the fields will be positioned.
 
-Click the *Ok* button to save your changes to the image.
+Click the **Ok** button to save your changes to the image.
 
-Click the *Cancel* button to discard the changes made to the image.
+Click the **Cancel** button to discard the changes made to the image.
 
-Click the *Delete* button to delete the image. 
+Click the **Delete** button to delete the image. 
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
-
-=== Position overlay fields ===
+<a name="Position_overlay_fields"/>
+### Position overlay fields
 
 If you have specified that some fields overlay your image, you will then have to specify the position (left and top) and size (width and height) on the image where the field is to be placed.
 
@@ -442,60 +433,56 @@ We recommend setting a label for field templates that overlay an image even if y
 
 The top left corner of the image is considered to be a top position 0, left position 0.  The bottom right corner of the image essentially has a top position of the image's height, and the left position of the image's width.
 
-http://open.esignforms.com/images/HowToGuidesWiki/imageOverlayFieldPosition.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/imageOverlayFieldPosition.png)
 
-  * The *Field EsfName* is displayed to remind you which field is being positioned.
-  * The *Display mode* is generally "Field" for a standard field overlay (similar to using ${field:XXXX} in the HTML document editor), or "Display only" to just show the field's value (similar to using ${out:XXXX}). You may also select "Field+Label" to position the field and it's label, but this is generally rare for image overlays.
-  * Choose the *Background color* to use for the overlay field. By default, it'll just place the value on top of the image, which is the most typical need.  But you may select a color, such as "White", to make the field stand out more if the image underneath the field would otherwise make it hard to read.
-  * Specify the *Left offset (px)* to specify how far in pixels from the left edge of the image where your field's upper left corner will be in.
-  * Specify the *Top offset (px)* to specify how far in pixels from the top edge of the image where your field's upper left corner will be in.
-  * Specify the *Width (px)* to specify how wide in pixels the field will occupy. Note that if you left, center or right align the field, it will be within this specified width.  Radio buttons and checkboxes do not support width or height.
-  * Specify the *Height (px)* to specify how tall/high in pixels the field will occupy. You will find most text fits nicely in 20 or 22 pixel height. Radio buttons and checkboxes do not support width or height.
+  * The **Field EsfName** is displayed to remind you which field is being positioned.
+  * The **Display mode** is generally "Field" for a standard field overlay (similar to using ${field:XXXX} in the HTML document editor), or "Display only" to just show the field's value (similar to using ${out:XXXX}). You may also select "Field+Label" to position the field and it's label, but this is generally rare for image overlays.
+  * Choose the **Background color** to use for the overlay field. By default, it'll just place the value on top of the image, which is the most typical need.  But you may select a color, such as "White", to make the field stand out more if the image underneath the field would otherwise make it hard to read.
+  * Specify the **Left offset (px)** to specify how far in pixels from the left edge of the image where your field's upper left corner will be in.
+  * Specify the **Top offset (px)** to specify how far in pixels from the top edge of the image where your field's upper left corner will be in.
+  * Specify the **Width (px)** to specify how wide in pixels the field will occupy. Note that if you left, center or right align the field, it will be within this specified width.  Radio buttons and checkboxes do not support width or height.
+  * Specify the **Height (px)** to specify how tall/high in pixels the field will occupy. You will find most text fits nicely in 20 or 22 pixel height. Radio buttons and checkboxes do not support width or height.
 
 Note that the width and height create a "box" where the field will be placed.  If width specified is wider than than the field will naturally display, you likely want to change the field template to use 100% width so it fills the entire box's width.
 
-Click *Ok* to save your change, *Cancel* to abandon the change, and *Close* to dismiss the field overlay positioning window.
+Click **Ok** to save your change, **Cancel** to abandon the change, and **Close** to dismiss the field overlay positioning window.
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
-
-==== Microsoft Paint tip ====
+#### Microsoft Paint tip
 
 There are lots of image processing tools that can help you with the positioning of overlay fields.  This is just a quick tip for the free/bundled Microsoft Paint program.
 
 Using Paint's "Select" tool, draw a box on the image where a field should be positioned.  Then note the left and top position, as well as the width and height of the box you drew.
 
-http://open.esignforms.com/images/HowToGuidesWiki/MSPaintFieldPositionTip.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/MSPaintFieldPositionTip.png)
 
 Above, we have used the "Select" tool to draw an area in the "Signature of U.S. person" field. At the bottom of Paint, it shows the left position offset of 151 and the top offset of 748.  Next to it is the width of 380 and the height of 25.
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+### Drop downs in document
 
-=== Drop downs in document ===
+On the right side is the **Drop downs** tab and list of drop downs used only in this document:
 
-On the right side is the *Drop downs* tab and list of drop downs used only in this document:
-
-http://open.esignforms.com/images/HowToGuidesWiki/dropDownsInDocumentList.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/dropDownsInDocumentList.png)
 
 This shows all drop downs defined in the document. For drop downs that will likely appear in more than one document, we recommend you define those in the library. But many drop downs are tied specifically to a single document, and this is the place to add them.
 
 Click on a drop down to change its configuration:
 
-http://open.esignforms.com/images/HowToGuidesWiki/dropDownEditor.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/dropDownEditor.png)
 
-  * *[HowToGuides#EsfNames_and_PathNames EsfName]* is the unique name of a drop down in this document.
-  * *Description* is a short description of the drop down.
-  * *Comments* is any other information you want to maintain about the drop down.
-  * Check Allow Multi-Selections if the drop down should allow the user to select more than one value from the list.
+  * **[EsfName](HowToGuides#EsfNames_and_PathNames)** is the unique name of a drop down in this document.
+  * **Description** is a short description of the drop down.
+  * **Comments** is any other information you want to maintain about the drop down.
+  * Check **Allow Multi-Selections** if the drop down should allow the user to select more than one value from the list.
 
-A drop down can have one or more options specified, with the *label* being the value that is shown to the user in the drop down list, and the *value* is what is stored in the field that uses this list. Click the *Add option* button to add a new row. Click on a row and then the *Remove selected option* to delete a row. And finally you can drag each entry to change the order it will appear.
+A drop down can have one or more options specified, with the **label** being the value that is shown to the user in the drop down list, and the **value** is what is stored in the field that uses this list. Click the **Add option** button to add a new row. Click on a row and then the **Remove selected option** to delete a row. And finally you can drag each entry to change the order it will appear.
 
-Click the *Ok* button to save your changes to the drop down.
+Click the **Ok** button to save your changes to the drop down.
 
-Click the *Cancel* button to discard the changes made to the drop down.
+Click the **Cancel** button to discard the changes made to the drop down.
 
-Click the *Delete* button to delete the drop down. 
+Click the **Delete** button to delete the drop down. 
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+**_(WIKI PORT OF THIS DOCUMENT RESUME HERE)_**
 
 === Document page editor cheatsheet ===
 
