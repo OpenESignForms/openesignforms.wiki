@@ -222,9 +222,9 @@ Click the **Test**  button to test the page in the document-only tester, which s
 
 Click the **Customize logic** button to add document-specific actions and data validations. It is very similar to the [customize logic configuration for a package](#Customize_logic) except that it only operates on the specified document and thus should generally only contain rules that are always true when using the document regardless of how it's packaged.
 
-### CKEditor tips _(WIKI PORT OF THIS DOCUMENT RESUME HERE)_
+### CKEditor tips 
 
-To use one of the editor's styles, highlight existing text to change, then click the *Styles* drop down and choose a new style.
+To use one of the editor's styles, highlight existing text to change, then click the **Styles** drop down and choose a new style.
 
 To use one of the editor's text styles, highlight existing text to change, then click the second drop down and choose the appropriate look as shown in the drop down.
 
@@ -234,9 +234,9 @@ Select bold, italics, underlined, strike-through, subscript, superscript or remo
 
 Select colored text or colored background for text (like a highlighting marker).
 
-Click the *Font* drop down to change the font on the selected text.
+Click the **Font** drop down to change the font on the selected text.
 
-Click the *Size* drop down to change the font size on the selected text.
+Click the **Size** drop down to change the font size on the selected text.
 
 Click one of the text alignment buttons for: left justified, centered, right justified, fully justified (both left and right justified).
 
@@ -266,21 +266,21 @@ Click the Source button, for advanced users, who want to see the HTML generated.
 
 Click the Show Blocks button to display the page in terms of blocks, indicating the type of tags used to create them.
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+### Fields
 
-=== Fields ===
+On the right side is the **Fields** tab and list of fields:
 
-On the right side is the *Fields* tab and list of fields:
-
-http://open.esignforms.com/images/HowToGuidesWiki/fieldInDocumentList.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/fieldInDocumentList.png)
 
 This shows all fields defined in the document using the `${ }` notation. It shows the number of references as well as the field's type.  
 
 Click on a field to change its configuration:
 
-http://open.esignforms.com/images/HowToGuidesWiki/fieldEditorGeneral.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/fieldEditorGeneral.png)
 
-By default, new fields are given the *General* type, meaning they are standard text input fields:
+**_(WIKI PORT OF THIS DOCUMENT RESUME HERE)_**
+
+By default, new fields are given the **General** type, meaning they are standard text input fields:
   * *[HowToGuides#EsfNames_and_PathNames EsfName]* specifies the field's name, which must be unique in the document.
   * Use the *Set from library* drop down to select any pre-defined fields from the library. Note that using this will update all fields on the form.
   * Use the *Type* drop down to choose the correct type for this field:
