@@ -15,6 +15,7 @@ _**Because of the conversion from Google Code to GitHub, there are likely all so
   * [System Administrator's Guide for Open eSignForms](SystemAdminGuide)
   * [Point & Click Programming Tutorial for Open eSignForms](ProgrammingTutorial)
   * [Point & Click Programming Guide for Open eSignForms](ProgrammingGuide)
+  * [Reports and Transaction Setup Guide for Open eSignForms](ReportsAndTransactionSetup)
   * [Point & Click Programming Integration API Guide](ProgrammingGuide_Integration_API)
   * [Configuring wkhtmltopdf on Linux](wkhtmltopdf)
   * [Basic installation instructions](InstallationUsingVaadin7)
