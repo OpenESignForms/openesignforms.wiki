@@ -482,9 +482,9 @@ Click the **Cancel** button to discard the changes made to the drop down.
 
 Click the **Delete** button to delete the drop down. 
 
-**_(WIKI PORT OF THIS DOCUMENT RESUME HERE)_**
+<p align="right"><font size="1">[Table of contents](#Table_of_contents)</font></p>
 
-=== Document page editor cheatsheet ===
+### Document page editor cheatsheet
 
 We recommend that when you want to build a new document, start from the top, lay out the first line, test, then lay out the second line, test, etc. This will make it easier to spot layout errors before too much is built.
 
@@ -492,10 +492,10 @@ Next, add in your fields using the generic `${fieldName}` syntax inside the docu
 
 Once your testing shows the document layout working as expected, with general fields, you can then use the 'Fields in document' tab to update their types as necessary. At this stage, you can also define the parties who will fill out the document and assign the fields to the respective parties.
 
-==== Coding conventions ====
+#### Coding conventions
 `${fieldName}` specifies a document field called 'fieldName'. Examples include `${firstName}`, `${streetAddress}`, `${SSN}` etc.  We recommend that each document have a field for each variable element so it will work more easily when packaged with other documents.  However, a document may reference a field (display-only value) from another document using the notation: `${documentName.fieldName}`.  `${fieldName}` is equivalent to `${fieldlabel:fieldName}`, with the former preferred as it's easier to type.
 
-If the `documentName` prefix portion is set to the literal 'document' it is interpretted as the "current document" which is the same as not using the `documentName` at all.  Use the prefix 'transaction' to access data from the transaction data, including startup data and to access related fields from the transaction (id, displayname, user.* fields, etc.).
+If the `documentName` prefix portion is set to the literal 'document' it is interpreted as the "current document" which is the same as not using the `documentName` at all.  Use the prefix 'transaction' to access data from the transaction data, including startup data and to access related fields from the transaction (id, displayname, user.* fields, etc.).
 
 The names are used as programming variables and thus have are limited to 50 characters in length, must begin with a letter, and then can contain numbers, uppercase or lowercase letters and the underscore (`_`).  So `firstName` and `First_Name` are valid, while `First name` and `1stName` and `first-name` are not.
 
@@ -516,7 +516,7 @@ To insert the value of a configured property, you may use this notation:
   * `${property:PropertySetName.PropertyName}` will insert the value of 'PropertyName' as configured in the property set named 'PropertySetName'.
   * `${htmlproperty:PropertySetName.PropertyName}` will insert the value of 'PropertyName' as configured in the property set named 'PropertySetName' as if the value were valid HTML (no escaping special characters to HTML entities).
 
-==== Built-in fields used in documents ====
+#### Built-in fields used in documents
   * `${document:esfname}` is replaced by the document's configured name.
   * `${document:displayname}` is replaced by the document's display name.
   * `${document:id}` is replaced by the document's unique id.
@@ -532,7 +532,7 @@ To insert the value of a configured property, you may use this notation:
   * `${document:package.id}` is replaced by the package's unique id.
   * `${document:package.version.id}` is replaced by the package version's unique id.
 
-==== Built-in fields to reference from the transaction and startup data ====
+#### Built-in fields to reference from the transaction and startup data
   * `${transaction:id}` is replaced by the transaction's unique id.
   * `${transaction:pathname}` is replaced by the transaction template's path name.
   * `${transaction:displayname}` is replaced by the transaction template's display name.
@@ -566,99 +566,95 @@ To insert the value of a configured property, you may use this notation:
   * `${transaction:user.department}` is replaced by the department of the logged in user who is acting as the current party if it's a logged in user and this optional field has been set.
   * `${transaction:user.phone_number}` is replaced by the phone number of the logged in user who is acting as the current party if it's a logged in user and this optional field has been set.
 
-==== Built-in fields used in Package documents ====
+#### Built-in fields used in Package documents
   * `${transaction:documents.todo}` specifies where the generated list of documents the specified party has access to are listed.
 
-==== Built-in fields used in Email notifications configuration ====
+#### Built-in fields used in Email notifications configuration
   * `${LINK}` specifies where the generated HTTP Link or URL will be placed in the email notification.
   * `${EMAIL}` specifies where the party's address will be placed in the email notification, TO/CC/BCC, and/or subject.
   * Tip: Use `${out:DocumentName.FieldName}` instead of just `${DocumentName.FieldName}` in email text if you need the output formatting specification for the field as defined in that document.
 
-==== Built-in fields used in password-related e-mail configuration for users ====
+#### Built-in fields used in password-related e-mail configuration for users 
   * `${LINK}` specifies where the generated HTTP Link or URL will be placed in the email notification.
   * `${NAME}` specifies where the user's display name will be placed in the email notification and/or subject.
   * `${EMAIL}` specifies where the user's address will be placed in the email notification, TO/CC/BCC, and/or subject.
 
-==== Other built-in operators ====
+#### Other built-in operators
   * `${serial:SerialName}` is replaced by the next serial number defined with the name 'SerialName'. Numbers for test and production transactions are maintained separately. This generally should only be used to set another field value as it will return a new value every time it is referenced (i.e. not to be used directly in your document layout).
 
-==== Field specifications ====
+#### Field specifications
 
 Various configuration fields allow for the specification of field specifications, which are basically the same as the field accesses above, but can be a literal or combination of other fields.
 
 For example, these are valid field specifications:
   * `this literal string` - This literal-only field specification simply is "expanded" to the same literal string: *this literal string*
   * `${transaction.id}` - This field-only specification expands to the ID of the current transaction, such as: *6ae1f380-8184-4a0a-ad0a-e3597d968462*
-  * `StoresIn${state}` - This combines a literal *StoresIn* with the current document field *state*, assuming the state of Washington would result in something like: *StoresInWA*
-  * `${firstName} ${lastName}` - This combines the field *firstName* with a space literal and another field *lastName* to create a full name, resulting in something like: *Steven Gates*
+  * `StoresIn${state}` - This combines a literal *StoresIn* with the current document field *state*, assuming the state of Washington would result in something like: **StoresInWA**
+  * `${firstName} ${lastName}` - This combines the field **firstName** with a space literal and another field **lastName** to create a full name, resulting in something like: **Steven Gates**
 
 Most fields that supporting entering such a field spec will show `${}` on the right side.
 
-http://open.esignforms.com/images/HowToGuidesWiki/FieldSpecLookupTextField.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/FieldSpecLookupTextField.png)
 
 Click on the `${}` to open the field spec lookup tool:
 
-http://open.esignforms.com/images/HowToGuidesWiki/FieldSpecLookup.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/FieldSpecLookup.png)
 
-  * Click *Field spec type* to choose if you are looking for a field defined in a document, a property in a property set (regular or HTML properties), serial generator or one of the built-in fields for a document or transaction.
-  * Select *In library* to select the library, when appropriate.
-  * Select *In document* to select the document, when appropriate.
-  * Select *Choose field* to select a field in a document, when appropriate.
+  * Click **Field spec type** to choose if you are looking for a field defined in a document, a property in a property set (regular or HTML properties), serial generator or one of the built-in fields for a document or transaction.
+  * Select **In library** to select the library, when appropriate.
+  * Select **In document** to select the document, when appropriate.
+  * Select **Choose field** to select a field in a document, when appropriate.
 
-Note that the *Field spec to copy/use* will hold the field specification string you can copy and paste as needed, or click the *Append* button to add it to the text field you clicked the `${}` icon in.
+Note that the **Field spec to copy/use** will hold the field specification string you can copy and paste as needed, or click the **Append** button to add it to the text field you clicked the `${}` icon in.
 
-==== Links to advanced configuration options ====
+#### Links to advanced configuration options
 There are a few data types that allow for customization using Java's built in capabilities, but they are a bit technical. For advanced folks who need them, here are some useful links to documentation that describe these more.
 
-For Date, use [http://docs.oracle.com/javase/6/docs/api/java/text/SimpleDateFormat.html SimpleDateFormat] specifications
+For Date, use [SimpleDateFormat](http://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html) specifications
 
-For Decimal and Money and even Integer, use [http://docs.oracle.com/javase/6/docs/api/java/text/DecimalFormat.html DecimalFormat] specifications
+For Decimal and Money and even Integer, use [DecimalFormat](http://docs.oracle.com/javase/8/docs/api/java/text/DecimalFormat.html) specifications
 
-For General, use regular expression [http://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html Pattern] specifications
+For General, use regular expression [Pattern](http://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html) specifications
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
-
-=== Customize logic on a document ===
+### Customize logic on a document
 
 Customizing logic for a given document is very similar to customizing logic in a package except that it only applies to the document. It also operates on a restricted set of events and actions, though it can operate on page-level events which are not available to the package.
 
-http://open.esignforms.com/images/HowToGuidesWiki/documentPageEditorCustomLogic.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/documentPageEditorCustomLogic.png)
 
-This is the best place to put document-specific extra data validations. Just select the *Party review document* event and use *Show error/message* actions with appropriate conditions to detect invalid form data.
+This is the best place to put document-specific extra data validations. Just select the **Party review document** event and use **Show error/message** actions with appropriate conditions to detect invalid form data.
 
-  * In *When event(s) occur* select at least one type of event that describes when you'd like the associated actions to run. You can choose from:
-    * *Party retrieved document* occurs when a party first retrieves a document.
-    * *Party completed page* occurs when a party clicks the Continue button on a given page in a document. It is used primarily for custom validations as a user goes from page to page in a multi-page document. The party cannot continue to the next page if any action produces an error or warning message.
-    * *Party review document* occurs when a party has filled out the form or is signing and clicks the review button. The party cannot continue to review the completed document if any action produces an error or warning message.
-    * *Party completed document* occurs when a party completes a given document. The party cannot complete the document if any action produces an error or warning message.
-    * *Party view completed document* occurs when a party views a document that has already been completed.
-    * *Party saved document* occurs when a party clicks the 'Save' button, such as updating a document via the ESF_reports_access party when accessing the transaction from a report.
-  * In *Limit only to pages (optional)* check any pages where the actions should only fire when the selected event(s) occur, but also only when the specified page is being processed. If you do not select any, then it will not matter which page is involved.
-  * In *Limit only to parties (optional)* check any parties if the actions should only fire when the selected event(s) occur, but also only when the specified party is processing the document. If you do no select any, then it will not matter which party is involved.
-  * In *Actions* you can drag to re-order existing actions or click the *Delete* button to remove it.
-  * Click the *Add action* button to add the actions you'd like to occur when the specified event arises, possibly limited based on the documents and parties selected.  
-    * Choose *Set field action* to change any field values in your documents. 
-    * Choose *Calculate field value* to calculate a value (add, subtract, multiply, divide). 
-    * Choose *Calculate date value* to calculate a date by adding a positive (future) or negative (past) number of days, weeks, months or years. 
-    * Choose *Calculate monthly payment* to calculate a monthly payment amount based on the loan amount, term in months, and interest rate (APR).
-    * Choose *Show error/message* to display a message or report an error to the user (mostly used during the *Party review document* and *Party completed page* events).
-    * Choose *Change File field access* to specify block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing.
+  * In **When event(s) occur** select at least one type of event that describes when you'd like the associated actions to run. You can choose from:
+    * **Party retrieved document** occurs when a party first retrieves a document.
+    * **Party completed page** occurs when a party clicks the Continue button on a given page in a document. It is used primarily for custom validations as a user goes from page to page in a multi-page document. The party cannot continue to the next page if any action produces an error or warning message.
+    * **Party review document** occurs when a party has filled out the form or is signing and clicks the review button. The party cannot continue to review the completed document if any action produces an error or warning message.
+    * **Party completed document** occurs when a party completes a given document. The party cannot complete the document if any action produces an error or warning message.
+    * **Party view completed document** occurs when a party views a document that has already been completed.
+    * **Party saved document** occurs when a party clicks the 'Save' button, such as updating a document via the ESF_reports_access party when accessing the transaction from a report.
+  * In **Limit only to pages (optional)** check any pages where the actions should only fire when the selected event(s) occur, but also only when the specified page is being processed. If you do not select any, then it will not matter which page is involved.
+  * In **Limit only to parties (optional)** check any parties if the actions should only fire when the selected event(s) occur, but also only when the specified party is processing the document. If you do no select any, then it will not matter which party is involved.
+  * In **Actions** you can drag to re-order existing actions or click the *Delete* button to remove it.
+  * Click the **Add action** button to add the actions you'd like to occur when the specified event arises, possibly limited based on the documents and parties selected.  
+    * Choose **Set field action** to change any field values in your documents. 
+    * Choose **Calculate field value** to calculate a value (add, subtract, multiply, divide). 
+    * Choose **Calculate date value** to calculate a date by adding a positive (future) or negative (past) number of days, weeks, months or years. 
+    * Choose **Calculate monthly payment** to calculate a monthly payment amount based on the loan amount, term in months, and interest rate (APR).
+    * Choose **Show error/message** to display a message or report an error to the user (mostly used during the **Party review document** and **Party completed page** events).
+    * Choose **Change File field access** to specify block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing.
 
-See [#Conditional_actions conditional actions in a package] for details on conditions which are the same for package-level and document-level custom logic.
+See [conditional actions in a package](#Conditional_actions) for details on conditions which are the same for package-level and document-level custom logic.
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
-
-=== Package+disclosure documents ===
+### Package+disclosure documents
 
 There is a special type of document that plays the role of a welcome message, the E-Sign Disclosure (required by law for consumers) and often contains the list of documents contained in the package for a given party. 
 
 Since the list of documents for a given party are variable, you can include `${transaction:documents.todo}` in the package+disclosure document and it will automatically show the correct list of documents and their status for the party.
 
-The *ESF/Library/Template* contains a document just for this purpose called *StandardPackageDisclosures*.
+The **ESF/Library/Template** contains a document just for this purpose called **StandardPackageDisclosures**.
 
 It's contents is some like the following:
 
-{{{
+```
 ${image:Logo}
 
 Welcome to our electronic signature service.
@@ -671,48 +667,42 @@ If you do not wish to sign these documents electronically, please contact us and
 
 Document(s) for your review:
 ${transaction:documents.todo}
-}}}
+```
 
-You are free to create your own documents with alternative welcome messages, E-Sign Disclosures and/or layout for this purpose. Just specify your package+disclosure document in the [#Packages Package configuration].
+You are free to create your own documents with alternative welcome messages, E-Sign Disclosures and/or layout for this purpose. Just specify your package+disclosure document in the [Package configuration](#Packages).
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+### Advanced programming of a document
 
-=== Advanced programming of a document ===
+Not everything can be done with point & click programming. Here are a few tips that can be used when CKEditor is in **Source** mode.
 
-Not everything can be done with point & click programming. Here are a few tips that can be used when CKEditor is in *Source* mode.
-
-==== Style sheets ====
+#### Style sheets
 You can add your own styles just by including a standard HTML style tag at the top of your document:
 
-{{{<style type="text/css">}}}
+    <style type="text/css">
+    _put your custom styles here_
+    </style>
 
-_put your custom styles here_
-
-{{{</style>}}}
-
-==== `JavaScript` ====
+#### `JavaScript`
 You can add your own javascript just by including a standard HTML script tag at the top of your document:
 
-{{{<script type="text/javascript">}}}
-
-_put your custom JavaScript here_
-
-{{{</script>}}}
+    <script type="text/javascript">
+    _put your custom JavaScript here_
+    </script>
 
 Such scripts run entirely in the user's browser and are only in effect if their browser is set to support JavaScript. We do not recommend using JavaScript to generate the document layout so that the captured HTML document on signing can be rendered correctly and consistently in the future. JavaScript generally should not be required for the document to work or render correctly.
 
-==== Java code snippets ====
+#### Java code snippets
 You can add your custom Java programming to your document using JSP code syntax such as:
 
-`<%` _put your custom java code here_ `%>`
+    <% _put your custom java code here_ %>
 
 Unlike JavaScript, this code runs on the server before the page is rendered to the user's browser.  Note that it is important to get the syntax right, especially with respect to open and close brackets for conditions and loops.
 
 Also, this syntax is only supported on a single line. The starting '<%' and ending '%>' must not span lines.
 
-This is particularly useful for optional HTML to display in a document. The variable *esf* can be used in your document custom Java code to access the server-side state. The Java interface for this object is shown below:
+This is particularly useful for optional HTML to display in a document. The variable **esf** can be used in your document custom Java code to access the server-side state. The Java interface for this object is shown below:
 
-{{{
+```
 public interface EsfDocumentPageInterface 
 {
 	/**
@@ -814,263 +804,244 @@ public interface EsfDocumentPageInterface
 	 */
 	public boolean isFieldSpecNonBlank(String fieldSpec);
 }
-}}}
+```
 
 For example, to conditionally show some HTML based on whether the current page is in EDIT or REVIEW mode, you can use code like this:
 
-{{{ <% if ( esf.isEditMode() ) { %>}}}
-
-_put the optional HTML here to show only if the document is being filled out and/or signed_
-
-{{{ <% } %> }}}
+    <% if ( esf.isEditMode() ) { %>
+    _put the optional HTML here to show only if the document is being filled out and/or signed_
+    <% } %>
 
 Or
 
-{{{ <% if ( esf.isReviewMode() ) { %>}}}
+    <% if ( esf.isReviewMode() ) { %>
+    _put the optional HTML here to show only if the document is being reviewed before submitting_
+    <% } %>
 
-_put the optional HTML here to show only if the document is being reviewed before submitting_
+## Button message sets ![](http://open.esignforms.com/images/HowToGuidesWiki/buttonMessageSetIcon.png)
 
-{{{ <% } %> }}}
-
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
-
-== Button message sets http://open.esignforms.com/images/HowToGuidesWiki/buttonMessageSetIcon.png ==
-
-Button messages provides a way to customize the button labels, tooltips on the buttons, messages shown to the party about how to use the button as well as other common messages shown to parties when processing a document. Open eSignForms comes with a built-in default button messages in the *ESF/Library/Template* library called *ESF_DefaultButtonMessage*.
+Button messages provides a way to customize the button labels, tooltips on the buttons, messages shown to the party about how to use the button as well as other common messages shown to parties when processing a document. Open eSignForms comes with a built-in default button messages in the **ESF/Library/Template** library called **ESF_DefaultButtonMessage**.
 
 Also, the buttons added to your documents during run-time are placed in a P tag (`<p class="buttons">`), so you can use your own CSS to control them. For example, by adding this to your document, you can center the buttons:
-{{{
-<style type="text/css">
-p.buttons { text-align: center; }
-</style>
-}}}
+
+    <style type="text/css">
+    p.buttons { text-align: center; }
+    </style>
 
 You may also find that you'd like the electronic signature process record to also be centered, so you could use this combination:
-{{{
-<style type="text/css">
-p.buttons { text-align: center; }
-div.signatureBlock { margin: 0 auto;}
-</style>
-}}}
+
+    <style type="text/css">
+    p.buttons { text-align: center; }
+    div.signatureBlock { margin: 0 auto;}
+    </style>
+
 The button message set is configured in each package. Note that a transaction template can specify a branding library such that if the same button message set name is defined in that library, then it will be selected at run time.
 
-Click on *Button message sets* to show all document styles in the selected library.
+Click on **Button message sets** to show all document styles in the selected library.
 
-http://open.esignforms.com/images/HowToGuidesWiki/buttonMessageSet.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/buttonMessageSet.png)
 
-  * Choose *Enabled* to allow the button message set to be used. If a button message set is no longer needed, click *Disable*.
-  * *[HowToGuides#EsfNames_and_PathNames EsfName]* is the unique name for this button message set.
-  * *Description* is a short description of the button message set.
-  * *Comments* is any other information you want to maintain about the button message set.
+  * Choose **Enabled** to allow the button message set to be used. If a button message set is no longer needed, click **Disable**.
+  * **[EsfName](HowToGuides#EsfNames_and_PathNames)** is the unique name for this button message set.
+  * **Description** is a short description of the button message set.
+  * **Comments** is any other information you want to maintain about the button message set.
 
 The button message set specifies optional package and document footers, the button labels and tooltips (shown if the mouse is over the button) as well as various status messages shown to the party when processing a document.
 
-=== Package and document footer ===
-  * *Package footer* is optional HTML to show at the bottom of the package that lists the documents for the party to process. By default, we include a note to the party to bookmark the link to return at a later time.
-  * *Document footer* is optional HTML to show at the bottom of each document. By default nothing is shown.
+### Package and document footer
+  * **Package footer** is optional HTML to show at the bottom of the package that lists the documents for the party to process. By default, we include a note to the party to bookmark the link to return at a later time.
+  * **Document footer** is optional HTML to show at the bottom of each document. By default nothing is shown.
 
-=== Package buttons ===
-Under the *Package buttons* section:
-  * *Continue button label (has documents to do)* and *Tooltip to show the party* define the continue button when a party has a list of documents that need to be processed.
-  * *Continue button label (all documents completed)* and *Tooltip to show the party* define the continue button when a party has completed all documents and can be used to show the first document.
-  * *Edit button label (reports access)* and *Tooltip to show the party* define the edit button that only appears if accessing the transaction as the ESF_reports_access party (update access from a report).
-  * *View button label (document complete)* and *Tooltip to show the party* define the view button that only appears if returning to the package after having completed some of the documents. It also appears when accessing the transaction as the ESF_reports_access party (view access from a report).
-  * *Delete button label (only if no signatures and party authorized)* and *Tooltip to show the party* define the transaction delete button that only appears if no signature have been applied and the party defined in the package has been enabled to delete it.
-  * *Return/not-completing button label (only if a not-completing URL is defined)* and *Tooltip to show the party* define the button label the party can press if they elect not to complete the documents at this time. It is only present if the party in the package has such an URL defined. It can be used when integrating a document process flow so that if they decide not to sign they can be returned to a page where you'll know they did not complete the documents.
-  * *Download PDF button label (only when party completed)* and *Tooltip to show the party* define the download button that bundles all completed documents in a PDF.
+### Package buttons
+Under the **Package buttons** section:
+  * **Continue button label (has documents to do)** and **Tooltip to show the party** define the continue button when a party has a list of documents that need to be processed.
+  * **Continue button label (all documents completed)** and **Tooltip to show the party** define the continue button when a party has completed all documents and can be used to show the first document.
+  * **Edit button label (reports access)** and **Tooltip to show the party** define the edit button that only appears if accessing the transaction as the ESF_reports_access party (update access from a report).
+  * **View button label (document complete)** and **Tooltip to show the party** define the view button that only appears if returning to the package after having completed some of the documents. It also appears when accessing the transaction as the ESF_reports_access party (view access from a report).
+  * **Delete button label (only if no signatures and party authorized)** and **Tooltip to show the party** define the transaction delete button that only appears if no signature have been applied and the party defined in the package has been enabled to delete it.
+  * **Return/not-completing button label (only if a not-completing URL is defined)** and **Tooltip to show the party** define the button label the party can press if they elect not to complete the documents at this time. It is only present if the party in the package has such an URL defined. It can be used when integrating a document process flow so that if they decide not to sign they can be returned to a page where you'll know they did not complete the documents.
+  * **Download PDF button label (only when party completed)** and **Tooltip to show the party** define the download button that bundles all completed documents in a PDF.
 
-=== Document buttons (common) ===
-Under the *Document buttons* section is a common button shown to a parties:
-  * *Go to package button label*, *Tooltip to show the party* and *Message to show the party* define the button on a document that will return the party back to the package list. The message is shown at the top to help the party know what it means.
+### Document buttons (common)
+Under the **Document buttons** section is a common button shown to a parties:
+  * **Go to package button label**, **Tooltip to show the party** and **Message to show the party** define the button on a document that will return the party back to the package list. The message is shown at the top to help the party know what it means.
 
-=== Document buttons (party can fill/edit) ===
-Under the *Document buttons (party can fill/edit)* section are the buttons shown to a party when they can fill, edit and/or sign a document:
-  * *Next page button label* and *Tooltip to show the party* define the next page button to go to the next page in a multi-page document.
-  * *Previous page button label* and *Tooltip to show the party* define the previous page button to go to the previous page in a multi-page document.
-  * *Save button label* and *Tooltip to show the party* defines the save button that allows a party to save the data they've entered so far without attempting to go into review mode (and without doing data validations). This button is also shown for update access to the ESF_reports_access party when accessing from a report.
-  * *Continue to review button label*, *Tooltip to show the party* and *Message to show the party* define the button when the next step is to review the finalized document that contains all their updates.
+### Document buttons (party can fill/edit)
+Under the **Document buttons (party can fill/edit)** section are the buttons shown to a party when they can fill, edit and/or sign a document:
+  * **Next page button label** and **Tooltip to show the party** define the next page button to go to the next page in a multi-page document.
+  * **Previous page button label** and **Tooltip to show the party** define the previous page button to go to the previous page in a multi-page document.
+  * **Save button label** and **Tooltip to show the party** defines the save button that allows a party to save the data they've entered so far without attempting to go into review mode (and without doing data validations). This button is also shown for update access to the `ESF_reports_access` party when accessing from a report.
+  * **Continue to review button label**, **Tooltip to show the party** and **Message to show the party** define the button when the next step is to review the finalized document that contains all their updates.
 
-=== Document buttons (party review after fill/edit) ===
-Under the *Document buttons (party review after fill/edit)* section are the buttons shown to a party in review mode after they have filled out the form, signed, etc.:
-  * *Submit button label (signature added), *Tooltip to show the party* and *Message to show the party* define the final submit button if the party signed the document.
-  * *Submit button label (no signature added), *Tooltip to show the party* and *Message to show the party* define the final submit button if the party did not sign but otherwise filled in form fields.
-  * *Return to edit button label*, *Tooltip to show the party* and *Message to show the party* define the button to allow the party to return to edit mode so changes can be made before being submitted.
+### Document buttons (party review after fill/edit)
+Under the **Document buttons (party review after fill/edit)** section are the buttons shown to a party in review mode after they have filled out the form, signed, etc.:
+  * **Submit button label (signature added)**, **Tooltip to show the party** and **Message to show the party** define the final submit button if the party signed the document.
+  * **Submit button label (no signature added)**, **Tooltip to show the party** and **Message to show the party** define the final submit button if the party did not sign but otherwise filled in form fields.
+  * **Return to edit button label**, **Tooltip to show the party** and **Message to show the party** define the button to allow the party to return to edit mode so changes can be made before being submitted.
 
-=== Document buttons (view-only party initial review) ===
-Under the *Document buttons (view-only party initial review)* section are the buttons shown to a view-only party when processing a document they have not yet read/reviewed:
-  * *Next page button label*, *Tooltip to show the party* and *Message to show the party* define the button shown to go to the next page on a multi-page document.
-  * *Previous page button label* and *Tooltip to show the party* define the button shown to go to the previous page on a multi-page document.
-  *  *Complete review button label*, *Tooltip to show the party* and *Message to show the party* define the button to submit indicating that they have completely read the document.
+### Document buttons (view-only party initial review)
+Under the **Document buttons (view-only party initial review)** section are the buttons shown to a view-only party when processing a document they have not yet read/reviewed:
+  * **Next page button label**, **Tooltip to show the party** and **Message to show the party** define the button shown to go to the next page on a multi-page document.
+  * **Previous page button label** and **Tooltip to show the party** define the button shown to go to the previous page on a multi-page document.
+  *  **Complete review button label**, **Tooltip to show the party** and **Message to show the party** define the button to submit indicating that they have completely read the document.
 
-=== Document buttons (return completed parties) ===
-Under the *Document buttons (returning completed parties)* section defines the buttons shown to parties who have already completed the document but have returned to review/re-read it:
-  * *Next page button label* and *Tooltip to show the party* define the button to go to the next page in a multi-page document.
-  * *Previous page button label* and *Tooltip to show the party* define the button to go to the previous page in a multi-page document.
-  * *Next document button label* and *Tooltip to show the party* define the button to go to the next document in a multi-document package.
-  * *Previous document button label* and *Tooltip to show the party* define the button to go to the previous document in a multi-document package.
+### Document buttons (return completed parties)
+Under the **Document buttons (returning completed parties)** section defines the buttons shown to parties who have already completed the document but have returned to review/re-read it:
+  * **Next page button label** and **Tooltip to show the party** define the button to go to the next page in a multi-page document.
+  * **Previous page button label** and **Tooltip to show the party** define the button to go to the previous page in a multi-page document.
+  * **Next document button label** and **Tooltip to show the party** define the button to go to the next document in a multi-document package.
+  * **Previous document button label** and **Tooltip to show the party** define the button to go to the previous document in a multi-document package.
 
-=== General messages shown to parties ===
-Under the *General messages shown to parties* section are the messages shown to users based on where they are in the process flow:
-  * *Party retrieves a document that is already completed* is shown when a party returns to a document that they have already completed.
-  * *Warning message shown to a party if attempts to work on completed document* is a warning message shown to a party if they use the BACK/FORWARD browser buttons and try to edit or submit a document that has already been completed.
-  * *View-only party views a document* is shown when a view-only party views a document
-  * *Non-signing party reviewing a document before submitting* is for a non-signing party who has filled out some of the document when reviewing their updates, but before being submitted.
-  * *Signing party reviewing a document before submitting* is for a signing party who is reviewing the final document, but before being submitted.
-  * *Party retrieves a document that needs to be filled out* is for a party who retrieves a document that needs to be filled out or signed.
-  * *Party has completed all documents* is shown when a party completes all documents in the package. It is shown on the package page. If a "completed URL" is defined in the party in the package, this message will not be shown as the party will be redirected to that URL when all documents are completed.
-  * *Party has deleted the transaction* is shown if the party was able to delete the transaction and all related documents.
+### General messages shown to parties
+Under the **General messages shown to parties** section are the messages shown to users based on where they are in the process flow:
+  * **Party retrieves a document that is already completed** is shown when a party returns to a document that they have already completed.
+  * **Warning message shown to a party if attempts to work on completed document** is a warning message shown to a party if they use the BACK/FORWARD browser buttons and try to edit or submit a document that has already been completed.
+  * **View-only party views a document** is shown when a view-only party views a document
+  * **Non-signing party reviewing a document before submitting** is for a non-signing party who has filled out some of the document when reviewing their updates, but before being submitted.
+  * **Signing party reviewing a document before submitting** is for a signing party who is reviewing the final document, but before being submitted.
+  * **Party retrieves a document that needs to be filled out** is for a party who retrieves a document that needs to be filled out or signed.
+  * **Party has completed all documents** is shown when a party completes all documents in the package. It is shown on the package page. If a "completed URL" is defined in the party in the package, this message will not be shown as the party will be redirected to that URL when all documents are completed.
+  * **Party has deleted the transaction** is shown if the party was able to delete the transaction and all related documents.
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+## Document styles ![](http://open.esignforms.com/images/HowToGuidesWiki/documentStylesIcon.png)
 
-== Document styles http://open.esignforms.com/images/HowToGuidesWiki/documentStylesIcon.png ==
+Document styles provides basic control of the look of your documents. They specify CSS (Cascading Style Sheets) rules. By using a common set of styles, documents will have a consistent look. Open eSignForms comes with a built-in default style in the **ESF/Library/Template** library called **ESF_DefaultDocumentStyle**. It is a clean, modern look.
 
-Document styles provides basic control of the look of your documents. They specify CSS (Cascading Style Sheets) rules. By using a common set of styles, documents will have a consistent look. Open eSignForms comes with a built-in default style in the *ESF/Library/Template* library called *ESF_DefaultDocumentStyle*. It is a clean, modern look.
+The values associated with the styles can be seen in the **ESF/Library/Template's** drop downs.
 
-The values associated with the styles can be seen in the *ESF/Library/Template's* drop downs.
+To use the style, you must set it as the [document version's style](#Documents). You can also set your document style as your [library's default value](#Libraries) to use when creating new documents.
 
-To use the style, you must set it as the [#Documents document version's style]. You can also set your document style as your [#Libraries library's default value] to use when creating new documents.
+Click on **Document styles** to show all document styles in the selected library.
 
-Click on *Document styles* to show all document styles in the selected library.
+![](http://open.esignforms.com/images/HowToGuidesWiki/documentStyles.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/documentStyles.png
+  * Choose **Enabled** to allow the document style to be used. If a document style is no longer needed, click *Disable*.
+  * **[EsfName](HowToGuides#EsfNames_and_PathNames)** is the unique name for this document style.
+  * **Description** is a short description of the document style.
+  * **Comments** is any other information you want to maintain about the styles.
 
-  * Choose *Enabled* to allow the document style to be used. If a document style is no longer needed, click *Disable*.
-  * *[HowToGuides#EsfNames_and_PathNames EsfName]* is the unique name for this document style.
-  * *Description* is a short description of the document style.
-  * *Comments* is any other information you want to maintain about the styles.
+The style is composed of various aspects that are used to override the hard-coded default CSS that ensure basic document functionality. It can be viewed from the [document page editor's](#Document_page_editor) **View default CSS** link. Values that are specified as "(Default)" will use the values defined in default CSS. Values that are specified as "Inherit" use the setting of its parent element.
 
-The style is composed of various aspects that are used to override the hard-coded default CSS that ensure basic document functionality. It can be viewed from the [#Document_page_editor document page editor's] *View default CSS* link. Values that are specified as "(Default)" will use the values defined in default CSS. Values that are specified as "Inherit" use the setting of its parent element.
-
-  * *General document contents* sets the font styles for the regular text you put on the page.
-  * *Signatures* sets the font styles to use for signatures and signature dates, to give a styled look that makes the typed name electronic signature stand out from the general document contents.
-  * *Field data on review* sets font styles to be applied to all fields when in review mode (display mode, compared to edit mode when the field can be entered). This can be useful if you would like all "variable data" in your documents to stand out from the boilerplate text.
-  * *Required data in input fields* specifies the styles for input fields that are required. 
-  * *Optional data in input fields* specifies the styles for input fields that are not required.
-  * *Invalid data in input fields* specifies the style for input fields when they contain invalid data and an error has been reported. It helps identify fields that need to be corrected.
-  * *Normal label* specifies the style of normal-sized field label.
-  * *Normal error label* specifies the style of the normal-sized field label when that field has been flagged as invalid.
-  * *Small label* specifies the style of small-sized field label.
-  * *Small error label* specifies the style of the small-sized field label when that field has been flagged as invalid.
+  * **General document contents** sets the font styles for the regular text you put on the page.
+  * **Signatures** sets the font styles to use for signatures and signature dates, to give a styled look that makes the typed name electronic signature stand out from the general document contents.
+  * **Field data on review** sets font styles to be applied to all fields when in review mode (display mode, compared to edit mode when the field can be entered). This can be useful if you would like all "variable data" in your documents to stand out from the boilerplate text.
+  * **Required data in input fields** specifies the styles for input fields that are required. 
+  * **Optional data in input fields** specifies the styles for input fields that are not required.
+  * **Invalid data in input fields** specifies the style for input fields when they contain invalid data and an error has been reported. It helps identify fields that need to be corrected.
+  * **Normal label** specifies the style of normal-sized field label.
+  * **Normal error label** specifies the style of the normal-sized field label when that field has been flagged as invalid.
+  * **Small label** specifies the style of small-sized field label.
+  * **Small error label** specifies the style of the small-sized field label when that field has been flagged as invalid.
 
 _Note: You can always specify the fonts for your text directly in the document page editor. But to control labels, error looks, signatures, etc. you need to use the document style._
 
-_Default CSS print style note: The default CSS file includes a brief print style: div.newPage will insert an actual page break; fonts are set to 90% of their screen size; and link tags (A HREF) with the "showURL" class will display the value of the link's URL since a printed link would otherwise lose that information._
+_Default CSS print style note: The default CSS file includes a brief print style: `div.newPage` will insert an actual page break; fonts are set to 90% of their screen size; and link tags (A HREF) with the "showURL" class will display the value of the link's URL since a printed link would otherwise lose that information._
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+## Drop downs ![](http://open.esignforms.com/images/HowToGuidesWiki/dropDownsIcon.png)
 
-== Drop downs http://open.esignforms.com/images/HowToGuidesWiki/dropDownsIcon.png ==
+Click on **Drop downs** to show all drop downs (selection boxes) in the selected library.
 
-Click on *Drop downs* to show all drop downs (selection boxes) in the selected library.
+![](http://open.esignforms.com/images/HowToGuidesWiki/dropDown.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/dropDown.png
+  * Choose **Enabled** to allow the drop down to be used. If a drop down is no longer needed, click **Disable**.
+  * **[EsfName](HowToGuides#EsfNames_and_PathNames)** is the unique name for this drop down.
+  * **Description** is a short description of the drop down.
+  * **Comments** is any other information you want to maintain about the drop down.
 
-  * Choose *Enabled* to allow the drop down to be used. If a drop down is no longer needed, click *Disable*.
-  * *[HowToGuides#EsfNames_and_PathNames EsfName]* is the unique name for this drop down.
-  * *Description* is a short description of the drop down.
-  * *Comments* is any other information you want to maintain about the drop down.
+  * Check **Allow Multi-Selections** if the drop down should allow the user to select more than one value from the list.
+  * The **Label** is the text the user will select from when viewing the drop down list.  The **Value** is the data value that will be stored in the drop down field. The label and value can be set to same.
+  * If "no selected value" is allowed, consider creating the first **Label** as "--SELECT--" with an empty **Value**.
 
-  * Check *Allow Multi-Selections* if the drop down should allow the user to select more than one value from the list.
-  * The *Label* is the text the user will select from when viewing the drop down list.  The *Value* is the data value that will be stored in the drop down field. The label and value can be set to same.
-  * If "no selected value" is allowed, consider creating the first *Label* as "--SELECT--" with an empty *Value*.
+Click the **Add option** once for each label+value you want to appear in your drop down. It will create a new entry that you can then update.
 
-Click the *Add option* once for each label+value you want to appear in your drop down. It will create a new entry that you can then update.
-
-Select an option by clicking a row so it is highlighted (such as clicking in the *Order* field or the narrow space between the label and value) and then click the *Remove selected option* to remove that option.
+Select an option by clicking a row so it is highlighted (such as clicking in the **Order** field or the narrow space between the label and value) and then click the **Remove selected option** to remove that option.
 
 Drag a row to another location to rearrange the order that the drop down displays its options.
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
-
-== Email templates http://open.esignforms.com/images/HowToGuidesWiki/emailsIcon.png ==
+## Email templates ![](http://open.esignforms.com/images/HowToGuidesWiki/emailsIcon.png)
 
 Email templates are used to define any email that needs to be sent from the system. Like a document, they can have variable data substituted to customize them for individual parties.
 
-Click on *Emails* to show all email templates in the selected library.
+Click on **Emails** to show all email templates in the selected library.
 
-http://open.esignforms.com/images/HowToGuidesWiki/emailTemplate.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/emailTemplate.png)
 
-  * Choose *Enabled* to allow the email template to be used. If an email template is no longer needed, click *Disable*.
-  * *[HowToGuides#EsfNames_and_PathNames EsfName]* is the unique name for this email template.
-  * *Description* is a short description.
-  * *Comments* is any other information you want to maintain.
+  * Choose **Enabled** to allow the email template to be used. If an email template is no longer needed, click **Disable**.
+  * **[EsfName](HowToGuides#EsfNames_and_PathNames)** is the unique name for this email template.
+  * **Description** is a short description.
+  * **Comments** is any other information you want to maintain.
 
-  * *Send email FROM:* specifies the FROM email address that will be used. Often, this is a NO-REPLY@example.com address to indicate that the email is an automated email and not a personal email. However, you can use any email address. The default is a property set value `${property:ESF.SendEmailFrom}`. You can use any field from the documents that are used when the email is sent, or you can use the user who started the transaction with a value like `${transaction:ESF_Started_By_User_Email_Address}`.
-  * *Send email TO:* specifies who the email will be sent to. For most party-based emails, we recommend using the value `${EMAIL}` since that variable can be set (overridden) in various configuration options. For example, in a Package Party configuration, you can set the option labeled `Notify email address spec (${EMAIL})` to replace `${EMAIL}` everywhere it's used in this email template (including the email body text). The same is true for the package's custom logic action for sending an email option `Email address spec (${EMAIL})`. Multiple emails can be specified (use a semicolon to separate them).
-  * *CC:* specifies any CC recipients.
-  * *BCC:* specifies any BCC recipients (blind-copy so will not appear to other recipients).
-  * *Subject* is the subject of the email.
-  * *Text version* is the email text to show for clients who cannot or will not allow HTML-based emails. A text version is required as it's guaranteed to be used by all email clients.  You may specify the field `${LINK}` anywhere the party's pickup link should appear. Each party has a unique `${LINK}` value to ensure the system knows who is retrieving the package of documents.  In the package's custom logic action for sending an email option `For party (${LINK})` allows you to control which value to use. Emails sent to a given party will use that party's unique link value.
-  * *HTML version* is the HTML version of the email for clients that support HTML. Generally, it should be similar to the text version, but you can use various stylings to make the email more attractive.  You may put ${LINK} anywhere you need the party's unique pickup link to appear. If the actual URL of the link is not shown in your HTML version, we recommend showing the full link at the bottom, in a smaller font, with something like this:
+  * **Send email FROM:** specifies the FROM email address that will be used. Often, this is a `NO-REPLY@example.com address` to indicate that the email is an automated email and not a personal email. However, you can use any email address. The default is a property set value `${property:ESF.SendEmailFrom}`. You can use any field from the documents that are used when the email is sent, or you can use the user who started the transaction with a value like `${transaction:ESF_Started_By_User_Email_Address}`.
+  * **Send email TO:** specifies who the email will be sent to. For most party-based emails, we recommend using the value `${EMAIL}` since that variable can be set (overridden) in various configuration options. For example, in a Package Party configuration, you can set the option labeled `Notify email address spec (${EMAIL})` to replace `${EMAIL}` everywhere it's used in this email template (including the email body text). The same is true for the package's custom logic action for sending an email option `Email address spec (${EMAIL})`. Multiple emails can be specified (use a semicolon to separate them).
+  * **CC:** specifies any CC recipients.
+  * **BCC:** specifies any BCC recipients (blind-copy so will not appear to other recipients).
+  * **Subject** is the subject of the email.
+  * **Text version** is the email text to show for clients who cannot or will not allow HTML-based emails. A text version is required as it's guaranteed to be used by all email clients.  You may specify the field `${LINK}` anywhere the party's pickup link should appear. Each party has a unique `${LINK}` value to ensure the system knows who is retrieving the package of documents.  In the package's custom logic action for sending an email option `For party (${LINK})` allows you to control which value to use. Emails sent to a given party will use that party's unique link value.
+  * **HTML version** is the HTML version of the email for clients that support HTML. Generally, it should be similar to the text version, but you can use various stylings to make the email more attractive.  You may put `${LINK}` anywhere you need the party's unique pickup link to appear. If the actual URL of the link is not shown in your HTML version, we recommend showing the full link at the bottom, in a smaller font, with something like this:
 
-{{{
+```
 If the above link is not active (e.g. nothing happens when you click on it), please copy the link below exactly as shown into your web browser's address or location field:
 
 ${LINK}
-}}}
+```
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+## Files ![](http://open.esignforms.com/images/HowToGuidesWiki/filesIcon.png)
 
-== Files http://open.esignforms.com/images/HowToGuidesWiki/filesIcon.png ==
+Files are used to upload and save files (generally not images, though) linked to by your various documents. When a file is only needed for a particular document, you should consider defining the [Files linked in a document version](#Files_linked_in_document). But by defining the files in the library, they are available for other documents, and of course you can easily override them using a Branding Library should the file change depending on who is using the document.
 
-Files are used to upload and save files (generally not images, though) linked to by your various documents. When a file is only needed for a particular document, you should consider defining the [#Files_linked_in_document Files linked in a document version]. But by defining the files in the library, they are available for other documents, and of course you can easily override them using a Branding Library should the file change depending on who is using the document.
+Click on **Files** to show all files in the selected library.
 
-Click on *Files* to show all files in the selected library.
+![](http://open.esignforms.com/images/HowToGuidesWiki/fileNewUpload.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/fileNewUpload.png
+  * Choose **Enabled** to allow the file to be used. If a file is no longer needed, click **Disable**.
+  * **[EsfName](HowToGuides#EsfNames_and_PathNames)** is the unique name for this file.
+  * **Display name** is the name shown in the link to this file.
+  * **Description** is a short description.
+  * **Comments** is any other information you want to maintain.
 
-  * Choose *Enabled* to allow the file to be used. If a file is no longer needed, click *Disable*.
-  * *[HowToGuides#EsfNames_and_PathNames EsfName]* is the unique name for this file.
-  * *Display name* is the name shown in the link to this file.
-  * *Description* is a short description.
-  * *Comments* is any other information you want to maintain.
+If it's a new file, click the **Set the file...** button. You can then choose a file (GIF, JPEG or PNG should generally be [uploaded as an image](#Images_and_Logos), not a file). A link to download the file will be created.
 
-If it's a new file, click the *Set the file...* button. You can then choose a file (GIF, JPEG or PNG should generally be [#Images_and_Logos uploaded as an image], not a file). A link to download the file will be created.
-
-Click the *Save* button to save the file.
+Click the **Save** button to save the file.
 
 If you are replacing an existing file:
 
-http://open.esignforms.com/images/HowToGuidesWiki/fileUpdate.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/fileUpdate.png)
 
-Click the *Replace file...* button to select a new file to replace the one shown.
+Click the **Replace file...** button to select a new file to replace the one shown.
 
-Click the *Save* button to save the new file.
+Click the **Save** button to save the new file.
 
 _Tip: In a document, while you can reference a file using the `${file:FileName}` syntax, you will probably find it easier to use the editor's link button to insert a link to the file so it's visible in the editor._
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+## Images and Logos ![](http://open.esignforms.com/images/HowToGuidesWiki/imagesLogosIcon.png)
 
-== Images and Logos http://open.esignforms.com/images/HowToGuidesWiki/imagesLogosIcon.png ==
+Images/Logos are used to upload and save images and logos used across your various documents. When an image or logo is only needed for a particular document, you should consider defining the [image inside the document version](#Images_in_document). But by defining the images in the library, they are available for other documents, and of course you can easily override them using a Branding Library should the image change depending on who is using the document.
 
-Images/Logos are used to upload and save images and logos used across your various documents. When an image or logo is only needed for a particular document, you should consider defining the [#Images_in_document image inside the document version]. But by defining the images in the library, they are available for other documents, and of course you can easily override them using a Branding Library should the image change depending on who is using the document.
+Click on **Images/Logos** to show all images in the selected library.
 
-Click on *Images/Logos* to show all images in the selected library.
+![](http://open.esignforms.com/images/HowToGuidesWiki/imageNewUpload.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/imageNewUpload.png
+  * Choose **Enabled** to allow the image to be used. If an image is no longer needed, click **Disable**.
+  * **[EsfName](HowToGuides#EsfNames_and_PathNames)** is the unique name for this image.
+  * **Description** is a short description.
+  * **Comments** is any other information you want to maintain.
+  * Check **Embed image in HTML** to include the image data directly in the HTML web page using a 'data URI'.  If not checked, the image will be served using a separate link/URL and request.
 
-  * Choose *Enabled* to allow the image to be used. If an image is no longer needed, click *Disable*.
-  * *[HowToGuides#EsfNames_and_PathNames EsfName]* is the unique name for this image.
-  * *Description* is a short description.
-  * *Comments* is any other information you want to maintain.
-  * Check *Embed image in HTML* to include the image data directly in the HTML web page using a 'data URI'.  If not checked, the image will be served using a separate link/URL and request.
+If it's a new image, click the **Set the image file** button. You can then choose an image file (GIF, JPEG or PNG should be used for online documents). A thumbnail image will be generated, along with a link to view the full-sized image. Note that images that have transparent backgrounds will show a black background in the thumbnail, but the original image will remain transparent.
 
-If it's a new image, click the *Set the image file* button. You can then choose an image file (GIF, JPEG or PNG should be used for online documents). A thumbnail image will be generated, along with a link to view the full-sized image. Note that images that have transparent backgrounds will show a black background in the thumbnail, but the original image will remain transparent.
-
-Click the *Save* button to save the image.
+Click the **Save** button to save the image.
 
 If you are replacing an existing image:
 
-http://open.esignforms.com/images/HowToGuidesWiki/imageUpdate.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/imageUpdate.png)
 
-Click the *Replace image file* button to select a new image file to replace the one shown.
+Click the **Replace image file** button to select a new image file to replace the one shown.
 
-Click the *Save* button to save the new image.
+Click the **Save** button to save the new image.
 
 _Tip: In a document, while you can reference an image using the `${image:imageName}` syntax, you will probably find it easier to use the editor's image button to insert the image so it's visible in the editor._
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
-
-== Property sets http://open.esignforms.com/images/HowToGuidesWiki/propertySetsIcon.png ==
+## Property sets ![](http://open.esignforms.com/images/HowToGuidesWiki/propertySetsIcon.png)
 
 Property sets are a bundle of related name-value pairs. This allows you to create more flexible and re-usable documents because certain key information, like company name, address, phone, contact email, etc. can be externalized with the values stored in property sets. Changes can then be made simply by updating the property set, and all documents that reference that property set will automatically begin using the new values without having to update each document.
 
@@ -1080,45 +1051,43 @@ When testing, it is sometimes important that a different value be used for a giv
 
 Also, if you support multiple brands, you can create the property set (with the same name) in a branding library so that multiple companies can use the same document, yet each gets their company name, address, phone, etc. in their documents.
 
-Click on *Property sets* to show all property sets in the selected library.
+Click on **Property sets** to show all property sets in the selected library.
 
-http://open.esignforms.com/images/HowToGuidesWiki/propertySet.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/propertySet.png)
 
-  * Choose *Enabled* to allow the property set to be used. If a property set is no longer needed, click *Disable*.
-  * *[HowToGuides#EsfNames_and_PathNames EsfName]* is the unique name for this property set.
-  * *Description* is a short description.
-  * *Comments* is any other information you want to maintain.
+  * Choose **Enabled** to allow the property set to be used. If a property set is no longer needed, click **Disable**.
+  * **[EsfName](HowToGuides#EsfNames_and_PathNames)** is the unique name for this property set.
+  * **Description** is a short description.
+  * **Comments** is any other information you want to maintain.
 
 In the table of name-value pairs on the right side, the fields are:
-  * The *EsfName* is the name of the property (must be unique within this property set).
-  * The *Value* is the value to show when this property is referenced. It can be more than one line.
-  * The *Comment* is any information you'd like to maintain about the property.
+  * The **EsfName** is the name of the property (must be unique within this property set).
+  * The **Value** is the value to show when this property is referenced. It can be more than one line.
+  * The **Comment** is any information you'd like to maintain about the property.
 
-Click the *Add property* button one or more times to add one more new properties. Just replace the name and value as needed.
+Click the **Add property** button one or more times to add one more new properties. Just replace the name and value as needed.
 
-To remove properties, click on one or more rows so they are highlighted, then click the *Remove selected properties* button. It can be tricky to select a row, but if you click in the row, but not inside a input field, it should highlight to show the row been selected.
+To remove properties, click on one or more rows so they are highlighted, then click the **Remove selected properties** button. It can be tricky to select a row, but if you click in the row, but not inside a input field, it should highlight to show the row been selected.
 
 Property sets can be referenced in your documents, email templates and the like using `${property:propertySetName.propertyName}` notation. The `propertySetName` is the name of the property set, and `propertyName` is the name of the individual property defined in that property set.  In Test or Test Like Production modes, it will first look for `propertyName_TEST` to see if a special testing value should be used instead.
 
 _Tips: Normally, property values are encoded to be HTML-safe when displayed in your documents, but if you have taken care to create a property value containing valid HTML, you can include that in your document using `${htmlproperty:propertySetName.propertyName}` notation. You can use this as a simple, flexible way to insert variable or common HTML in your documents, including custom styles you frequently use in your documents._
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
-
-=== Nesting property sets for simple property-based database ===
+### Nesting property sets for simple property-based database
 
 Using a custom action to set a field value, you can look up a property value using another field as the key, giving a simple DB-like lookup capabilities.
 
 For example, let's say you have a field, `productId`, and it perhaps is set from a drop down list, but it's values are 1, 2, 3, etc. 
 
 We can create a property set, say `ProductInfo`, with a property values such as:
-{{{
+```
 Id1_Price = $5.00
 Id1_Description = This describes the first item.
 Id2_Price = $25.50
 Id2_Description = This describes the second item.
 Id3_Price = $19.99
 Id3_Description = This describes the third item.
-}}}
+```
 
 Now, you want to get the product's price by it's id, you could create a field `productPrice` and in a custom action set it based on the current `productId` value using nested field specs: `${property:ProductInfo.Id${productId}_Price}`
 
@@ -1126,7 +1095,7 @@ And you can get it's description using: `${property:ProductInfo.Id${productId}_D
 
 This same technique also works if to select a property set (and/or the property name within the set), so if I instead had property sets named `Product_1`, `Product_2`, `Product_3`, etc. and they each had properties name `Price` and `Description`, we'd have property sets set something like:
 
-{{{
+```
 Product_1.Price
 Product_1.Description
 
@@ -1135,499 +1104,467 @@ Product_2.Description
 
 Product_3.Price
 Product_3.Description
-}}}
+```
 
 which could be accessed depending on the `productId` using:
 
-{{{
+```
 ${property:Product_${productId}.Price} and ${property:Product_${productId}.Description} 
-}}}
+```
 
 I hope this is a useful tip for those who need a simple lookup database that is based on some other value.  The trick is that property set names and property names are limited to our standard field naming convention, so it must start with a letter, be composed of letters, numbers and underscores and be no longer than 50 characters each.
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
-
-== Serial generators http://open.esignforms.com/images/HowToGuidesWiki/serialGeneratorsIcon.png ==
+## Serial generators ![](http://open.esignforms.com/images/HowToGuidesWiki/serialGeneratorsIcon.png)
 
 Serial generators are used to create unique, serial numbers. They are often used to automatically assign customer numbers, purchase order numbers, etc. It manages two numbers, one for test transactions and the other for production transactions.  Like other items in the library, you can override a serial generator via the branding library defined for a transaction template.
 
-Click on *Serial generators* to show all serial number generators in the selected library.
+Click on **Serial generators** to show all serial number generators in the selected library.
 
-http://open.esignforms.com/images/HowToGuidesWiki/serialGenerator.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/serialGenerator.png)
 
-  * Choose *Enabled* to allow the serial number generator to be used. If a serial generator is no longer needed, click *Disable*.
-  * *[HowToGuides#EsfNames_and_PathNames EsfName]* is the unique name for this serial number generator.
-  * *Description* is a short description.
-  * *Comments* is any other information you want to maintain.
-  * *Next production serial* can be set when a new generator is being created. It will be the first serial number returned when used in a production transaction. Subsequently, it will just show the current production serial number generator value.
-  * *Next test serial* can be set when a new generator is being created. It will be the first serial number returned when used in a test transaction. Subsequently, it will just show the current production serial number generator value.
+  * Choose **Enabled** to allow the serial number generator to be used. If a serial generator is no longer needed, click **Disable**.
+  * **[EsfName](HowToGuides#EsfNames_and_PathNames)** is the unique name for this serial number generator.
+  * **Description** is a short description.
+  * **Comments** is any other information you want to maintain.
+  * **Next production serial** can be set when a new generator is being created. It will be the first serial number returned when used in a production transaction. Subsequently, it will just show the current production serial number generator value.
+  * **Next test serial** can be set when a new generator is being created. It will be the first serial number returned when used in a test transaction. Subsequently, it will just show the current production serial number generator value.
 
 On the right side, the version-specific field is:
-  * The *Serial number format* specifies how the serial number will appear. Use '#' for each digit where if it's a leading zero, it will be suppressed. Use '0' for each digit where it will be shown even if it's a leading zero. You can use fixed letters before (prefix) and after (suffix) the # and 0 pattern. A typical pattern is ###000000000 or with a prefix like ACCT000000000. If the number is bigger than the pattern, the additional digits will be shown.
+  * The **Serial number format** specifies how the serial number will appear. Use '#' for each digit where if it's a leading zero, it will be suppressed. Use '0' for each digit where it will be shown even if it's a leading zero. You can use fixed letters before (prefix) and after (suffix) the # and 0 pattern. A typical pattern is ###000000000 or with a prefix like ACCT000000000. If the number is bigger than the pattern, the additional digits will be shown.
 
 Serial number generators can be referenced in your documents using `${serial:serialName}` notation. The `serialName` is the name of the serial generator. Once a serial number is issued, it will not be issued again. To reduce gaps, we recommend you set your serial number field (such as a purchase order number) to a value like '#PENDING' and use a custom logic rule to set that field to the serial number when the order is submitted (or at the very least on review).
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+## Fields ![](http://open.esignforms.com/images/HowToGuidesWiki/fieldsIcon.png)
 
-== Fields http://open.esignforms.com/images/HowToGuidesWiki/fieldsIcon.png ==
+Click on **Fields** to show all field templates in the selected library.
 
-Click on *Fields* to show all field templates in the selected library.
+![](http://open.esignforms.com/images/HowToGuidesWiki/fieldTemplate.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/fieldTemplate.png
-
-Most fields, of course, are [#Fields_in_document defined in the document], which you can reference for details on configuring them. The process is the same.
+Most fields, of course, are [defined in the document](#Fields_in_document), which you can reference for details on configuring them. The process is the same.
 
 The main purpose for a field template defined in a library is to create "standardized" field names and configuration. When creating documents, you can create fields based on those defined in the library so that their values take on the standard definition. Of course, any value can be overridden in the specific document's definition.
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+## Parties ![](http://open.esignforms.com/images/HowToGuidesWiki/partiesIcon.png)
 
-== Parties http://open.esignforms.com/images/HowToGuidesWiki/partiesIcon.png ==
+Click on **Parties** to show all party templates in the selected library.
 
-Click on *Parties* to show all party templates in the selected library.
+![](http://open.esignforms.com/images/HowToGuidesWiki/partyTemplate.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/partyTemplate.png
+Most parties, of course, are [defined in the document](#Parties_to_document).
 
-Most parties, of course, are [#Parties_to_document defined in the document].
+The main purposes for a party template defined in a library are 1) to create a "standardized" name for your parties so that as you create multiple documents, you tend use the same name for the same roles across those documents; and 2) if you configure a party in a package as a ['To Do'](UserGuide#To_Do) party, then you can define the [group](SystemAdminGuide#Groups) that represents members of the party so that any member in the group can process transactions when the party is active.
 
-The main purposes for a party template defined in a library are 1) to create a "standardized" name for your parties so that as you create multiple documents, you tend use the same name for the same roles across those documents; and 2) if you configure a party in a package as a [UserGuide#To_Do 'To Do'] party, then you can define the [SystemAdminGuide#Groups group] that represents members of the party so that any member in the group can process transactions when the party is active.
+If the package party is defined for To Do purposes, specify the **Production To Do Group** and **Test To Do Group** that represents the users who will be able to play this role. Also, if you support multiple companies, each branding library is able to set their own group to play the given role. So if you have an "Approver" role, you can set it to be one group for one company, but another group for the other company. The production versus test settings allow different users to play the role based on whether doing a production or test transaction.
 
-If the package party is defined for To Do purposes, specify the *Production To Do Group* and *Test To Do Group* that represents the users who will be able to play this role. Also, if you support multiple companies, each branding library is able to set their own group to play the given role. So if you have an "Approver" role, you can set it to be one group for one company, but another group for the other company. The production versus test settings allow different users to play the role based on whether doing a production or test transaction.
-
-===To Do configuration===
+### To Do configuration
 To use To Do, do the following:
 
-  # Check if there there is an existing Group of users (listed under Access control) defined that represents the people who will play the role of the party. If not, create one like the most similar existing group and update the users who belong in it.
-  # Inside the Library, under the Parties, create a new Party and set the "Production To Do Group" and "Test To Do Group" to the group determined in step 1.
-  # In the Package, select the party listed in the package that needs access to the To Do. Then set its "To Do Party EsfName" to be the party created in step 2.
+  1. Check if there there is an existing Group of users (listed under Access control) defined that represents the people who will play the role of the party. If not, create one like the most similar existing group and update the users who belong in it.
+  #. Inside the Library, under the Parties, create a new Party and set the "Production To Do Group" and "Test To Do Group" to the group determined in step 1.
+  3. In the Package, select the party listed in the package that needs access to the To Do. Then set its "To Do Party EsfName" to be the party created in step 2.
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
-
-= Packages http://open.esignforms.com/images/HowToGuidesWiki/packageIcon.png =
+# Packages ![](http://open.esignforms.com/images/HowToGuidesWiki/packageIcon.png)
 
 Packages allow you to bundle one or more documents so that they are processed as a group. Each party will be able to process one or more of the documents in the package. It is possible to have some parties only see a subset of documents.
 
 You also configure the package parties who will process the documents. The initial list of parties come from the names defined in the documents you add. But you may find that you need to rename or group the parties; for example, one document may say call the party who fills in the document as "FirstParty" while another document may have called that party "Customer". In the package, if these are really the same person, you can bundle them together.
 
-Click on *Programming->Packages* to show all packages of documents that are available to you. 
+Click on **Programming->Packages** to show all packages of documents that are available to you. 
 
-Click on a package to view or configure it. To create a new package, select a template or similar existing package you have permission to access and click the *Create new like* button.
+Click on a package to view or configure it. To create a new package, select a template or similar existing package you have permission to access and click the **Create new like** button.
 
-http://open.esignforms.com/images/HowToGuidesWiki/package.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/package.png)
 
-  * Choose *Enabled* to allow the package to be used. If a package is no longer needed, click *Disable*.
-  * *[HowToGuides#EsfNames_and_PathNames PathName]* is the unique path name for this package.
-  * *PDF download file name spec* is an optional default file name to use when parties download their documents after completing them all, as well as in reports. The default is generally 'MyDocuments.pdf' but when downloading an individual document, if that document has it's own naming specification, that name will be used.
-  * *Description* is a short description.
-  * *Comments* is any other information you want to maintain.
-  * *Permissions to access this package* contain the standard List, View Details, Create Like, Update and Delete permission lists. Just choose which groups are allowed to do each of these operations on a package. Normally, the "programming" group has permission to this as it's not a general user task.
+  * Choose **Enabled** to allow the package to be used. If a package is no longer needed, click *Disable*.
+  * **[PathName](HowToGuides#EsfNames_and_PathNames)** is the unique path name for this package.
+  * **PDF download file name spec** is an optional default file name to use when parties download their documents after completing them all, as well as in reports. The default is generally 'MyDocuments.pdf' but when downloading an individual document, if that document has it's own naming specification, that name will be used.
+  * **Description** is a short description.
+  * **Comments** is any other information you want to maintain.
+  * **Permissions to access this package** contain the standard List, View Details, Create Like, Update and Delete permission lists. Just choose which groups are allowed to do each of these operations on a package. Normally, the "programming" group has permission to this as it's not a general user task.
 
 For the list of documents and parties on the right side, the fields are:
-  * The *Choose documents* shows each Library that is available to you. If you open the arrow, it will show the documents defined in each. Just click and drag a document from this list into the *Documents in this package* table. If other documents are already in the list, note the insertion bar when you drag the document over to choose to place it at the top (first), between documents, or at the bottom (last). Of course, you can re-order at any time.
-  * The *Documents in this package* table lists each [#Package_document_configuration document in the package] and the order they will be presented. If you drag a document from the table back to the *Choose documents* tree and drop it anywhere there, the document will be removed from the package and will automatically be returned to the correct library where it came from.
-  * The *Parties involved with this package of documents* table lists all [#Package_party_configuration parties defined in the package], as well as the order in which they should process the package of documents. The first party is the "initiator" who starts the transaction and can be a normal user or an [#From_another_web_site_or_web-accessible_application,_email_proce automated API party]. If for any reason your package needs more parties than are defined in the documents, such as adding a party who may need to see the completed documents when done, you can use the *Add View-Only party* button to add a party that will be given 'View only' access to all documents in the package. You can then modify that party as needed.
-  * The *Package+disclosure view* drop down list lets you choose the [#Package+disclosure_documents special document] that plays the role of welcoming the parties, showing E-Sign disclosures, as well as the list of documents the party is expected to process. By default, this is the *ESF/Library/Template/StandardPackageDisclosures* document.
-  * The *Button message set* drop down list lets you choose the [#Button_message_sets button message set] to use for this package. By default, this is the *Esf/Library/Template/ESF_DefaultButtonMessage* set.
+  * The **Choose documents** shows each Library that is available to you. If you open the arrow, it will show the documents defined in each. Just click and drag a document from this list into the **Documents in this package** table. If other documents are already in the list, note the insertion bar when you drag the document over to choose to place it at the top (first), between documents, or at the bottom (last). Of course, you can re-order at any time.
+  * The **Documents in this package** table lists each [#Package_document_configuration document in the package] and the order they will be presented. If you drag a document from the table back to the **Choose documents** tree and drop it anywhere there, the document will be removed from the package and will automatically be returned to the correct library where it came from.
+  * The **Parties involved with this package of documents** table lists all [parties defined in the package](#Package_party_configuration), as well as the order in which they should process the package of documents. The first party is the "initiator" who starts the transaction and can be a normal user or an [automated API party](#From_another_web_site_or_web-accessible_application,_email_proce). If for any reason your package needs more parties than are defined in the documents, such as adding a party who may need to see the completed documents when done, you can use the *Add View-Only party* button to add a party that will be given 'View only' access to all documents in the package. You can then modify that party as needed.
+  * The **Package+disclosure view** drop down list lets you choose the [special document](#Package+disclosure_documents) that plays the role of welcoming the parties, showing E-Sign disclosures, as well as the list of documents the party is expected to process. By default, this is the **ESF/Library/Template/StandardPackageDisclosures** document.
+  * The **Button message set** drop down list lets you choose the [button message set](#Button_message_sets) to use for this package. By default, this is the **Esf/Library/Template/ESF_DefaultButtonMessage** set.
 
-Click the *Make Test version Production* button to move a Test version package to Production. 
+Click the **Make Test version Production** button to move a Test version package to Production. 
 
-If the package is already a Production version, use the *Create next Test version* button to create the next package that you can test until you are ready to make it production. You can also use the *Revert to Test* button to temporarily take the package out of production for a quick fix before you make it production again (do this with caution since a production transaction will get an error, or use the prior production version if one exists, while you are making this update).
+If the package is already a Production version, use the **Create next Test version** button to create the next package that you can test until you are ready to make it production. You can also use the **Revert to Test** button to temporarily take the package out of production for a quick fix before you make it production again (do this with caution since a production transaction will get an error, or use the prior production version if one exists, while you are making this update).
 
-Click the *[#Customize_logic Customize logic]* button to add special processing rules to this package of documents.
+Click the **[Customize logic](#Customize_logic)** button to add special processing rules to this package of documents.
 
-Click the *[#Map_report_fields Map report fields]* button to define the fields in the documents you have selected that you would like to include in reports or To Do lists for your internal parties.
+Click the **[Map report fields](#Map_report_fields)** button to define the fields in the documents you have selected that you would like to include in reports or To Do lists for your internal parties.
 
-Click the *Export* button to export the package configuration so it can be imported in another deployment. You will be prompted to save the configuration to your local computer disk.
+Click the **Export** button to export the package configuration so it can be imported in another deployment. You will be prompted to save the configuration to your local computer disk.
 
-Click the *[#Package_import_configuration Import version...]* button to import the package configuration previously exported elsewhere so that it overwrites the configuration of the package version. The package version must be a Test version to change it this way. 
+Click the **[Import version...](#Package_import_configuration)** button to import the package configuration previously exported elsewhere so that it overwrites the configuration of the package version. The package version must be a Test version to change it this way. 
 
-Note that after any change to the package, including any changes made in other screens related to the package, you will have to click the *Save* button keep those changes.
+Note that after any change to the package, including any changes made in other screens related to the package, you will have to click the **Save** button keep those changes.
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+## Package document configuration
 
-== Package document configuration ==
+Note that you can drag to re-order the documents, or drag it back to the **Choose documents** list of libraries to remove it.
 
-Note that you can drag to re-order the documents, or drag it back to the *Choose documents* list of libraries to remove it.
+Click on a document from the **Documents in this package** table to configure the parties who will process that document. 
 
-Click on a document from the *Documents in this package* table to configure the parties who will process that document. 
-
-http://open.esignforms.com/images/HowToGuidesWiki/packageDocument.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/packageDocument.png)
 
 Since package parties are defined initially from the parties defined in the various documents, it is possible that the names used in various documents are not consistent. This allows you to specify which package party will play the role for a given document party. Select the package party or parties who will be allowed to play the specified document party.  
 
-Click *Ok* to remember the changes. Click *Cancel* to discard any changes.
+Click **Ok** to remember the changes. Click **Cancel** to discard any changes.
 
-_Tip: To save your changes, remember to click the *Save* button for the package._
+_Tip: To save your changes, remember to click the **Save** button for the package._
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+## Package party configuration
 
-== Package party configuration ==
+Note that you can drag a party to re-order the processing flow. If after you are done you have parties defined that do not reference any documents, you can remove them using the **Remove X unused package parties** button ![](http://open.esignforms.com/images/HowToGuidesWiki/removeUnusedPackagePartiesButton.png) that appears below the list of parties.
 
-Note that you can drag a party to re-order the processing flow. If after you are done you have parties defined that do not reference any documents, you can remove them using the *Remove X unused package parties* button http://open.esignforms.com/images/HowToGuidesWiki/removeUnusedPackagePartiesButton.png that appears below the list of parties.
+Click on a party in the **Parties involved with this package of documents** to configure the package party.
 
-Click on a party in the *Parties involved with this package of documents* to configure the package party.
+![](http://open.esignforms.com/images/HowToGuidesWiki/packageParty.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/packageParty.png
+  * **Package Party EsfName** is the name of the party as used in the package. Remember, package parties initially default to the names they were given in the documents, but the names may not (most likely will not) be consistent across all of the documents, so this allows you to specify the name as it makes sense for this package.
+  * **Display name** is the name this party will use whenever it is shown to a user.
+  * **Landing page** defines the page the party will see when they first access the package of documents. The default is "Package (disclosures)" which shows the welcome message, E-Sign Disclosures and list of documents to be processed as specified on the package's "Package+disclosure view". You may also select "First document" to land on the first document in the package that the party is allowed access to. Select "First To Do or First document" to land on the first document the party must work on, or the first document if all documents have been processed; this is used when a party may come back over time to complete the package so they resume on the first document that needs their action. Select "First To Do or Package" to land on the first document the party must work on, or the package document if all documents have been processed.
+  * Check **Must be logged in** if this party is supposed to be an internal user. This ensures that step is taken only by authenticated users.
+  * Check **Allow delete tran if no signatures** to allow the party to delete the transaction, if no signatures have been applied, from the package document. This is generally used only on the first party since they may start the transaction, and then decide not to continue. If the user does not complete it, or delete it, it will be in that user's To Do queue so they can resume later. If they are external users, the transaction will not progress unless the user comes back with the unique pickup link for it (like if they bookmarked the page or your process sent them an email with the link).
+  * For **Select document parties for this package party** select all document+party combinations that apply. You can use the special "View only" party to require this party view the document, but otherwise not be able to change it (or sign it).  You can also use the special "View optional" party to allow this party to view the document using the 'View' button on the package, but they are not required to view it and the general process flow will not include this document.
+  * Select a **To Do Party EsfName** if this party actually belongs to a group of users. In a Library, you can define a Party template that is associated with a To Do Group so that anybody who belongs to the group can process the transaction via the To Do work queue. Select that Party name defined in a Library and be sure it has a group associated with. Note that by creating transaction templates with separate branding libraries, it is easy to set up a package where such a party belongs to different groups, such as when running the service for multiple companies or departments.
+  * In **Renotify** select the various intervals that you'd like an email re-notification to be sent to the party until the party step is completed (and the transaction is in progress). It is good to be able to remind a user to complete a document, but you don't want to pester them either.
+  * Check **Email All To Do Parties** if you've also set a **To Do Party EsfName** if you would like all users who belong to the group associated with the party to receive an email notification.
+  * In **Notify email address spec (${EMAIL})** enter an email address or a document and field specification that contains the email address of the person to notify when this party is activated. The value will replace the `${EMAIL}` specification used in the Email template.
+  * In **Notify Email EsfName** specify the Email template to use to notify this party.
+  * In **On completed redirect link/URL spec** you can put in a literal URL or any combination of field and property specifications. If specified, when the party completes all documents in the package, the party will be redirected this URL rather than be shown the completed package page.
+  * In **Not completed redirect link/URL spec** you can put in a literal URL or any combination of field and property specifications. If specified, when the party has not yet completed the package of documents, the package will show a "Go back (not completing now)" button that will redirect the user back to this URL to indicate that they have chosen not to complete the package at this time.
 
-  * *Package Party EsfName* is the name of the party as used in the package. Remember, package parties initially default to the names they were given in the documents, but the names may not (most likely will not) be consistent across all of the documents, so this allows you to specify the name as it makes sense for this package.
-  * *Display name* is the name this party will use whenever it is shown to a user.
-  * *Landing page* defines the page the party will see when they first access the package of documents. The default is "Package (disclosures)" which shows the welcome message, E-Sign Disclosures and list of documents to be processed as specifed on the package's "Package+disclosure view". You may also select "First document" to land on the first document in the package that the party is allowed access to. Select "First To Do or First document" to land on the first document the party must work on, or the first document if all documents have been processed; this is used when a party may come back over time to complete the package so they resume on the first document that needs their action. Select "First To Do or Package" to land on the first document the party must work on, or the package document if all documents have been processed.
-  * Check *Must be logged in* if this party is supposed to be an internal user. This ensures that step is taken only by authenticated users.
-  * Check *Allow delete tran if no signatures* to allow the party to delete the transaction, if no signatures have been applied, from the package document. This is generally used only on the first party since they may start the transaction, and then decide not to continue. If the user does not complete it, or delete it, it will be in that user's To Do queue so they can resume later. If they are external users, the transaction will not progress unless the user comes back with the unique pickup link for it (like if they bookmarked the page or your process sent them an email with the link).
-  * For *Select document parties for this package party* select all document+party combinations that apply. You can use the special "View only" party to require this party view the document, but otherwise not be able to change it (or sign it).  You can also use the special "View optional" party to allow this party to view the document using the 'View' button on the package, but they are not required to view it and the general process flow will not include this document.
-  * Select a *To Do Party EsfName* if this party actually belongs to a group of users. In a Library, you can define a Party template that is associated with a To Do Group so that anybody who belongs to the group can process the transaction via the To Do work queue. Select that Party name defined in a Library and be sure it has a group associated with. Note that by creating transaction templates with separate branding libraries, it is easy to set up a package where such a party belongs to different groups, such as when running the service for multiple companies or departments.
-  * In *Renotify* select the various intervals that you'd like an email re-notification to be sent to the party until the party step is completed (and the transaction is in progress). It is good to be able to remind a user to complete a document, but you don't want to pester them either.
-  * Check *Email All To Do Parties* if you've also set a *To Do Party EsfName* if you would like all users who belong to the group associated with the party to receive an email notification.
-  * In *Notify email address spec (${EMAIL})* enter an email address or a document and field specification that contains the email address of the person to notify when this party is activated. The value will replace the ${EMAIL} specification used in the Email template.
-  * In *Notify Email EsfName* specify the Email template to use to notify this party.
-  * In *On completed redirect link/URL spec* you can put in a literal URL or any combination of field and property specifications. If specified, when the party completes all documents in the package, the party will be redirected this URL rather than be shown the completed package page.
-  * In *Not completed redirect link/URL spec* you can put in a literal URL or any combination of field and property specifications. If specified, when the party has not yet completed the package of documents, the package will show a "Go back (not completing now)" button that will redirect the user back to this URL to indicate that they have chosen not to complete the package at this time.
+Click **Ok** to keep any changes, otherwise click **Cancel**.
 
-Click *Ok* to keep any changes, otherwise click *Cancel*.
+_Tip: To save your changes, remember to click the **Save** button for the package._
 
-_Tip: To save your changes, remember to click the *Save* button for the package._
-
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
-
-== Customize logic ==
+## Customize logic
 
 It is often necessary to add additional processing logic to fine tune the process flow. You can set up special custom rules based on when in the process flow you want it, whether it's limited to a given set of documents or parties, and then add various actions you'd like to take place then.
 
-Click on the *Customize logic* button on the package version to configure additional logic.
+Click on the **Customize logic** button on the package version to configure additional logic.
 
-Click on the *Create new custom logic* button http://open.esignforms.com/images/HowToGuidesWiki/createNewCustomLogicButton.png to add new processing logic rule. Or you can click on a previously created rule to update it.
+Click on the **Create new custom logic** button ![](http://open.esignforms.com/images/HowToGuidesWiki/createNewCustomLogicButton.png) to add new processing logic rule. Or you can click on a previously created rule to update it.
 
-http://open.esignforms.com/images/HowToGuidesWiki/customLogic.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/customLogic.png)
 
-  * In *When event(s) occur* select at least one type of event that describes when you'd like the associated actions to run. You can choose from:
-    * *Party created* occurs when a package party is created.
-    * *Party activated* occurs when a package party is first activated to process the package.
-    * *Party retrieved document* occurs when a package party first retrieves a document.
-    * *Party review document* occurs when a package party has filled out the form or is signing and clicks the review button. The party cannot continue to review the completed document if any action produces an error or warning message.
-    * *Party completed document* occurs when a package party completes a given document. The party cannot complete the document if any action produces an error or warning message.
-    * *Party view completed document* occurs when a package party views a document that has already been completed.
-    * *Party saved document* occurs when a party clicks the 'Save' button, such as updating a document via the ESF_reports_access party when accessing the transaction from a report.
-    * *Party completed* occurs when a package party complete all documents in the package that are assigned to him or her.
-    * *Party transferred* occurs if a user transfers a given package party to another person through the transaction details page in reports and general transaction search. This occurs when a transaction is started and it turns out there was an error, such as invalid email address, or you find another person actually needs to process it.
-    * *Transaction started* occurs when the transaction is first started.
-    * *Transaction completed* occurs when the transaction is completed.
-    * *Transaction canceled* occurs when the transaction is canceled.
-    * *Timer expired* occurs when a user-defined timer expires. Because a timer fires independently in the future (no party is processing a document at the time), you should not select limiting documents or parties. A timer expired event can fire even after the transaction is completed, but it will be ignored if the transaction is canceled or suspended at the time it expires.
-  * In *Limit only to documents (optional)* check any documents if the actions should only fire when the selected event(s) occur, but also only when the specified document is being processed. If you do not select any, then it will not matter which document is involved.
-  * In *Limit only to parties (optional)* check any parties if the actions should only fire when the selected event(s) occur, but also only when the specified party is processing the transaction. If you do no select any, then it will not matter which party is involved.
-  * In *Actions* you can drag to re-order existing actions or click the *Delete* button to remove it.
-  * Click the *Add action* button to add the actions you'd like to occur when the specified event arises, possibly limited based on the documents and parties selected.  
-    * Choose *Set field action* to change any field values in your documents. 
-    * Choose *Calculate field value* to calculate a value (add, subtract, multiply, divide). 
-    * Choose *Calculate date value* to calculate a date by adding a positive (future) or negative (past) number of days, weeks, months or years. 
-    * Choose *Calculate monthly payment* to calculate a monthly payment amount based on the loan amount, term in months, and interest rate (APR).
-    * Choose *Send email* to send an email. You only need to send emails that are not invitations for a party. Party invitations are specified in the package party configuration.
-    * Choose *HTTP send data* to send data to another system via HTTP(S) GET/POST.
-    * Choose *Change tran/party status* to cancel the transaction now or in the future, clear a future auto-cancel, skip a party step or skip an entire document. 
-    * Choose *Show error/message* to display a message or report an error to the user (mostly used during the *Party review document* and *Party completed page* events).
-    * Choose *PayPal direct charge* to specify credit card fields in your document that will be submitted to the PayPal NVP API for a credit card sale.
-    * Choose *Change File field access* to block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing. 
-    * Choose *Set/cancel timer* to set a new timer that will fire a *Timer expired* event in the future, or to cancel a previously set timer. You may also cancel all timers.
+  * In **When event(s) occur** select at least one type of event that describes when you'd like the associated actions to run. You can choose from:
+    * **Party created** occurs when a package party is created.
+    * **Party activated** occurs when a package party is first activated to process the package.
+    * **Party retrieved document** occurs when a package party first retrieves a document.
+    * **Party review document** occurs when a package party has filled out the form or is signing and clicks the review button. The party cannot continue to review the completed document if any action produces an error or warning message.
+    * **Party completed document** occurs when a package party completes a given document. The party cannot complete the document if any action produces an error or warning message.
+    * **Party view completed document** occurs when a package party views a document that has already been completed.
+    * **Party saved document** occurs when a party clicks the 'Save' button, such as updating a document via the `ESF_reports_access` party when accessing the transaction from a report.
+    * **Party completed** occurs when a package party complete all documents in the package that are assigned to him or her.
+    * **Party transferred** occurs if a user transfers a given package party to another person through the transaction details page in reports and general transaction search. This occurs when a transaction is started and it turns out there was an error, such as invalid email address, or you find another person actually needs to process it.
+    * **Transaction started** occurs when the transaction is first started.
+    * **Transaction completed** occurs when the transaction is completed.
+    * **Transaction canceled** occurs when the transaction is canceled.
+    * **Timer expired** occurs when a user-defined timer expires. Because a timer fires independently in the future (no party is processing a document at the time), you should not select limiting documents or parties. A timer expired event can fire even after the transaction is completed, but it will be ignored if the transaction is canceled or suspended at the time it expires.
+  * In **Limit only to documents (optional)** check any documents if the actions should only fire when the selected event(s) occur, but also only when the specified document is being processed. If you do not select any, then it will not matter which document is involved.
+  * In **Limit only to parties (optional)** check any parties if the actions should only fire when the selected event(s) occur, but also only when the specified party is processing the transaction. If you do no select any, then it will not matter which party is involved.
+  * In **Actions** you can drag to re-order existing actions or click the **Delete** button to remove it.
+  * Click the **Add action** button to add the actions you'd like to occur when the specified event arises, possibly limited based on the documents and parties selected.  
+    * Choose **Set field action** to change any field values in your documents. 
+    * Choose **Calculate field value** to calculate a value (add, subtract, multiply, divide). 
+    * Choose **Calculate date value** to calculate a date by adding a positive (future) or negative (past) number of days, weeks, months or years. 
+    * Choose **Calculate monthly payment** to calculate a monthly payment amount based on the loan amount, term in months, and interest rate (APR).
+    * Choose **Send email** to send an email. You only need to send emails that are not invitations for a party. Party invitations are specified in the package party configuration.
+    * Choose **HTTP send data** to send data to another system via HTTP(S) GET/POST.
+    * Choose **Change tran/party status** to cancel the transaction now or in the future, clear a future auto-cancel, skip a party step or skip an entire document. 
+    * Choose **Show error/message** to display a message or report an error to the user (mostly used during the **Party review document** and **Party completed page** events).
+    * Choose **PayPal direct charge** to specify credit card fields in your document that will be submitted to the PayPal NVP API for a credit card sale.
+    * Choose **Change File field access** to block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing. 
+    * Choose **Set/cancel timer** to set a new timer that will fire a **Timer expired** event in the future, or to cancel a previously set timer. You may also cancel all timers.
 
-http://open.esignforms.com/images/HowToGuidesWiki/packageAddActionButton.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/packageAddActionButton.png)
 
-Click *Ok* to keep any changes, otherwise click *Cancel*.
+Click **Ok** to keep any changes, otherwise click **Cancel**.
 
-Click *Close* to close the custom logic window.
+Click **Close** to close the custom logic window.
 
-Click *Delete* to delete the selected custom logic rule.
+Click **Delete** to delete the selected custom logic rule.
 
-_Tip: To save your changes, remember to click the *Save* button for the package._
+_Tip: To save your changes, remember to click the **Save** button for the package._
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
-
-=== Conditional actions ===
+### Conditional actions
 
 When you configure an action, you can specify a condition that will be checked before running your action. Conditions can be arbitrarily complex, but in practice few are.  
 
-By default, the initial condition associated with an action is called *AND* and by itself does nothing more than ensure all sub-conditions added to it must all be true to pass the test. You can convert it to an *OR* condition so that only one of the sub-conditions added to it must be true to pass the test. 
+By default, the initial condition associated with an action is called **AND** and by itself does nothing more than ensure all sub-conditions added to it must all be true to pass the test. You can convert it to an *OR* condition so that only one of the sub-conditions added to it must be true to pass the test. 
 
-Or you can *negate* any condition which basically evaluates to the opposite (also known as *NOT*), so if your condition is true, negating it means it will not pass, but if your condition is false, then negating it means it will pass.
+Or you can **negate** any condition which basically evaluates to the opposite (also known as **NOT**), so if your condition is true, negating it means it will not pass, but if your condition is false, then negating it means it will pass.
 
-http://open.esignforms.com/images/HowToGuidesWiki/ConditionsOnPackageActions.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/ConditionsOnPackageActions.png)
 
 On the left side of the action configuration shows the condition editor.
 
-http://open.esignforms.com/images/HowToGuidesWiki/ConditionsOnPackageActionsNoConditions.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/ConditionsOnPackageActionsNoConditions.png)
 
-Initially, when there are no conditions yet set, it prompts you to Right-Click to add a new condition to the default *AND* condition. The top level condition must be an *AND* or *OR* condition. You cannot delete this top level condition, but you can convert the default AND to an OR condition, and you can of course negate whichever you choose.
+Initially, when there are no conditions yet set, it prompts you to Right-Click to add a new condition to the default **AND** condition. The top level condition must be an **AND** or **OR** condition. You cannot delete this top level condition, but you can convert the default AND to an OR condition, and you can of course negate whichever you choose.
 
 You may also click and drag a condition to a new location, but you cannot put any condition above or below the top level AND or OR condition. There can only be one top level condition and it must be an AND or an OR condition.
 
-Right-click on *(Right-click to add conditions to AND)* to add new conditions to the top level AND condition:
+Right-click on **(Right-click to add conditions to AND)** to add new conditions to the top level AND condition:
 
-http://open.esignforms.com/images/HowToGuidesWiki/ConditionsOnPackageActionsList.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/ConditionsOnPackageActionsList.png)
 
-  * Click *Negate condition* to convert the selected condition to do the opposite of what it normally would be, also known as *NOT* the condition.
-  * Click *Convert to OR condition* to change a selected AND condition (all conditions added to it must be true) to an OR condition (one condition added to it must be true). When the condition is an OR condition already, this option will let you convert it to an AND condition.
-  * Click *Add OR condition* if you need to add a condition that itself is true only if one of the sub-conditions you add to it is true.
-  * Click *Add AND condition* if you need to add a condition that itself is true only if all of the sub-conditions you add to it are true.
-  * Click *Add COMPARISON check* to a condition with tests if a field equals, starts with, ends with or contains another value.
-  * Click *Add ALL FIELDS BLANK check* to add a condition in which all fields you specify must be blank (have no value). If you negate this check, it means "ANY FIELD is NON-BLANK," that is, it's true if any of the list fields has a value. You can just specify a single field to check.
-  * Click *Add ANY FIELD BLANK check* to add a condition in which any (at least one) of the fields you specify must be blank. If you negate this check, it means "ALL FIELDS are NON-BLANK," that is, it's true if all of the list of fields have a value. You can just specify a single field to check.
-  * Click *Add SOME BUT NOT ALL FIELDS BLANK check* to add a condition in which at least one field is blank and at least one field has a value. To work as expected, you must specify at least two fields.
-  * Click *Add EXPIRED TIMER check* to add a condition that checks if a specific timer expired. Generally, this is only used when the custom logic action is for a *Timer expired* event.
+  * Click **Negate condition** to convert the selected condition to do the opposite of what it normally would be, also known as **NOT** the condition.
+  * Click **Convert to OR condition** to change a selected AND condition (all conditions added to it must be true) to an OR condition (one condition added to it must be true). When the condition is an OR condition already, this option will let you convert it to an AND condition.
+  * Click **Add OR condition** if you need to add a condition that itself is true only if one of the sub-conditions you add to it is true.
+  * Click **Add AND condition** if you need to add a condition that itself is true only if all of the sub-conditions you add to it are true.
+  * Click **Add COMPARISON check** to a condition with tests if a field equals, starts with, ends with or contains another value.
+  * Click **Add ALL FIELDS BLANK check** to add a condition in which all fields you specify must be blank (have no value). If you negate this check, it means "ANY FIELD is NON-BLANK," that is, it's true if any of the list fields has a value. You can just specify a single field to check.
+  * Click **Add ANY FIELD BLANK check** to add a condition in which any (at least one) of the fields you specify must be blank. If you negate this check, it means "ALL FIELDS are NON-BLANK," that is, it's true if all of the list of fields have a value. You can just specify a single field to check.
+  * Click **Add SOME BUT NOT ALL FIELDS BLANK check** to add a condition in which at least one field is blank and at least one field has a value. To work as expected, you must specify at least two fields.
+  * Click **Add EXPIRED TIMER check** to add a condition that checks if a specific timer expired. Generally, this is only used when the custom logic action is for a **Timer expired** event.
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
-
-==== All blank condition ====
+#### All blank condition
 
 After you have added or changed a condition, just click on the condition to configure it further. 
 
 AND and OR conditions have no specific condition editors, so for these special types of conditions, you just right-click on them to negate them, convert them from one type to the other, delete it (and all of its sub-conditions), or to add further sub-conditions to them.
 
-You can also negate this condition by checking the *Negate condition (NOT)* box. Note this applies to the entire condition, not any given field specification.
+You can also negate this condition by checking the **Negate condition (NOT)** box. Note this applies to the entire condition, not any given field specification.
 
-Click on the *All blank:* condition to change which fields are checked to be blank. You can specify one or more fields to check. A popup editor will appear.
+Click on the **All blank:** condition to change which fields are checked to be blank. You can specify one or more fields to check. A popup editor will appear.
 
-http://open.esignforms.com/images/HowToGuidesWiki/ConditionsOnPackageActionsAllBlank.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/ConditionsOnPackageActionsAllBlank.png)
 
-Click the *Add field to check if blank* button to specify a new field to check that it's blank (has no value).
+Click the **Add field to check if blank** button to specify a new field to check that it's blank (has no value).
 
-http://open.esignforms.com/images/HowToGuidesWiki/ConditionsOnPackageActionsAllBlankForm.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/ConditionsOnPackageActionsAllBlankForm.png)
 
-  * Choose from *In document* the name of the document where the field to check resides.
-  * Choose from *Field* the name of the field in the selected document to check.
+  * Choose from **In document** the name of the document where the field to check resides.
+  * Choose from **Field** the name of the field in the selected document to check.
  
 You can specify one or more fields to check. In this case, all specified fields must be blank to pass the test.
 
 If you negate this condition (NOT ALL BLANK), it passes if any of the fields specified has a value (ANY NON-BLANK).
 
-Like always, click *Ok* to save your changes. Click *Cancel* to abandon the change. Click *Close* to close the popup window. Click *Delete* to delete a selected field check.
+Like always, click **Ok** to save your changes. Click **Cancel** to abandon the change. Click **Close** to close the popup window. Click **Delete** to delete a selected field check.
 
-_Tip: To save your changes, you will want to click the *Ok* button on the custom logic rule as well as click the *Save* button for the package. Once you do, when  you click on the *IF condition* button, your conditions will be updated._
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package. Once you do, when  you click on the **IF condition** button, your conditions will be updated._
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+#### Any blank condition
 
-==== Any blank condition ====
-
-Like the [#All_blank_condition All blank condition], *Any blank* works the same way except that it is true if any of the fields you specify is blank. At least one blank field must be present to be true.
+Like the [All blank condition](#All_blank_condition), **Any blank** works the same way except that it is true if any of the fields you specify is blank. At least one blank field must be present to be true.
 
 If you negate this condition (NOT ANY BLANK), it passes if all of the fields specified have a value (ALL NON-BLANK).
 
-==== Some but not all fields blank condition ====
+#### Some but not all fields blank condition
 
-Like the [#All_blank_condition All blank condition], *Some but not all blank* works the same way except that it is true if at least one field is blank and at least one field is non-blank (has a value). This condition only makes sense if at least two fields have been specified.
+Like the [All blank condition](#All_blank_condition), **Some but not all blank** works the same way except that it is true if at least one field is blank and at least one field is non-blank (has a value). This condition only makes sense if at least two fields have been specified.
 
 You rarely will negate this condition, but if you do it will be true if all of the fields are blank, or if all of the fields have a value.
 
-==== Comparison condition ====
+#### Comparison condition
 
 You can use a comparison condition to check if a field matches another value.
 
-Click on the *Compare:* condition to change which fields are to be compared. Only a single field comparison can be configured. A popup editor will appear.
+Click on the **Compare:** condition to change which fields are to be compared. Only a single field comparison can be configured. A popup editor will appear.
 
-http://open.esignforms.com/images/HowToGuidesWiki/ConditionsOnPackageActionsComparison.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/ConditionsOnPackageActionsComparison.png)
 
-You can negate this condition by checking the *Negate condition (NOT)* box.
+You can negate this condition by checking the **Negate condition (NOT)** box.
 
-  * Choose from *In document* the name of the document where the field to check resides.
-  * Choose from *Field* the name of the field in the selected document to check.
-  * Choose from *Comparator* the type of comparison to perform. Fields that are integers, decimals, money, dates or date+time, you generally want to limit the comparator to the equals, less than and greater than as the others will treat these types as if there were strings.
-    * *Equals* will match if  the two string values are the same. 
-    * *Starts with* will match if the field starts with a given value. 
-    * *Ends with* will match if the field ends with a given value. 
-    * *Contains* will match if the field contains the other value anywhere within its value.
-    * *Less than* will match if the field's value is less than the other value.
-    * *Less than or equals* will match if the field's value is less than or equals the other value.
-    * *Greater than* will match if the field's value is greater than the other value.
-    * *Greater than or equals* will match if the field's value is greater than or equals the other value.
-    * *Same length* will match if the field's value has the same length as the other value.
-    * *Shorter than* will match if the field's value is shorter than the length of the other value.
-    * *Shorter than or same length* will match if the field's value is shorter than or the same length as the other value.
-    * *Longer than* will match if the field's value is longer than the length of the other value.
-    * *Longer than or same length* will match if the field's value is longer than or the same length as the other value.
-  * Set the *Literal or field spec (${})* to the value to check against the specified field. It can be a simple string literal, or it can contains a field specification like ${DocumentName.FieldName} to compare against another field value.
-  * Check the *Case sensitive?* box if you want the comparison to be case sensitive (uppercase and lowercase letters must match exactly). The default (unchecked) allows a match regardless, so "Bob" would be equal to "BOB".
+  * Choose from **In document** the name of the document where the field to check resides.
+  * Choose from **Field** the name of the field in the selected document to check.
+  * Choose from **Comparator** the type of comparison to perform. Fields that are integers, decimals, money, dates or date+time, you generally want to limit the comparator to the equals, less than and greater than as the others will treat these types as if there were strings.
+    * **Equals** will match if  the two string values are the same. 
+    * **Starts with** will match if the field starts with a given value. 
+    * **Ends with** will match if the field ends with a given value. 
+    * **Contains** will match if the field contains the other value anywhere within its value.
+    * **Less than** will match if the field's value is less than the other value.
+    * **Less than or equals** will match if the field's value is less than or equals the other value.
+    * **Greater than** will match if the field's value is greater than the other value.
+    * **Greater than or equals** will match if the field's value is greater than or equals the other value.
+    * **Same length** will match if the field's value has the same length as the other value.
+    * **Shorter than** will match if the field's value is shorter than the length of the other value.
+    * **Shorter than or same length** will match if the field's value is shorter than or the same length as the other value.
+    * **Longer than** will match if the field's value is longer than the length of the other value.
+    * **Longer than or same length** will match if the field's value is longer than or the same length as the other value.
+  * Set the **Literal or field spec (${})** to the value to check against the specified field. It can be a simple string literal, or it can contains a field specification like `${DocumentName.FieldName}` to compare against another field value.
+  * Check the **Case sensitive?** box if you want the comparison to be case sensitive (uppercase and lowercase letters must match exactly). The default (unchecked) allows a match regardless, so "Bob" would be equal to "BOB".
  
 If you negate this condition (NOT COMPARISON), it passes if the field does not match the specified value.
 
-Like always, click *Ok* to save your changes. Click *Cancel* to abandon the change. Click *Close* to close the popup window. 
+Like always, click **Ok** to save your changes. Click **Cancel** to abandon the change. Click **Close** to close the popup window. 
 
-_Tip: To save your changes, you will want to click the *Ok* button on the custom logic rule as well as click the *Save* button for the package._
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+#### Expired timer condition
 
-==== Expired timer condition ====
+Click the **Add expired timer check** button to specify a new timer to check if it just expired.
 
-Click the *Add expired timer check* button to specify a new timer to check if it just expired.
-
-http://open.esignforms.com/images/HowToGuidesWiki/ConditionsOnPackageActionsTimerExpiredForm.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/ConditionsOnPackageActionsTimerExpiredForm.png)
 
   * Specify the name of the timer to check if it expired. The timer name is not case sensitive. The corresponding timer is named in a SET TIMER action.
  
 If your condition should be true if any one of several timers expired, simply add additional timers. The condition will be true if any one of the listed timers expired.  You can think of this as a list of timers checked with an OR condition. A 'timer expired' event will occur only after one timer has expired.
 
-Like always, click *Ok* to save your changes. Click *Cancel* to abandon the change. Click *Close* to close the popup window. Click *Delete* to delete a selected field check.
+Like always, click **Ok** to save your changes. Click **Cancel** to abandon the change. Click **Close** to close the popup window. Click **Delete** to delete a selected field check.
 
-_Tip: To save your changes, you will want to click the *Ok* button on the custom logic rule as well as click the *Save* button for the package. Once you do, when  you click on the *IF condition* button, your conditions will be updated._
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package. Once you do, when  you click on the **IF condition** button, your conditions will be updated._
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+### Set field value action
 
-=== Set field value action ===
+When you need to change (or clear) a value, use the **Set field value** action. Click the **Add field to set** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addFieldToSetButton.png) to add a new field to set. Or you can click on a previously created rule to update it.
 
-When you need to change (or clear) a value, use the *Set field value* action. Click the *Add field to set* button http://open.esignforms.com/images/HowToGuidesWiki/addFieldToSetButton.png to add a new field to set. Or you can click on a previously created rule to update it.
+![](http://open.esignforms.com/images/HowToGuidesWiki/setFieldValueAction.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/setFieldValueAction.png
+  * For **In document** select the document where the field exists that will be set.
+  * For **Set field** select the field in the selected document that will be set.
+  * For **New value or field spec to use** enter a literal value (or leave blank to blank out the field) or `${ }` notation to specify the new value for the field.
+  * Check **Block further party edits** only if after setting the value no further edits will be required by parties. This is typically used in situations where a document is used both standalone as well as in a package. For example, when standalone, all of the fields will be filled in by the party. But when in a package, one or more fields may be set from values entered on previous documents (such as name, ID, address, etc.), and once set with those values, the party should not be allowed to change them further.
+  * Select zero or more **Transforms** to apply to the value determined by evaluating the **New value or field spec to use**. There is no guarantee on the order multiple transforms will take place if more than one is selected.
+    * **UPPERCASE** will convert all characters to uppercase letters.
+    * **lowercase** will convert all characters to lowercase letters.
+    * **Capitalize first** will capitalize the first letter only.
+    * **Capitalize First, Lowercase Others** will capitalize the first letter in each "word" and make the other letters lowercase.
+    * **Compress whitespace** will convert multiple whitespace characters into a single space. This is most useful when concatenating fields, some of which may have not value, so extra spaces are removed.
+    * **Strip whitespace** will remove all whitespace characters.
+    * **Trim whitespace** will remove all leading and trailing whitespace characters.
+    * **Numbers only** will remove all characters that are not digits or whitespace.
+    * **Alphabetic only** will remove all characters that are not letters or whitespace.
+    * **Alphanumeric only** will remove all characters that are not letters, numbers or whitespace.
+    * **First character only** will remove all characters after the first. This is a shorthand for using a substring offset of 0 with a length of 1.
+  * **SubString offset** is used to extract a portion of the value. The offset specifies the number of characters to skip from the beginning. Leave blank to keep the entire value. Specify 0 to include from the beginning.
+  * **Substring length** (appears only if a substring offset is specified) is the number of characters after skipping the specified number of offset characters. If blank (or number less than 1 or longer than the actual number of remaining characters), it will return all characters after the offset characters are skipped. In the string "1234567890" if the offset is 5 and the length is 4, you end u with "6789".
 
-  * For *In document* select the document where the field exists that will be set.
-  * For *Set field* select the field in the selected document that will be set.
-  * For *New value or field spec to use* enter a literal value (or leave blank to blank out the field) or `${ }` notation to specify the new value for the field.
-  * Check *Block further party edits* only if after setting the value no further edits will be required by parties. This is typically used in situations where a document is used both standalone as well as in a package. For example, when standalone, all of the fields will be filled in by the party. But when in a package, one or more fields may be set from values entered on previous documents (such as name, ID, address, etc.), and once set with those values, the party should not be allowed to change them further.
-  * Select zero or more *Transforms* to apply to the value determined by evaluating the *New value or field spec to use*. There is no guarantee on the order multiple transforms will take place if more than one is selected.
-    * *UPPERCASE* will convert all characters to uppercase letters.
-    * *lowercase* will convert all characters to lowercase letters.
-    * *Capitalize first* will capitalize the first letter only.
-    * *Capitalize First, Lowercase Others* will capitalize the first letter in each "word" and make the other letters lowercase.
-    * *Compress whitespace* will convert multiple whitespace characters into a single space. This is most useful when concatenating fields, some of which may have not value, so extra spaces are removed.
-    * *Strip whitespace* will remove all whitespace characters.
-    * *Trim whitespace* will remove all leading and trailing whitespace characters.
-    * *Numbers only* will remove all characters that are not digits or whitespace.
-    * *Alphabetic only* will remove all characters that are not letters or whitespace.
-    * *Alphanumeric only* will remove all characters that are not letters, numbers or whitespace.
-    * *First character only* will remove all characters after the first. This is a shorthand for using a substring offset of 0 with a length of 1.
-  * *Subtring offset* is used to extract a portion of the value. The offset specifies the number of characters to skip from the beginning. Leave blank to keep the entire value. Specify 0 to include from the beginning.
-  * *Substring length* (appears only if a substring offset is specified) is the number of characters after skipping the specified number of offset characters. If blank (or number less than 1 or longer than the actual number of remaining characters), it will return all characters after the offset characters are skipped. In the string "1234567890" if the offset is 5 and the length is 4, you end u with "6789".
+Click the **Ok** button to keep your changes, or click **Cancel**.
 
-Click the *Ok* button to keep your changes, or click *Cancel*.
+Click the **Close** button to close the set field value actions window.
 
-Click the *Close* button to close the set field value actions window.
-
-Click the *Delete* button to delete the selected action.
+Click the **Delete** button to delete the selected action.
 
 Note that you can set multiple fields at the same time using this view.
 
-_Tip: To save your changes, you will want to click the *Ok* button on the custom logic rule as well as click the *Save* button for the package._
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+### Calculate field value action
 
-=== Calculate field value action ===
-
-When you need to calculate a value (add, subtract, multiple or divide), use the *Calculate field value* action. Click the *Add field to calculate* button http://open.esignforms.com/images/HowToGuidesWiki/addFieldToCalculateButton.png to add a new field to calculate. Or you can click on a previously created rule to update it.
+When you need to calculate a value (add, subtract, multiple or divide), use the **Calculate field value** action. Click the **Add field to calculate** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addFieldToCalculateButton.png) to add a new field to calculate. Or you can click on a previously created rule to update it.
 
 This is only available for Integer, Decimal and Money fields.
 
-http://open.esignforms.com/images/HowToGuidesWiki/calculateFieldValueAction.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/calculateFieldValueAction.png)
 
 You can think of this as doing the following in code:
 `InDocument.SetField = FromDocument.Field OPERATOR FromDocument.Field`
 
-  * For *In document* select the document where the field exists that will be set to the calculated value.
-  * For *Set field* select the field in the selected "in document" that will be set by the calculation. This is the field that is changed.
-  * For *From document* (left side of operator) select the document where the first field can be found. 
-  * For *Field* (left side of operator) select the field in the selected "from document" that will be used in the calculation. This field is not changed.
-  * For *Operator* select the operation to be applied to the left and right hand fields. `+` means addition; `-` means subtraction; `*` means multiplication; and `/` means division.
-  * For *From document* (right side of operator) select the document where the second field can be found. 
-  * For *Field* (right side of operator) select the field in the selected "from document" that will be used in the calculation. This field is not changed.
+  * For **In document** select the document where the field exists that will be set to the calculated value.
+  * For **Set field** select the field in the selected "in document" that will be set by the calculation. This is the field that is changed.
+  * For **From document** (left side of operator) select the document where the first field can be found. 
+  * For **Field** (left side of operator) select the field in the selected "from document" that will be used in the calculation. This field is not changed.
+  * For **Operator** select the operation to be applied to the left and right hand fields. `+` means addition; `-` means subtraction; `*` means multiplication; and `/` means division.
+  * For **From document** (right side of operator) select the document where the second field can be found. 
+  * For **Field** (right side of operator) select the field in the selected "from document" that will be used in the calculation. This field is not changed.
 
-Click the *Ok* button to keep your changes, or click *Cancel*.
+Click the **Ok** button to keep your changes, or click **Cancel**.
 
-Click the *Close* button to close the calculate field value actions window.
+Click the **Close** button to close the calculate field value actions window.
 
-Click the *Delete* button to delete the selected action.
+Click the **Delete** button to delete the selected action.
 
 Note that you can calculate multiple fields at the same time using this view. Also, if you have a multi-step calculation, you can set the field to the first party of the calculation, and then in the next calculation reference that field in the left or right side to perform more operations on it.
 
-_Tip: To save your changes, you will want to click the *Ok* button on the custom logic rule as well as click the *Save* button for the package._
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+### Calculate monthly payment action
 
-=== Calculate monthly payment action ===
+When you need to calculate a monthly payment, use the **Calculate monthly payment** action. Click the **Add payment to calculate** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addPaymentToCalculateButton.png) to add a new payment to calculate. Or you can click on a previously created rule to update it.
 
-When you need to calculate a monthly payment, use the *Calculate monthly payment* action. Click the *Add payment to calculate* button http://open.esignforms.com/images/HowToGuidesWiki/addPaymentToCalculateButton.png to add a new payment to calculate. Or you can click on a previously created rule to update it.
+![](http://open.esignforms.com/images/HowToGuidesWiki/calculateMonthlyPaymentAction.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/calculateMonthlyPaymentAction.png
+  * For **In document** select the document where the field exists that will be set to the calculated monthly payment value.
+  * For **Set monthly payment field** select the "Money" field in the selected "in document" that will be set by the calculation. This is the field that is changed.
+  * For **From document** select the document where the amount financed field can be found. 
+  * For **Amount financed field** select the "Money" field in the selected "from document" that will be used in the calculation. This field is not changed.
+  * For **From document** select the document where the annual interest rate field can be found. 
+  * For **Annual interest rate field** select the "Decimal" field in the selected "from document" that will be used in the calculation. This field is not changed.
+  * For **From document** select the document where the number of monthly payments field can be found. 
+  * For **Number of monthly payments field** select the "Integer" field in the selected "from document" that will be used in the calculation. This field is not changed.
 
-  * For *In document* select the document where the field exists that will be set to the calculated monthly payment value.
-  * For *Set monthly payment field* select the "Money" field in the selected "in document" that will be set by the calculation. This is the field that is changed.
-  * For *From document* select the document where the amount financed field can be found. 
-  * For *Amount financed field* select the "Money" field in the selected "from document" that will be used in the calculation. This field is not changed.
-  * For *From document* select the document where the annual interest rate field can be found. 
-  * For *Annual interest rate field* select the "Decimal" field in the selected "from document" that will be used in the calculation. This field is not changed.
-  * For *From document* select the document where the number of monthly payments field can be found. 
-  * For *Number of monthly payments field* select the "Integer" field in the selected "from document" that will be used in the calculation. This field is not changed.
+Click the **Ok** button to keep your changes, or click **Cancel**.
 
-Click the *Ok* button to keep your changes, or click *Cancel*.
+Click the **Close** button to close the calculate monthly payment value actions window.
 
-Click the *Close* button to close the calculate monthly payment value actions window.
-
-Click the *Delete* button to delete the selected action.
+Click the **Delete** button to delete the selected action.
 
 Note that you can calculate multiple monthly payments at the same time using this view.
 
-_Tip: To save your changes, you will want to click the *Ok* button on the custom logic rule as well as click the *Save* button for the package._
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+### Send email action
 
-=== Send email action ===
+When you need to send an email other than the party activation email (which is set in the [package party view](#Package_party_configuration)), use the **Send email** action. Click the **Add email to send** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addEmailToSendButton.png) to add a new email to send. Or you can click on a previously created rule to update it.
 
-When you need to send an email other than the party activation email (which is set in the [#Package_party_configuration package party view]), use the *Send email* action. Click the *Add email to send* button http://open.esignforms.com/images/HowToGuidesWiki/addEmailToSendButton.png to add a new email to send. Or you can click on a previously created rule to update it.
+![](http://open.esignforms.com/images/HowToGuidesWiki/sendEmailAction.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/sendEmailAction.png
+  * For **Email template** choose the email template to send.
+  * For **For party (${LINK})** select the party whose unique link will be used anywhere `${LINK}` is specified in the selected email template. Note that whoever receives such a link will be able to act as that party.
+  * For **Email address spec (${EMAIL})** enter an email address or `${ }` field specification that will resolve to the email address to send to. This will replace the `${EMAIL}` wherever used in the selected email template. If the **For party** above is selected and this email address specification is blank (or set to `${EMAIL}` -- better to leave blank), the system will attempt to use the configured package party's email notification specification.
+  * For **Attach document(s)** select one or more documents from the package to send with the email. This will be the document snapshot that exists for the selected document and party. Of course, you can also choose the "Latest" party for a document to send whatever is the latest snapshot of that document at the time the email is being sent.
+  * Check **Attach as PDF** to combine the document snapshots into a single PDF file rather than sending them as attached HTML files. If any of the selected documents is configured for 'Landscape' orientation then all documents will be rendered as landscape in the PDF.
+  * If **Attach as PDF** is selected, a **PDF file name spec** is shown so you can give the file name of the attached PDF. It's can be a simple file name, such as `Agreement.pdf`, or it may include field specifications and properties for a customized name, such as `Agreement for ${firstName} ${lastName}.pdf`.
+  * If your package allows for files to be uploaded and attached to the transaction, an **Attach uploaded file(s)** selection list will appear so you can include any of those files to the email as well.
 
-  * For *Email template* choose the email template to send.
-  * For *For party (${LINK})* select the party whose unique link will be used anywhere `${LINK}` is specified in the selected email template. Note that whoever receives such a link will be able to act as that party.
-  * For *Email address spec (${EMAIL})* enter an email address or `${ }` field specification that will resolve to the email address to send to. This will replace the `${EMAIL}` wherever used in the selected email template. If the *For party* above is selected and this email address specification is blank (or set to `${EMAIL}` -- better to leave blank), the system will attempt to use the configured package party's email notification specification.
-  * For *Attach document(s)* select one or more documents from the package to send with the email. This will be the document snapshot that exists for the selected document and party. Of course, you can also choose the "Latest" party for a document to send whatever is the latest snapshot of that document at the time the email is being sent.
-  * Check *Attach as PDF* to combine the document snapshots into a single PDF file rather than sending them as attached HTML files. If any of the selected documents is configured for 'Landscape' orientation then all documents will be rendered as landscape in the PDF.
-  * If *Attach as PDF* is selected, a *PDF file name spec* is shown so you can give the file name of the attached PDF. It's can be a simple file name, such as `Agreement.pdf`, or it may include field specifications and properties for a customized name, such as `Agreement for ${firstName} ${lastName}.pdf`.
-  * If your package allows for files to be uploaded and attached to the transaction, an *Attach uploaded file(s)* selection list will appear so you can include any of those files to the email as well.
+Click the **Ok** button to keep your changes, or click **Cancel**.
 
-Click the *Ok* button to keep your changes, or click *Cancel*.
+Click the **Close** button to close the send email actions window.
 
-Click the *Close* button to close the send email actions window.
-
-Click the *Delete* button to delete the selected action.
+Click the **Delete** button to delete the selected action.
 
 Note that you can send multiple emails at the same time using this view.
 
-_Tip: To save your changes, you will want to click the *Ok* button on the custom logic rule as well as click the *Save* button for the package._
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+### HTTP send data action
 
-=== HTTP send data action ===
+When you need to send data to another system (integration of applications), use the **HTTP send data** action. Click the **Add HTTP Send** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addHTTPSendButton.png) to add a new set of data to send to a specific URL. Or you can click on a previously created rule to update it.
 
-When you need to send data to another system (integration of applications), use the *HTTP send data* action. Click the *Add HTTP Send* button http://open.esignforms.com/images/HowToGuidesWiki/addHTTPSendButton.png to add a new set of data to send to a specific URL. Or you can click on a previously created rule to update it.
+![](http://open.esignforms.com/images/HowToGuidesWiki/HTTPSendAction.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/HTTPSendAction.png
-
-  * For *Method* choose the HTTP method to send the data to the specified URL, either a GET or a POST. In general, use POST unless a GET is all that you can use as GET requests will generally record all of your data parameters into web server logs that may not be secure if the data you are sending should be secure.
-  * For *URL* specify the URL that will accept your data. It must begin with `http://` (data is in the clear over the Internet) or `https://` (data will be encrypted over the Internet), then have the server domain name and optional port number, along with any path specifiers. Alternatively, you can start with `${urlspec}` that expands to the URL. You can even include some hard-coded name-value params with optional field specs.  A typical URL looks like `https://open.esignforms.com/demo/HttpVariableTester.jsp`.  Note that every deployment has just such an URL available using your deployment's server name and application name. You can use this when testing as it will echo back all of the data it receives and can be used to help ensure you are sending the data you expect. If your URL needs to change based on Test versus Production modes, we recommend using a propertyset to configure the URL so that when in test mode it will use the same property name with `_TEST` added as a suffix. You can then set the HTTP Send Action's URL to something like `${property:MyConfig.URL}` which will expand at run-time (and when in test mode, it will automatically find property `MyConfig.URL_TEST` if you have defined it).
-  * For *Max attempts* enter the number of times to attempt to send the data. Each attempt is recorded, including both the request sent and the response received. If the attempt is considered a success, no further attempts will be made.  If the attempt is not considered a success, it will try again if you specify a value greater than 1.
-  * For *Retry (minutes)* select the number of minutes that should pass before a retry is attempted. This only has meaning if *Max attempts* is greater than 1.
-  * For *Limit successful HTTP status codes* enter one or more numbers (standard HTTP status codes) separated by semicolons (;) that must be returned by the URL to indicate a successful send. Note that '200' is the normal HTTP status for a successful request. Leave this field blank if the HTTP status code should be ignored.
-  * For *Purpose/reason spec* enter a literal and/or field specification that explains why the HTTP Send is taking place. The reason appears in the transaction activity log.
-  * For *Match type* select the type of match to apply to the response returned from the URL to determine if it was a successful request. 
-    * The match type *Anything* means that any response would indicate a success (this is not recommended unless you can rely on the HTTP status codes instead). 
-    * *Must contain* means that the response must contain the associated value somewhere in the response to be considered successful.
-    * *Must not contain* means that the response must not contain the associated value anywhere in the response to be considered successful.
-    * *Must start with* means that the response must start with the associated value to be considered successful.
-    * *Must not start with* means that the response must not start with the associated value to be considered successful.
-    * *Must match regular expression* means that the [http://docs.oracle.com/javase/tutorial/essential/regex/ Java regular expression] must find a match in the response to be considered successful.
-    * *Must not match regular expression* means that the [http://docs.oracle.com/javase/tutorial/essential/regex/ Java regular expression] must not find a match in the response to be considered successful.
-  * For *Successful response it matches this value* specify a literal string (or a regular expression if the match type is for a regular expression) to apply based on the selected match type. This is generally a value that is included in the response that indicates it was successfully received.
+  * For **Method** choose the HTTP method to send the data to the specified URL, either a GET or a POST. In general, use POST unless a GET is all that you can use as GET requests will generally record all of your data parameters into web server logs that may not be secure if the data you are sending should be secure.
+  * For **URL** specify the URL that will accept your data. It must begin with `http://` (data is in the clear over the Internet) or `https://` (data will be encrypted over the Internet), then have the server domain name and optional port number, along with any path specifiers. Alternatively, you can start with `${urlspec}` that expands to the URL. You can even include some hard-coded name-value params with optional field specs.  A typical URL looks like `https://open.esignforms.com/demo/HttpVariableTester.jsp`.  Note that every deployment has just such an URL available using your deployment's server name and application name. You can use this when testing as it will echo back all of the data it receives and can be used to help ensure you are sending the data you expect. If your URL needs to change based on Test versus Production modes, we recommend using a propertyset to configure the URL so that when in test mode it will use the same property name with `_TEST` added as a suffix. You can then set the HTTP Send Action's URL to something like `${property:MyConfig.URL}` which will expand at run-time (and when in test mode, it will automatically find property `MyConfig.URL_TEST` if you have defined it).
+  * For **Max attempts** enter the number of times to attempt to send the data. Each attempt is recorded, including both the request sent and the response received. If the attempt is considered a success, no further attempts will be made.  If the attempt is not considered a success, it will try again if you specify a value greater than 1.
+  * For **Retry (minutes)** select the number of minutes that should pass before a retry is attempted. This only has meaning if **Max attempts** is greater than 1.
+  * For **Limit successful HTTP status codes** enter one or more numbers (standard HTTP status codes) separated by semicolons (;) that must be returned by the URL to indicate a successful send. Note that '200' is the normal HTTP status for a successful request. Leave this field blank if the HTTP status code should be ignored.
+  * For **Purpose/reason spec** enter a literal and/or field specification that explains why the HTTP Send is taking place. The reason appears in the transaction activity log.
+  * For **Match type** select the type of match to apply to the response returned from the URL to determine if it was a successful request. 
+    * The match type **Anything** means that any response would indicate a success (this is not recommended unless you can rely on the HTTP status codes instead). 
+    * **Must contain** means that the response must contain the associated value somewhere in the response to be considered successful.
+    * **Must not contain** means that the response must not contain the associated value anywhere in the response to be considered successful.
+    * **Must start with** means that the response must start with the associated value to be considered successful.
+    * **Must not start with** means that the response must not start with the associated value to be considered successful.
+    * **Must match regular expression** means that the [Java regular expression](http://docs.oracle.com/javase/tutorial/essential/regex/) must find a match in the response to be considered successful.
+    * **Must not match regular expression** means that the [Java regular expression](http://docs.oracle.com/javase/tutorial/essential/regex/) must not find a match in the response to be considered successful.
+  * For **Successful response it matches this value** specify a literal string (or a regular expression if the match type is for a regular expression) to apply based on the selected match type. This is generally a value that is included in the response that indicates it was successfully received.
 
 _(See below for more information about specifying the name-value pairs to send.)_
 
-Click the *Ok* button to keep your changes, or click *Cancel*.
+Click the **Ok** button to keep your changes, or click **Cancel**.
 
-Click the *Close* button to close the HTTP send action window.
+Click the **Close** button to close the HTTP send action window.
 
-Click the *Delete* button to delete the selected action.
+Click the **Delete** button to delete the selected action.
 
 Note that you can send multiple HTTP requests at the same time using this view.
 
-_Tip: To save your changes, you will want to click the *Ok* button on the custom logic rule as well as click the *Save* button for the package._
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
-==== HTTP Send name-value params to send ====
+#### HTTP Send name-value params to send
 
 Next, you need to specify the data you'd like to include in the HTTP(s) GET/POST request that is sent out.
 
-http://open.esignforms.com/images/HowToGuidesWiki/HTTPSendNameValueList.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/HTTPSendNameValueList.png)
 
 You can use drag and drop to reorder the list of fields shown.
 
@@ -1637,200 +1574,190 @@ For document fields, you may optionally change the format for the field. By defa
 
 For literal/field specs, you can also update the value to the specified literal string or field specification using `${}` notation.
 
-Click the *Ok* button to accept and changes made. Click the *Cancel* button to ignore any changes made.  Click the *Delete* button to delete the name-value from being included in the HTTP Send.
+Click the **Ok** button to accept and changes made. Click the **Cancel** button to ignore any changes made.  Click the **Delete** button to delete the name-value from being included in the HTTP Send.
 
-==== Add literals or field specifications http://open.esignforms.com/images/HowToGuidesWiki/addLiteralOrFieldSpecButton.png ====
+#### Add literals or field specifications ![](http://open.esignforms.com/images/HowToGuidesWiki/addLiteralOrFieldSpecButton.png)
 
-For the HTTP Send Action, use the *Add literal or field spec* button to add one literal (with or without a field specification using `${}` notation) to be sent. You will have to update the name and value by clicking on it from the list.
+For the HTTP Send Action, use the **Add literal or field spec** button to add one literal (with or without a field specification using `${}` notation) to be sent. You will have to update the name and value by clicking on it from the list.
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+#### Add document fields ![](http://open.esignforms.com/images/HowToGuidesWiki/addDocumentFieldsButton.png)
 
-==== Add document fields http://open.esignforms.com/images/HowToGuidesWiki/addDocumentFieldsButton.png ====
+For the HTTP Send Action, use the **Add document fields...** button to add one or more fields from your document(s) to be sent. 
 
-For the HTTP Send Action, use the *Add document fields...* button to add one or more fields from your document(s) to be sent. 
+![](http://open.esignforms.com/images/HowToGuidesWiki/HTTPSendDocumentFieldsSelector.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/HTTPSendDocumentFieldsSelector.png
+  * For **Choose a document** select the document that has the fields you'd like to send out.
+  * For **Select fields to add** click on one or more fields from the selected document to send out.
 
-  * For *Choose a document* select the document that has the fields you'd like to send out.
-  * For *Select fields to add* click on one or more fields from the selected document to send out.
-
-Click the *Add* button to add the selected fields to be sent out.  Click *Cancel* to not add any fields.
+Click the **Add** button to add the selected fields to be sent out.  Click **Cancel** to not add any fields.
 
 If the document field is a File type (for uploaded files), the param name you specify will be associated with the BASE-64 encoded file data. Two additional params are automatically included by appending `__fileName` and `__fileMimeType` to your file field's param name to supply the respective file name and mime type as it was uploaded. If multiple files were uploaded, you will receive the set of 3 params multiple times (on the receiving end, this often appears as receiving an array of values).  So if your File field param name is `attachment` then for each uploaded file associated with the field, you'll get params: `attachment` and `attachment__fileName` and `attachment__fileMimeType`.  Note two underbars are used between the param name you supply and these additional fields.
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+#### Add completed documents ![](http://open.esignforms.com/images/HowToGuidesWiki/addCompletedDocumentsButton.png)
 
-==== Add completed documents http://open.esignforms.com/images/HowToGuidesWiki/addCompletedDocumentsButton.png ====
+For the HTTP Send Action, use the **Add completed documents...** button to add one or more document(s) to be sent. 
 
-For the HTTP Send Action, use the *Add completed documents...* button to add one or more document(s) to be sent. 
+![](http://open.esignforms.com/images/HowToGuidesWiki/HTTPSendCompletedDocumentsSelector.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/HTTPSendCompletedDocumentsSelector.png
-
-  * For *Completed document(s)* select one or more completed documents that you'd like to send out. Note you can send any version based on a particular party or the latest party. If multiple documents are selected, you will get multiple 'Param name' param-values sent except for the PDF format that combines them into a single file. Note that if you select a 'Latest' version that happens to be the same version as the a selected party-specific version, only one copy will be sent. Also, if no version exists for a given party (it hasn't taken place yet), no value will be sent with the 'Param name'.
-  * For *Param name* select the name of the parameter that will be used. It defaults to 'document'.
-  * For *Type to send* select the type of document to send. Use 'Document (HTML)' to send the original HTML document the party completed. Use 'Document(PDF)' to send over the selected documents as a combined PDF file.  Use 'Data (XML)' to send over the document's data in XML format. Or use 'Snapshots (XML DSig)' to send over the document and data snapshots as XML, both including their XML digital signatures.
+  * For **Completed document(s)** select one or more completed documents that you'd like to send out. Note you can send any version based on a particular party or the latest party. If multiple documents are selected, you will get multiple 'Param name' param-values sent except for the PDF format that combines them into a single file. Note that if you select a 'Latest' version that happens to be the same version as the a selected party-specific version, only one copy will be sent. Also, if no version exists for a given party (it hasn't taken place yet), no value will be sent with the 'Param name'.
+  * For **Param name** select the name of the parameter that will be used. It defaults to 'document'.
+  * For **Type to send** select the type of document to send. Use 'Document (HTML)' to send the original HTML document the party completed. Use 'Document(PDF)' to send over the selected documents as a combined PDF file.  Use 'Data (XML)' to send over the document's data in XML format. Or use 'Snapshots (XML DSig)' to send over the document and data snapshots as XML, both including their XML digital signatures.
 
 Note that all documents are sent using Base-64 encoding. 
 
 Base-64 encoding converts data into an ASCII format, essentially emitting 4 ASCII characters for every 3 input bytes. It has only three special characters: `+`, `/` and `=` (the equals sign for padding at the end only), but oddly enough all three have special meaning in URLs (and for URL encoding for name-value params for HTTPS GET/POST). Therefore, when viewing the Base-64 encoded data in the HTTP Send logs, you will see URL-encode Base-64, so `+` is replaced by `%2B`, `/` is replaced by `%2F` and `=` is replaced by `%3D`.
 
-Click the *Add* button to add the selected documents to be sent out.  Click *Cancel* to not add any documents.
+Click the **Add** button to add the selected documents to be sent out.  Click **Cancel** to not add any documents.
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+#### Add party LINKs ![](http://open.esignforms.com/images/HowToGuidesWiki/addPartyLINKsButton.png)
 
-==== Add party LINKs http://open.esignforms.com/images/HowToGuidesWiki/addPartyLINKsButton.png ====
+For the HTTP Send Action, use the **Add party LINKs...** button to add one or more party pick up links to be sent. 
 
-For the HTTP Send Action, use the *Add party LINKs...* button to add one or more party pick up links to be sent. 
+![](http://open.esignforms.com/images/HowToGuidesWiki/HTTPSendPartyLINKsSelector.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/HTTPSendPartyLINKsSelector.png
+  * For **LINK for parties** select one or more parties whose pick up LINK you'd like to send out. If multiple parties are selected, you will get multiple 'param name' params sent.
+  * For **Param name** select the name of the parameter that will be used. It defaults to 'partyLink'.
 
-  * For *LINK for parties* select one or more parties whose pick up LINK you'd like to send out. If multiple parties are selected, you will get multiple 'param name' params sent.
-  * For *Param name* select the name of the parameter that will be used. It defaults to 'partyLink'.
+Click the **Add** button to add the selected parties' pick up LINKs to be sent out.  Click **Cancel** to not add any party links.
 
-Click the *Add* button to add the selected parties' pick up LINKs to be sent out.  Click *Cancel* to not add any party links.
+### Change tran/party status action
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+When you need to cancel a transaction (now or in the future), skip a document, skip a party step in your workflow, or activate a party step ahead of its normal workflow sequence, use the **Change tran/party status** action. Click the **Add status change** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addStatusChangeButton.png) to add a new status change. Or you can click on a previously created rule to update it.
 
-=== Change tran/party status action ===
+#### Cancel transaction action
 
-When you need to cancel a transaction (now or in the future), skip a document, skip a party step in your workflow, or activate a party step ahead of its normal workflow sequence, use the *Change tran/party status* action. Click the *Add status change* button http://open.esignforms.com/images/HowToGuidesWiki/addStatusChangeButton.png to add a new status change. Or you can click on a previously created rule to update it.
+Change the **Status change type** to 'Cancel transaction':
 
-==== Cancel transaction action ====
+![](http://open.esignforms.com/images/HowToGuidesWiki/cancelTransactionAction.png)
 
-Change the *Status change type* to 'Cancel transaction':
+  * For **Status change type** choose 'Cancel transaction'.
+  * For **#** specify the number of **Cancel time** units before the transaction is canceled. This has no meaning for Now or Forever cancel times.
+  * For **Cancel time** choose when the transaction should be canceled. If you select Now, the transaction will be canceled when this action takes place. You can specify a future date so it will cancel automatically in the future if it's not completed or the cancel transaction is turned off later.
+  * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the transaction is being canceled. The reason appears in the transaction activity log.
+  * If you'd like to reduce the default retention for such auto-canceled transactions (from the value set in the transaction template for production/test modes), check **Reduce retention on cancel** and choose a new retention value. This is generally used to remove new transactions that do not get past the first step.
 
-http://open.esignforms.com/images/HowToGuidesWiki/cancelTransactionAction.png
-
-  * For *Status change type* choose 'Cancel transaction'.
-  * For *#* specify the number of *Cancel time* units before the transaction is canceled. This has no meaning for Now or Forever cancel times.
-  * For *Cancel time* choose when the transaction should be canceled. If you select Now, the transaction will be canceled when this action takes place. You can specify a future date so it will cancel automatically in the future if it's not completed or the cancel transaction is turned off later.
-  * For *Reason spec* provide a reason (it can include field specifications `${ }` for variable substitution) why the transaction is being canceled. The reason appears in the transaction activity log.
-  * If you'd like to reduce the default retention for such auto-canceled transactions (from the value set in the transaction template for production/test modes), check *Reduce retention on cancel* and choose a new retention value. This is generally used to remove new transactions that do not get past the first step.
-
-==== Clear cancel transaction action ====
+#### Clear cancel transaction action
 
 If you set a future date for a transaction to auto-cancel if it has not yet completed, you can clear the auto-cancel requested earlier. This is often done when you want a transaction to auto-cancel if the first party does not complete the documents in a specified amount of time, but if they do complete it, then you want it to go forward normally and no longer need to complete within the original timeframe.
 
-http://open.esignforms.com/images/HowToGuidesWiki/clearCancelTransactionAction.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/clearCancelTransactionAction.png)
 
-  * For *Status change type* choose 'Clear cancel transaction'.
-  * For *Reason spec* provide a reason (it can include field specifications `${ }` for variable substitution) why the transaction is no longer going to be canceled. The reason appears in the transaction activity log.
+  * For **Status change type** choose 'Clear cancel transaction'.
+  * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the transaction is no longer going to be canceled. The reason appears in the transaction activity log.
 
-==== Skip document action ====
+#### Skip document action
 
-Change the *Status change type* to 'Skip document':
+Change the **Status change type** to 'Skip document':
 
-http://open.esignforms.com/images/HowToGuidesWiki/skipDocumentAction.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/skipDocumentAction.png)
 
-  * For *Status change type* choose 'Skip document'.
-  * For *Reason spec* provide a reason (it can include field specifications `${ }` for variable substitution) why the document is being skipped. The reason appears in the transaction activity log.
-  * For *Documents to skip* select one or more documents to skip.
+  * For **Status change type** choose 'Skip document'.
+  * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the document is being skipped. The reason appears in the transaction activity log.
+  * For **Documents to skip** select one or more documents to skip.
 
-Click the *Ok* button to keep your changes, or click *Cancel*.
+Click the **Ok** button to keep your changes, or click **Cancel**.
 
-Click the *Close* button to close the transaction/party status change window.
+Click the **Close** button to close the transaction/party status change window.
 
-Click the *Delete* button to delete the selected action.
-
-Note that you can do multiple status change actions using this view.
-
-==== Skip party action ====
-
-Change the *Status change type* to 'Skip party':
-
-http://open.esignforms.com/images/HowToGuidesWiki/skipPartyAction.png
-
-  * For *Status change type* choose 'Skip party'.
-  * For *Reason spec* provide a reason (it can include field specifications `${ }` for variable substitution) why the party is being skipped. The reason appears in the transaction activity log.
-  * For *Parties to skip* select one or more parties to skip.
-
-Click the *Ok* button to keep your changes, or click *Cancel*.
-
-Click the *Close* button to close the transaction/party status change window.
-
-Click the *Delete* button to delete the selected action.
+Click the **Delete** button to delete the selected action.
 
 Note that you can do multiple status change actions using this view.
 
-_Tip: To save your changes, you will want to click the *Ok* button on the custom logic rule as well as click the *Save* button for the package._
+#### Skip party action
 
-==== Activate party action ====
+Change the **Status change type** to 'Skip party':
+
+![](http://open.esignforms.com/images/HowToGuidesWiki/skipPartyAction.png)
+
+  * For **Status change type** choose 'Skip party'.
+  * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the party is being skipped. The reason appears in the transaction activity log.
+  * For **Parties to skip** select one or more parties to skip.
+
+Click the **Ok** button to keep your changes, or click **Cancel**.
+
+Click the **Close** button to close the transaction/party status change window.
+
+Click the **Delete** button to delete the selected action.
+
+Note that you can do multiple status change actions using this view.
+
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
+
+#### Activate party action
 
 If a party needs to be activated before it normally would be activated in party sequence, you can use this action to activate a party. Generally this is used for "final step" parties who will access the transaction for review purposes only.
 
-Change the *Status change type* to 'Activate party':
+Change the **Status change type** to 'Activate party':
 
-http://open.esignforms.com/images/HowToGuidesWiki/activatePartyAction.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/activatePartyAction.png)
 
-  * For *Status change type* choose 'Activate party'.
-  * For *Reason spec* provide a reason (it can include field specifications `${ }` for variable substitution) why the party is being activated (out of the normal party order). The reason appears in the transaction activity log.
-  * For *Parties to skip* select one or more parties to skip.
+  * For **Status change type** choose 'Activate party'.
+  * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the party is being activated (out of the normal party order). The reason appears in the transaction activity log.
+  * For **Parties to skip** select one or more parties to skip.
 
-Click the *Ok* button to keep your changes, or click *Cancel*.
+Click the **Ok** button to keep your changes, or click **Cancel**.
 
-Click the *Close* button to close the transaction/party status change window.
+Click the **Close** button to close the transaction/party status change window.
 
-Click the *Delete* button to delete the selected action.
+Click the **Delete** button to delete the selected action.
 
 Note that you can do multiple status change actions using this view.
 
-_Tip: To save your changes, you will want to click the *Ok* button on the custom logic rule as well as click the *Save* button for the package._
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
-=== Show error/message action ===
+### Show error/message action
 
-When you need to display a message or report a custom data validation error, the show error/message action can be used. For data validations, you should use this action in a rule that specifies the *Party review document* event. 
+When you need to display a message or report a custom data validation error, the show error/message action can be used. For data validations, you should use this action in a rule that specifies the **Party review document** event. 
 
 If you report an error or warning on the review step, the user will not be able to complete the document until it is fixed so it no longer matches the condition specified with this action. You can also only highlight fields when doing an error or warning to call attention to the field.
 
-http://open.esignforms.com/images/HowToGuidesWiki/showErrorAction.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/showErrorAction.png)
 
-  * For *Error/message spec* enter the message or error to show the user. It may contain field specifications (${}).
-  * Choose the message type: *Error*, *Warning*, *Success* or *Info*.
-  * Check *HTML?* if the error/message is in HTML format already (contains HTML tags). Leave it blank normally.
+  * For **Error/message spec** enter the message or error to show the user. It may contain field specifications (${}).
+  * Choose the message type: **Error**, **Warning**, **Success** or **Info**.
+  * Check **HTML?** if the error/message is in HTML format already (contains HTML tags). Leave it blank normally.
 
-Click the *Ok* button to keep your changes, or click *Cancel*.
+Click the **Ok** button to keep your changes, or click **Cancel**.
 
-Click the *Close* button to close the send email actions window.
+Click the **Close** button to close the send email actions window.
 
-Click the *Delete* button to delete the selected action.
+Click the **Delete** button to delete the selected action.
 
 Note that you can show multiple messages at the same time using this view.
 
-_Tip: To save your changes, you will want to click the *Ok* button on the custom logic rule as well as click the *Save* button for the package._
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+### Pay Pal direct charge action
 
-=== Pay Pal direct charge action ===
+When you need to charge a credit card using your PayPal Web Site Pro account, use the **PayPal direct charge** action. Click the **Add PayPal charge** button ![](http://open.esignforms.com/images/HowToGuidesWiki/paypalChargeButton.png) to add a new payment to be charged. Or you can click on a previously created rule to update it.
 
-When you need to charge a credit card using your PayPal Web Site Pro account, use the *PayPal direct charge* action. Click the *Add PayPal charge* button http://open.esignforms.com/images/HowToGuidesWiki/paypalChargeButton.png to add a new payment to be charged. Or you can click on a previously created rule to update it.
+This action depends on you having previously configured a Property Set named **PayPal_NVP_API** with properties for LogNVP, PWD, SIGNATURE, USER and URL that are part of the PayPal NVP API service. There's a corresponding "_TEST" property that is used for test transactions and is generally pointed to the PayPal Sandbox where testing can take place without actually doing a credit card charge. _(When you order this service from PayPal so you can charge cards directly, you will be given a PWD, SIGNATURE and USER to authenticate the API calls and ensure the money is credited to your account.)_
 
-This action depends on you having previously configured a Property Set named *PayPal_NVP_API* with properties for LogNVP, PWD, SIGNATURE, USER and URL that are part of the PayPal NVP API service. There's a corresponding "_TEST" property that is used for test transactions and is generally pointed to the PayPal Sandbox where testing can take place without actually doing a credit card charge. _(When you order this service from PayPal so you can charge cards directly, you will be given a PWD, SIGNATURE and USER to authenticate the API calls and ensure the money is credited to your account.)_
+![](http://open.esignforms.com/images/HowToGuidesWiki/PayPalChargeAction.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/PayPalChargeAction.png
-
-  * For *Customer name spec* enter a fixed value or a field specification of the customer name (like the company name, not the billing name, though it can be the same). This sets the CUSTOM field in the PayPal NVP API. It is optional.
-  * For *Purchase description spec* enter a fixed value or a field specification of the item that has been purchased. This sets the DESC field in the PayPal NVP API. It is optional and will default to "Online sale" if not specified.
-  * For *Buyer email address spec* enter a fixed value or a field specification of the buyer's email address This sets the EMAIL field in the PayPal NVP API. It is optional.
-  * For *Invoice number spec* enter a fixed value or a field specification of your invoice/order number that goes with this sale. This sets the INVNUM field in the PayPal NVP API. It is optional and will default to the transaction id.
+  * For **Customer name spec** enter a fixed value or a field specification of the customer name (like the company name, not the billing name, though it can be the same). This sets the CUSTOM field in the PayPal NVP API. It is optional.
+  * For **Purchase description spec** enter a fixed value or a field specification of the item that has been purchased. This sets the DESC field in the PayPal NVP API. It is optional and will default to "Online sale" if not specified.
+  * For **Buyer email address spec** enter a fixed value or a field specification of the buyer's email address This sets the EMAIL field in the PayPal NVP API. It is optional.
+  * For **Invoice number spec** enter a fixed value or a field specification of your invoice/order number that goes with this sale. This sets the INVNUM field in the PayPal NVP API. It is optional and will default to the transaction id.
 
 For all of the following fields, the user should enter the billing information, not their personal information, so that it matches the names and addresses associated with their credit card. They are required unless noted otherwise.
 
-  * For *In document* and *First name* select the document and field that contains the billing first name.
-  * For *In document* and *Last name* select the document and field that contains the billing last name.
-  * For *In document* and *Street line 1* select the document and field that contains the billing street address (line 1).
-  * For *In document* and *Street line 2* select the document and field that contains the billing street address (line 2). This is optional.
-  * For *In document* and *City* select the document and field that contains the billing city.
-  * For *In document* and *State/province* select the document and field that contains the billing state or province.
-  * For *In document* and *Zip/postal code* select the document and "Zip code" field that contains the billing zip code or postal code.
-  * For *In document* and *Country* select the document and field that contains the billing country (2-letter code). It is optional and defaults to "US". You may want to use the standard drop down *ESF_Countries* or a modified version of this list.
-  * For *In document* and *Card type* select the document and field that contains the credit card type (Visa, MasterCard, Amex, Discover). It is optional and defaults to a calculated value based on the the card number. A standard drop down named *ESF_PayPal_CardTypes* has these for easy use. Note that American Express requires a separate agreement with PayPal and American Express to offer it.
-  * For *In document* and *Card number* select the document and "credit card number" field that contains the credit card number. For PCI compliance, it is recommend that this value be masked on review as well as overwritten on successful payment so that it is not stored.
-  * For *In document* and *Expiration date* select the document and "date" field that contains the credit card expiration date in MM/YYYY format. The date formats allow for this type of entry. A party can select any day of the month if using date selector.
-  * For *In document* and *Security code* select the document and field that contains the credit card security id (aka CCV or CVV), a 3-4 digit number printed on the card itself (on the front for American Express, and on the back otherwise). It is optional, but may be required to successfully do a charge to prove that the card was present for the online purchase. This field should also be masked on review and must be masked out on successful payment because PCI compliance requires that it not be stored once the payment is done.
-  * For *In document* and *Amount to charge* select the document and "money" field that contains the amount to be charged. PayPal has a default max of $10,000 that is allowed.
-  * For *On success mask* we recommend you check both the *Card number* and *Security code* since they are not needed after the charge and PCI compliance generally requires it.
-  * For *Show on success* enter a message (with field specs if desired) that will be displayed after a successful payment is made.
-  * For *Show on failure* enter an error message (with field specs if desired) that will be displayed if there's an error with the charge.
+  * For **In document** and **First name** select the document and field that contains the billing first name.
+  * For **In document** and **Last name** select the document and field that contains the billing last name.
+  * For **In document** and **Street line 1** select the document and field that contains the billing street address (line 1).
+  * For **In document** and **Street line 2** select the document and field that contains the billing street address (line 2). This is optional.
+  * For **In document** and **City** select the document and field that contains the billing city.
+  * For **In document** and **State/province** select the document and field that contains the billing state or province.
+  * For **In document** and **Zip/postal code** select the document and "Zip code" field that contains the billing zip code or postal code.
+  * For **In document** and **Country** select the document and field that contains the billing country (2-letter code). It is optional and defaults to "US". You may want to use the standard drop down **ESF_Countries** or a modified version of this list.
+  * For **In document** and **Card type** select the document and field that contains the credit card type (Visa, MasterCard, Amex, Discover). It is optional and defaults to a calculated value based on the the card number. A standard drop down named **ESF_PayPal_CardTypes** has these for easy use. Note that American Express requires a separate agreement with PayPal and American Express to offer it.
+  * For **In document** and **Card number** select the document and "credit card number" field that contains the credit card number. For PCI compliance, it is recommend that this value be masked on review as well as overwritten on successful payment so that it is not stored.
+  * For **In document** and **Expiration date** select the document and "date" field that contains the credit card expiration date in MM/YYYY format. The date formats allow for this type of entry. A party can select any day of the month if using date selector.
+  * For **In document** and **Security code** select the document and field that contains the credit card security id (aka CCV or CVV), a 3-4 digit number printed on the card itself (on the front for American Express, and on the back otherwise). It is optional, but may be required to successfully do a charge to prove that the card was present for the online purchase. This field should also be masked on review and must be masked out on successful payment because PCI compliance requires that it not be stored once the payment is done.
+  * For **In document** and **Amount to charge** select the document and "money" field that contains the amount to be charged. PayPal has a default max of $10,000 that is allowed.
+  * For **On success mask** we recommend you check both the **Card number** and **Security code** since they are not needed after the charge and PCI compliance generally requires it.
+  * For **Show on success** enter a message (with field specs if desired) that will be displayed after a successful payment is made.
+  * For **Show on failure** enter an error message (with field specs if desired) that will be displayed if there's an error with the charge.
 
 On a successful payment, the PAYPAL_TRANSACTIONID field will be set with the transaction id (not to be confused with the Open eSignForms transaction id related to your completed form) returned. It will be blank on error.
 
@@ -1838,152 +1765,146 @@ On error (no charge takes place), the PAYPAL_EXCEPTION field will be set with th
 
 Additional fields set from the PayPal response include PAYPAL_ACK, PAYPAL_AMT, PAYPAL_AVSCODE and PAYPAL_CVV2MATCH. In addition, two related fields are set with more meaningful values using PAYPAL_AVSCODE_MEANING and PAPAL_CVV2MATCH_MEANING.
 
-Click the *Ok* button to keep your changes, or click *Cancel*.
+Click the **Ok** button to keep your changes, or click **Cancel**.
 
-Click the *Close* button to close the PayPal payment actions window.
+Click the **Close** button to close the PayPal payment actions window.
 
-Click the *Delete* button to delete the selected action.
+Click the **Delete** button to delete the selected action.
 
 Note that you can do multiple charges at the same time using this view.
 
-_Tip: To save your changes, you will want to click the *Ok* button on the custom logic rule as well as click the *Save* button for the package._
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
-
-=== Change File field access action ===
+### Change File field access action
 
 The default behavior for all parties who do not have access to upload files is to view/download all previously uploaded files. Just as all subsequent parties see all data fields, they are also required to view all attached files. This action can be used to change that behavior when it's not desired.
 
-http://open.esignforms.com/images/HowToGuidesWiki/changeFileFieldAccessAction.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/changeFileFieldAccessAction.png)
 
-  * In *In document* select the document where the file upload field is defined.
-  * In *File field* select the File Upload field to change.
-  * In *Party* select the party whose access is being changed.
-  * Select either *Make view/download optional* if the party will not be required to view/download the files, or *Block view/download* if the party should not be allowed to view/download the files.
+  * In **In document** select the document where the file upload field is defined.
+  * In **File field** select the File Upload field to change.
+  * In **Party** select the party whose access is being changed.
+  * Select either **Make view/download optional** if the party will not be required to view/download the files, or **Block view/download** if the party should not be allowed to view/download the files.
 
-Click the *Ok* button to keep your changes, or click *Cancel*.
+Click the **Ok** button to keep your changes, or click **Cancel**.
 
-Click the *Close* button to close the Change File field action window.
+Click the **Close** button to close the Change File field action window.
 
-Click the *Delete* button to delete the selected action.
+Click the **Delete** button to delete the selected action.
 
 Note that you can set multiple parties and file upload fields to skip at the same time using this view.
 
-_Tip: To save your changes, you will want to click the *Ok* button on the custom logic rule as well as click the *Save* button for the package._
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+### Set/cancel timer action
 
-=== Set/cancel timer action ===
+When you need to set a timer to trigger a future action, or to cancel an existing named timer, or to cancel all timers, use the **Set/cancel timer** action.  Click the **Add timer action** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addTimerActionButton.png) to add a new timer action. Or you can click on a previously created action to update it.
 
-When you need to set a timer to trigger a future action, or to cancel an existing named timer, or to cancel all timers, use the *Set/cancel timer* action.  Click the *Add timer action* button http://open.esignforms.com/images/HowToGuidesWiki/addTimerActionButton.png to add a new timer action. Or you can click on a previously created action to update it.
+#### Set timer action
 
-==== Set timer action ====
+Change the **Timer type** to 'Set timer':
 
-Change the *Timer type* to 'Set timer':
+![](http://open.esignforms.com/images/HowToGuidesWiki/setTimerAction.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/setTimerAction.png
+  * For **Timer type** choose 'Set timer'.
+  * For **Timer name** specify the name for this timer. The name is not case sensitive. You may use this name to reset the timer in another 'Set timer action' using the same name, or you can use it to cancel the timer. 
+  * For **Expire timestamp spec** specify a date-time field specification `${ }` that holds the date-time the timer should expire, or use literals like +1 to mean 1 day from now. Time values like 'now' and '+0' or any negative time specification will cause the timer to fire soon after. Note that a timer will not necessarily fire exactly at the specified time, but it should fire within a minute of the time specified.
+  * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the timer is being set. The reason appears in the transaction activity log.
 
-  * For *Timer type* choose 'Set timer'.
-  * For *Timer name* specify the name for this timer. The name is not case sensitive. You may use this name to reset the timer in another 'Set timer action' using the same name, or you can use it to cancel the timer. 
-  * For *Expire timestamp spec* specify a date-time field specification `${ }` that holds the date-time the timer should expire, or use literals like +1 to mean 1 day from now. Time values like 'now' and '+0' or any negative time specification will cause the timer to fire soon after. Note that a timer will not necessarily fire exactly at the specified time, but it should fire within a minute of the time specified.
-  * For *Reason spec* provide a reason (it can include field specifications `${ }` for variable substitution) why the timer is being set. The reason appears in the transaction activity log.
+#### Cancel timer action
 
-==== Cancel timer action ====
+Change the **Timer type** to 'Cancel timer':
 
-Change the *Timer type* to 'Cancel timer':
+![](http://open.esignforms.com/images/HowToGuidesWiki/cancelTimerAction.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/cancelTimerAction.png
+  * For **Timer type** choose 'Cancel timer'.
+  * For **Timer name** specify the name for a previously set timer. The name is not case sensitive. 
+  * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the timer is being canceled. The reason appears in the transaction activity log.
 
-  * For *Timer type* choose 'Cancel timer'.
-  * For *Timer name* specify the name for a previously set timer. The name is not case sensitive. 
-  * For *Reason spec* provide a reason (it can include field specifications `${ }` for variable substitution) why the timer is being canceled. The reason appears in the transaction activity log.
+#### Cancel all timers action
 
-==== Cancel all timers action ====
+Change the **Timer type** to 'Cancel all timers':
 
-Change the *Timer type* to 'Cancel all timers':
+![](http://open.esignforms.com/images/HowToGuidesWiki/cancelAllTimersAction.png)
 
-http://open.esignforms.com/images/HowToGuidesWiki/cancelAllTimersAction.png
+  * For **Timer type** choose 'Cancel all timers'.
+  * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why all timers are being canceled. The reason appears in the transaction activity log.
 
-  * For *Timer type* choose 'Cancel all timers'.
-  * For *Reason spec* provide a reason (it can include field specifications `${ }` for variable substitution) why all timers are being canceled. The reason appears in the transaction activity log.
+### Common conditional scenarios
 
-=== Common conditional scenarios ===
-
-==== Make a field required only if another field is set to a value ====
+#### Make a field required only if another field is set to a value
 
 Sometimes a field is only required if some other field is set to a given value.  In this case, configure the field itself as optional, and then add a Condition+Action as follows:
 
 Assume a checkbox named 'cb'. If checked, then a general field named 'other' is required, otherwise it's optional.
 
-  # In the field specification, make 'other' optional so it doesn't force it to be required.
-  # Create a rule for the event "Party review document".
-  # Add the action "Show error/message".
-  # Right-click on the AND condition of the Action to add a "Comparison" check. Select the 'cb' field and check if it's equal to its checked value (by default it's 'Y'): cb EQUALS Y
-  # Right-click on the AND condition to add an "All fields blank" condition and specify the field 'other'.  These two conditions basically mean: IF the 'cb' checkbox is checked AND the 'other' field is blank, THEN display an error message saying it's required.
-  # Next, set the error message to show the user to have them complete the field.
-  # Mark this as an error or warning so that it will block the party from going into review mode when it's displayed. 
-  # Select the 'cb' and 'other' fields to highlight them to call attention to why the "required error" is being displayed.
+  1. In the field specification, make 'other' optional so it doesn't force it to be required.
+  2. Create a rule for the event "Party review document".
+  3. Add the action "Show error/message".
+  4. Right-click on the AND condition of the Action to add a "Comparison" check. Select the 'cb' field and check if it's equal to its checked value (by default it's 'Y'): cb EQUALS Y
+  5. Right-click on the AND condition to add an "All fields blank" condition and specify the field 'other'.  These two conditions basically mean: IF the 'cb' checkbox is checked AND the 'other' field is blank, THEN display an error message saying it's required.
+  6. Next, set the error message to show the user to have them complete the field.
+  7. Mark this as an error or warning so that it will block the party from going into review mode when it's displayed. 
+  8. Select the 'cb' and 'other' fields to highlight them to call attention to why the "required error" is being displayed.
 
-<p align="right"><font size="1">[#Table_of_contents Table of contents]</font></p>
+## Map report fields
 
-== Map report fields ==
-
-By default, all fields in your documents are fully encrypted and can only be accessed by a given package party in a transaction. However, often you may want some fields to be available for [UserGuide#Reports reports] or shown in the [UserGuide#To_Do To Do queue]. For these reasons, you can map fields from the package to report fields. 
+By default, all fields in your documents are fully encrypted and can only be accessed by a given package party in a transaction. However, often you may want some fields to be available for [reports](UserGuide#Reports) or shown in the [To Do queue](UserGuide#To_Do). For these reasons, you can map fields from the package to report fields. 
 
 Each time a transaction is saved (updated by a package party), all of the field mappings are applied so that reports will have the latest field values. 
 
 This also lets you map various fields that may be named "SSN", "SocialSecurityNumber", "so_sec_no" or "Tax_ID" to a single report field name so that you can create a report that essentially merges all such fields into a single report field. Use care when mapping such fields so that you map them to a common set of report fields and don't create multiple report fields that really have the same meaning.
 
-Click on the *Report field templates* button http://open.esignforms.com/images/HowToGuidesWiki/reportFieldTemplatesButton.png to list all [#Report_field_templates report field templates] and see where it's used, or to just change the name.
+Click on the **Report field templates** button ![](http://open.esignforms.com/images/HowToGuidesWiki/reportFieldTemplatesButton.png) to list all [report field templates](#Report_field_templates) and see where it's used, or to just change the name.
 
-Click the *Map report fields* button on the package version to set up mappings to report fields.
+Click the **Map report fields** button on the package version to set up mappings to report fields.
 
-Click on the *Map new report field* button http://open.esignforms.com/images/HowToGuidesWiki/mapNewReportFieldButton.png to add map a new report field. Or you can click on a previously created mapping to update it.
+Click on the **Map new report field** button ![](http://open.esignforms.com/images/HowToGuidesWiki/mapNewReportFieldButton.png) to add map a new report field. Or you can click on a previously created mapping to update it.
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/packageMapReportFields.png)
 
 You can drag to re-order existing field mappings to control the order they will appear in the To Do listing. Otherwise, the order does not matter.
 
-  * In the *Document* drop down select the document from the package where the field to be mapped resides.
-  * In the *Field* drop down select the field in the selected document to map to a report field.
-  * In the *Save value as report field* drop down, select an existing report field that applies. If no such report field exists, type a new name (a + will appear before the name to indicate it's being created new if not already present) to create a new report field with an appropriate type.
-  * Check *Show To Do* to have this field appear in the To Do queue for internal users who will process transactions this way.
+  * In the **Document** drop down select the document from the package where the field to be mapped resides.
+  * In the **Field** drop down select the field in the selected document to map to a report field.
+  * In the **Save value as report field** drop down, select an existing report field that applies. If no such report field exists, type a new name (a + will appear before the name to indicate it's being created new if not already present) to create a new report field with an appropriate type.
+  * Check **Show To Do** to have this field appear in the To Do queue for internal users who will process transactions this way.
 
-Click the *Ok* button to keep your changes (you will need to do this if you re-order fields, too). Otherwise click *Cancel* to discard them.
+Click the **Ok** button to keep your changes (you will need to do this if you re-order fields, too). Otherwise click **Cancel** to discard them.
 
-Click *Close* to close the data field mapping window.
+Click **Close** to close the data field mapping window.
 
-Click *Delete* to delete the selected field mapping.
+Click **Delete** to delete the selected field mapping.
 
-You can also click the *[#Reload_transaction_report_fields Reload tran report fields]* button http://open.esignforms.com/images/HowToGuidesWiki/reloadTranReportFieldsButton.png to reload existing transactions should you have created new mappings after previous transactions were completed. Since report fields are only mapped when a transaction is updated, newly mapped fields won't be available to the reports for older transactions (or in progress transactions until a party next accesses it) unless you manually reload them here.
+You can also click the **[Reload tran report fields](#Reload_transaction_report_fields)** button ![](http://open.esignforms.com/images/HowToGuidesWiki/reloadTranReportFieldsButton.png) to reload existing transactions should you have created new mappings after previous transactions were completed. Since report fields are only mapped when a transaction is updated, newly mapped fields won't be available to the reports for older transactions (or in progress transactions until a party next accesses it) unless you manually reload them here.
 
 Note, too, that you can update the report field mappings and reload transactions that use a given package version at any time, including updating the current production version as well as older versions.  Report fields do not change the processing logic and thus can be modified at any time, not just for test versions.
 
-_Tip: To save your changes, remember to click the *Save* button for the package._
+_Tip: To save your changes, remember to click the **Save** button for the package._
 
-=== Reload transaction report fields ===
+### Reload transaction report fields
 
-To manually reload report fields for existing transactions using the current field mappings, click the *Reload tran report fields* button from the [#Map_report_fields package's map report fields] window.
+To manually reload report fields for existing transactions using the current field mappings, click the **Reload tran report fields** button from the [package's map report fields](#Map_report_fields) window.
 
 This will find all matching transactions, and then reload all defined report fields in its related package version. If you have previous package versions and you need transactions based on the older package version to also be reloaded, be sure you have mapped the fields in those package versions as well. If you update multiple package versions, you only need to run the reload once (not once per package version).
 
-http://open.esignforms.com/images/HowToGuidesWiki/reloadTranReportFields.png
+![](http://open.esignforms.com/images/HowToGuidesWiki/reloadTranReportFields.png)
 
   * Select which transaction type(s) should be reloaded. Only those transactions you have access to and which use this package are listed.
-  * If your current mode is *PRODUCTION: Live*, this will reload production transactions, otherwise it will reload test transactions.
+  * If your current mode is **PRODUCTION: Live**, this will reload production transactions, otherwise it will reload test transactions.
   * Select the type of date and date range to limit which transactions are reloaded.
-  * In *Tran id only reload* enter a single transaction id to reload only that one specific transaction. Otherwise leave it blank.
-  * In *Party email* enter the email address of a party to limit the reload to just those transactions. Otherwise leave it blank.
-  * Check *In progress* to reload transactions that are in progress.
-  * Check *Completed* to reload transactions that are already completed.
-  * Check *Canceled* to reload transactions that are canceled.
-  * Check *Suspended* to reload transactions that are suspended.
+  * In **Tran id only reload** enter a single transaction id to reload only that one specific transaction. Otherwise leave it blank.
+  * In **Party email** enter the email address of a party to limit the reload to just those transactions. Otherwise leave it blank.
+  * Check **In progress** to reload transactions that are in progress.
+  * Check **Completed** to reload transactions that are already completed.
+  * Check **Canceled** to reload transactions that are canceled.
+  * Check **Suspended** to reload transactions that are suspended.
 
-Click the *Reload report fields for matching transactions* button to begin the reload. 
+Click the **Reload report fields for matching transactions** button to begin the reload. 
 
 _Note that this process can take a long time based on the number of transactions that will match your selection criteria. (This process includes first finding all matching transactions, then loading each one, decrypting all of its data, parsing its XML structure, and then running the field mapping specifications.) Whenever possible, define all report field mappings before you start transactions, and if you do create new mappings later, attempt to limit the number of transactions that must be reloaded. You only need to reload them if you have reports or To Do transactions that otherwise show a blank field because the mapping was not in place when those transactions were last updated._
 
-== Package import configuration ==
+## Package import configuration
 
 When you import a package configuration, all previous documents, parties, etc. are removed from the package and replaced by the imported configuration. 
 
@@ -1991,6 +1912,6 @@ When you import a package configuration, all previous documents, parties, etc. a
 
 First, select the default library in your system where documents in the package are already defined. When a document is imported, the system will first look for the document in this library. If it's not found, it will attempt to scan your libraries for a matching document name.
 
-Click the *Upload package version XML* to select the package version XML file on your computer to upload. Review the messages after the import and then close the window to return to the package configuration.
+Click the **Upload package version XML** to select the package version XML file on your computer to upload. Review the messages after the import and then close the window to return to the package configuration.
 
-_Tip: To save your changes, remember to click the *Save* button for the package._
+_Tip: To save your changes, remember to click the **Save** button for the package._
