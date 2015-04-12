@@ -6,6 +6,8 @@
 
 Use the Pages links on the right side for the various wikis we have. Wikis are currently being converted from Google Code, so [those still awaiting a conversion to GitHub's Markdown are here](https://github.com/OpenESignForms/openesignforms/tree/master/wiki).
 
+_**Because of the conversion from Google Code to GitHub, there are likely all sorts of links that may be broken.  Please report to support@yozons.com any errors you find in the documentation and we'll get it fixed ASAP.  Thank you!**_
+
 # Table of Contents
  
   * [How-To Guides: Concepts, Tips & Tricks](HowToGuides)
