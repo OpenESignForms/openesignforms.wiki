@@ -671,6 +671,7 @@ ${transaction:documents.todo}
 
 You are free to create your own documents with alternative welcome messages, E-Sign Disclosures and/or layout for this purpose. Just specify your package+disclosure document in the [Package configuration](#Packages).
 
+<a name="Advanced_programming_of_a_document"/>
 ### Advanced programming of a document
 
 Not everything can be done with point & click programming. Here are a few tips that can be used when CKEditor is in **Source** mode.
