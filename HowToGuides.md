@@ -6,6 +6,8 @@
 
 # How-To Guide: Concepts, Tips & Tricks for Open eSignForms
 
+_**Because of the conversion from Google Code to GitHub, there are likely cross-wiki links that may be broken.  Please report to support@yozons.com any errors you find in the documentation and we'll get it fixed ASAP.  Thank you!**_
+
 ### How-To Guides
   * **[Concepts, Tips & Tricks](HowToGuides) (this guide)**
   * [User's Guide](UserGuide) (Read first)
