@@ -367,6 +367,7 @@ We also like LibreOffice or OpenOffice to replace any need for Microsoft Office.
 
 For Windows, we use WinSCP and Putty for SSH/SCP access to our Linux servers.
 
+<a name="General_Linux_X64_server_setup_information"/>
 # Linux setup
 
 For Linux deployment servers, we use a layout like this in the home directory for the application. For scripts and such, you may want to run `dos2unix` on them. 
