@@ -6,7 +6,7 @@
 
 Use the Pages links on the right side for the various wikis we have ready on GitHub.
 
-_**Because of the conversion from Google Code to GitHub, there are likely all sorts of links that may be broken.  Please report to support@yozons.com any errors you find in the documentation and we'll get it fixed ASAP.  Thank you!**_
+_**Because of the conversion from Google Code to GitHub, there are likely cross-wiki links that may be broken.  Please report to support@yozons.com any errors you find in the documentation and we'll get it fixed ASAP.  Thank you!**_
 
 # Table of Contents
  
