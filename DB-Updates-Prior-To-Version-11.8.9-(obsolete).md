@@ -8,7 +8,7 @@ Note that now each release that has DB updates will include a folder/directory i
 
 
 # Details
-```xml
+```
 For 11.8.1
 
 ALTER TABLE esf_package_version ADD COLUMN programming_blob_id UUID NULL;
