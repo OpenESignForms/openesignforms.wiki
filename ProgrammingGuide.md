@@ -929,6 +929,7 @@ Under the **General messages shown to parties** section are the messages shown t
   * **Party has completed all documents** is shown when a party completes all documents in the package. It is shown on the package page. If a "completed URL" is defined in the party in the package, this message will not be shown as the party will be redirected to that URL when all documents are completed.
   * **Party has deleted the transaction** is shown if the party was able to delete the transaction and all related documents.
 
+<a name="Document_styles"/>
 ## Document styles ![](http://open.esignforms.com/images/HowToGuidesWiki/documentStylesIcon.png)
 
 Document styles provides basic control of the look of your documents. They specify CSS (Cascading Style Sheets) rules. By using a common set of styles, documents will have a consistent look. Open eSignForms comes with a built-in default style in the **ESF/Library/Template** library called **ESF_DefaultDocumentStyle**. It is a clean, modern look.
