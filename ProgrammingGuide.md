@@ -126,6 +126,7 @@ Note that all components will automatically be at the Test level (nothing is imp
 
 Click the **Import selected objects into library** button once you are ready to import the configuration into your library.  
 
+<a name="Library_programming"/>
 # Library programming ![](http://open.esignforms.com/images/HowToGuidesWiki/programmingLibraryIcon.png)
 
 Click on one of the libraries listed when you open the **Programming->Libraries** arrow to access the contents of that library.
