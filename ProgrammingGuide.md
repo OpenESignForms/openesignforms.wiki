@@ -31,7 +31,7 @@ _Programming is much easier if you have a Full HD or better monitor to give you 
 
 # Programming overview ![](http://open.esignforms.com/images/HowToGuidesWiki/programmingIcon.png)
 
-All programming is done by opening the Programming menu item, which includes links to the [Libraries](#Libraries), [Packages](#Packages), [Transaction Templates](#Transaction_Templates) and [Report Templates](#Report_Templates).
+All programming is done by opening the Programming menu item, which includes links to the [Libraries](#Libraries), [Packages](#Packages), [Transaction Templates](ReportsAndTransactionSetup#Transaction_Templates) and [Report Templates](ReportsAndTransactionSetup#Report_Templates).
 
 The general idea is that you create a library to hold all of your documents, images/logos, email templates, configurable properties and the like. If you have multiple independent companies or departments sharing the same system, you may want to have each work in their own libraries. 
 
@@ -1188,6 +1188,7 @@ To use To Do, do the following:
   #. Inside the Library, under the Parties, create a new Party and set the "Production To Do Group" and "Test To Do Group" to the group determined in step 1.
   3. In the Package, select the party listed in the package that needs access to the To Do. Then set its "To Do Party EsfName" to be the party created in step 2.
 
+<a name="Packages"/>
 # Packages ![](http://open.esignforms.com/images/HowToGuidesWiki/packageIcon.png)
 
 Packages allow you to bundle one or more documents so that they are processed as a group. Each party will be able to process one or more of the documents in the package. It is possible to have some parties only see a subset of documents.
