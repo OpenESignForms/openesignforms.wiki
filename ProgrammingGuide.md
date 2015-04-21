@@ -273,7 +273,7 @@ Click the Source button, for advanced users, who want to see the HTML generated.
 
 Click the Show Blocks button to display the page in terms of blocks, indicating the type of tags used to create them.
 
-<a name="Fields"/>
+<a name="Fields_in_document"/>
 ### Fields
 
 On the right side is the **Fields** tab and list of fields:
@@ -494,8 +494,6 @@ Click the **Ok** button to save your changes to the drop down.
 Click the **Cancel** button to discard the changes made to the drop down.
 
 Click the **Delete** button to delete the drop down. 
-
-<p align="right"><font size="1">[Table of contents](#Table_of_contents)</font></p>
 
 <a name="Document_page_editor_cheatsheet"/>
 ### Document page editor cheatsheet
