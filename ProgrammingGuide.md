@@ -206,7 +206,7 @@ From the document version form, if you click on a page, the document page editor
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/documentPageEditor.png)
 
-We use the [CKEditor](http://docs.cksource.com/CKEditor_3.x/Users_Guide) component for WYSIWYG document layout, which is shown on the left side.  The right side contains the list of Fields, Parties and Images defined within the document page.
+We use the [CKEditor](http://docs.ckeditor.com/) component for WYSIWYG document layout, which is shown on the left side.  The right side contains the list of Fields, Parties and Images defined within the document page.
 
 _We recommend that you layout only line-by-line, and run the **Test** button to see how it renders frequently when you are learning the system. This will help you understand just what is happening and make it easier to detect problems as you add the next line._
 
@@ -1830,6 +1830,7 @@ Note that you can do multiple charges at the same time using this view.
 
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
+<a name="Change_File_field_access_action"/>
 ### Change File field access action
 
 The default behavior for all parties who do not have access to upload files is to view/download all previously uploaded files. Just as all subsequent parties see all data fields, they are also required to view all attached files. This action can be used to change that behavior when it's not desired.
