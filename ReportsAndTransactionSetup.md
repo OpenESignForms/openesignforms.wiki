@@ -25,6 +25,7 @@ Report fields are first mapped in Packages before they are added to reports.  Th
 
 And Packages are defined before specified as a runnable transaction using transaction templates.
 
+<a name="Transaction_Templates"/>
 # Transaction Templates ![](http://open.esignforms.com/images/HowToGuidesWiki/tranTemplateIcon.png)
 
 Transaction templates are used to define a runnable package of documents.
@@ -58,6 +59,7 @@ It also has special permissions related to the transactions that are specified u
 
 On the lower left side are URLs that can be used to start a transaction of this type. The **Production URL** is the base URL used to start a transaction.  The **Test URL** adds the `ESFTEST=Yes` parameter. And the **Test like Production URL** adds the `ESFLIKEPRODUCTION=Yes` parameter to the Test URL.
 
+<a name="Report_Templates"/>
 # Report Templates ![](http://open.esignforms.com/images/HowToGuidesWiki/reportTemplateIcon.png)
 
 Report templates are used to define a custom report that lists data elements about and from within the package of document specified in a transaction template. You must first [map data elements in the package to report fields](ProgrammingGuide#Map_report_fields) to list them in a custom report.
