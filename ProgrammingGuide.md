@@ -1377,6 +1377,7 @@ Right-click on **(Right-click to add conditions to AND)** to add new conditions 
   * Click **Add SOME BUT NOT ALL FIELDS BLANK check** to add a condition in which at least one field is blank and at least one field has a value. To work as expected, you must specify at least two fields.
   * Click **Add EXPIRED TIMER check** to add a condition that checks if a specific timer expired. Generally, this is only used when the custom logic action is for a **Timer expired** event.
 
+<a name="All_blank_condition"/>
 #### All blank condition
 
 After you have added or changed a condition, just click on the condition to configure it further. 
@@ -1404,12 +1405,14 @@ Like always, click **Ok** to save your changes. Click **Cancel** to abandon the 
 
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package. Once you do, when  you click on the **IF condition** button, your conditions will be updated._
 
+<a name="Any_blank_condition"/>
 #### Any blank condition
 
 Like the [All blank condition](#All_blank_condition), **Any blank** works the same way except that it is true if any of the fields you specify is blank. At least one blank field must be present to be true.
 
 If you negate this condition (NOT ANY BLANK), it passes if all of the fields specified have a value (ALL NON-BLANK).
 
+<a name="Some_but_not_all_blank_condition"/>
 #### Some but not all fields blank condition
 
 Like the [All blank condition](#All_blank_condition), **Some but not all blank** works the same way except that it is true if at least one field is blank and at least one field is non-blank (has a value). This condition only makes sense if at least two fields have been specified.
