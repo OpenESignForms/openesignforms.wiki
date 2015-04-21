@@ -54,6 +54,7 @@ This is a rough overview of the steps of modifying a working document, such as t
   * Run a test transaction -- not needed for simple typo fixes probably. If the tests are good, return to the document and then click the **Make Test version Production** to put it back into production. 
   * Put yourself in **TEST: Like Production** mode, and test it again to ensure it's working as you want as this will create a test transaction using only production-level components.  If testing is good, then you are done and can just put yourself back in **PRODUCTION: Live** mode.  If there's an issue, you probably want to return to that document and click **Revert to Test** so it's not longer in production (and the prior version will be back in production until your fixes are done).
 
+<a name="Libraries"/>
 # Libraries ![](http://open.esignforms.com/images/HowToGuidesWiki/librariesIcon.png)
 
 When you click on **Programming->Libraries** from the menu, you will see a list of libraries that are available to you. 
@@ -805,7 +806,28 @@ public interface EsfDocumentPageInterface
 	 * @param fieldSpec the String field specification, such as ${firstName} to get the field firstName from the document
 	 * @return true if the resulting field spec is nonblank.  This is essentially isNonBlank(getFieldSpecValueOrBlankIfNotFound(fieldSpec))
 	 */
+
 	public boolean isFieldSpecNonBlank(String fieldSpec);
+	/**
+	 * Converts an integer in a String to an int value. If the 'v' is not a valid integer, it will return the default value.
+	 * @param v the String containing the integer to convert
+	 * @param defaultValue the default integer to return if 'v' cannot be converted
+	 * @return the integer value of the string 'v', or if 'v' is not a valid integer, the default value is returned.
+	 */
+	public int stringToInt(String v, int defaultValue);
+	/**
+	 * Converts an integer in a String to an int value. If the 'v' is not a valid integer, it will return 0.
+	 * @param v the String containing the integer to convert
+	 * @return the integer value of the string 'v', or if 'v' is not a valid integer, 0 is returned.
+	 */
+	public int stringToInt(String v);
+	
+	/**
+	 * Converts a string into a boolean.
+	 * @param b the String to convert to a boolean
+	 * @return true if the case insensitive string 'b' is one of: true, y, yes, t or 1
+	 */
+	public boolean stringToBool( String b );
 }
 ```
 
@@ -1637,7 +1659,7 @@ Change the **Status change type** to 'Cancel transaction':
   * For **#** specify the number of **Cancel time** units before the transaction is canceled. This has no meaning for Now or Forever cancel times.
   * For **Cancel time** choose when the transaction should be canceled. If you select Now, the transaction will be canceled when this action takes place. You can specify a future date so it will cancel automatically in the future if it's not completed or the cancel transaction is turned off later.
   * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the transaction is being canceled. The reason appears in the transaction activity log.
-  * If you'd like to reduce the default retention for such auto-canceled transactions (from the value set in the transaction template for production/test modes), check **Reduce retention on cancel** and choose a new retention value. This is generally used to remove new transactions that do not get past the first step.
+  * If you'd like to change the default retention for such auto-canceled transactions (from the value set in the transaction template for production/test modes), check **Retention after cancel** and choose a new retention value. This is generally used to remove new transactions that do not get past the first step.
 
 #### Clear cancel transaction action
 
