@@ -23,7 +23,7 @@ Every deployment should have at least one user assigned to the **System/Administ
 
 The system administrator is responsible for various system-wide settings, creating new users, groups, permissions, resetting passwords and checking system activity logs. 
 
-See the [User Guide](HowToGuides#User_Guide) for common user activities, or the [Point & Click Programming Guide](HowToGuides#Point_&_Click_Programming_Guide) for programming documents, packages, transactions and reports.
+See the [User Guide](UserGuide) for common user activities, or the [Point & Click Programming Guide](ProgrammingGuide) for programming documents, packages, transactions and reports.
 
 <a name="Users_and_Groups_Overview"/>
 # Users and Groups Overview
