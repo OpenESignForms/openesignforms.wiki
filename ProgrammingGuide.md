@@ -1913,7 +1913,7 @@ Each time a transaction is saved (updated by a package party), all of the field 
 
 This also lets you map various fields that may be named "SSN", "SocialSecurityNumber", "so_sec_no" or "Tax_ID" to a single report field name so that you can create a report that essentially merges all such fields into a single report field. Use care when mapping such fields so that you map them to a common set of report fields and don't create multiple report fields that really have the same meaning.
 
-Click on the **Report field templates** button ![](http://open.esignforms.com/images/HowToGuidesWiki/reportFieldTemplatesButton.png) to list all [report field templates](#Report_field_templates) and see where it's used, or to just change the name.
+Click on the **Report field templates** button ![](http://open.esignforms.com/images/HowToGuidesWiki/reportFieldTemplatesButton.png) to list all [report field templates](ReportsAndTransactionSetup#Report_field_templates) and see where it's used, or to just change the name.
 
 Click the **Map report fields** button on the package version to set up mappings to report fields.
 
