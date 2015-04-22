@@ -169,6 +169,7 @@ It will then show you the header line and number of data rows found.  If all loo
 
 Please take care to ensure your CSV files are valid and tested to avoid creating a large number of "bad/invalid" transactions.
 
+<a name="Reports"/>
 # Reports ![](https://open.esignforms.com/images/HowToGuidesWiki/reportsIcon.png)
 
 To list reports you are allowed to run, click on the Reports menu item. Click on one listed to run that report.
