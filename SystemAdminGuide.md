@@ -242,6 +242,7 @@ Click on **Access control->Who's on now** to display all active user sessions:
   * The **Last** column shows the date-time when the user last accessed the server.
   * The **Started** column shows the date-time when the user first accessed the server.
   * The **Timeout** column shows the number of minutes the user's session will remain active if no user activity is taking place. Generally speaking, if the **Last** column is more than **Timeout** minutes from now, that user's session will timeout and the user will need to restart.
+  * If you have permission (give 'delete' permission as configured in the [UI UserSessionView](#UI_Views)), an **End Session** button will appear.  Click on it to force that user's session to end.
 
 <a name="UI_Views"/>
 # UI Views ![](http://open.esignforms.com/images/HowToGuidesWiki/uiViewsIcon.png)
