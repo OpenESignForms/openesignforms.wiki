@@ -1940,6 +1940,7 @@ Note, too, that you can update the report field mappings and reload transactions
 
 _Tip: To save your changes, remember to click the **Save** button for the package._
 
+<a name="Reload_transaction_report_fields"/>
 ### Reload transaction report fields
 
 To manually reload report fields for existing transactions using the current field mappings, click the **Reload tran report fields** button from the [package's map report fields](#Map_report_fields) window.
