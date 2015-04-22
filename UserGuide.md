@@ -225,6 +225,7 @@ Use a '`^`' prefix for a starts with match. Searching for `^cat` would match `ca
 
 Generally, you can hover your mouse over such a field for a tips reminder. If it doesn't show these options, it is limited to only a default 'contains' search.
 
+<a name="Report_transaction_details"/>
 ## Report transaction details 
 
 Below is a typical detail screen for a transaction:
@@ -459,6 +460,7 @@ The general transaction search feature is very similar to [Reports](#Reports), e
 
 This view provide basic control and monitoring of transactions that a user has List permission to view.
 
+<a name="General_tran_search"/>
 ## Tran searching and filtering
 
 Below is a typical search and filtering control for general transaction search. 
