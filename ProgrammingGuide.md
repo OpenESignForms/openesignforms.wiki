@@ -15,6 +15,33 @@
   * [Point & Click Programming Integration API Guide](ProgrammingGuide_Integration_API)
   * [Point & Click Programming Tutorial](ProgrammingTutorial)
 
+### Highlights (Manually built until GitHub allows for automatic table of contents)
+  * [Overview](#Programming_overview)
+  * [Library programming](#Library_programming)
+  * [Documents](#Documents)
+  * [Document page editor](#Document_page_editor)
+  * [Fields](#Fields_in_document)
+  * [Parties](#Parties_to_document)
+  * [Document page editor cheatsheet](#Document_page_editor_cheatsheet)
+  * [Advanced programming of a document](#Advanced_programming_of_a_document)
+  * [Customize logic in a document](#Customize_logic_on_a_document)
+  * [Drop downs](#Drop_downs)
+  * [Email templates](#Email_templates)
+  * [Files](#Files)
+  * [Images and Logos](#Images_and_Logos)
+  * [Property sets](#Property_sets)
+  * [Packages](#Packages)
+  * [Package party configuration](#Package_party_configuration)
+  * [Customize logic in a package](#Customize_logic)
+  * [Conditional actions](#Conditional_actions)
+  * [Set field value action](#Set_field_value_action)
+  * [Calculate field value action](#Calculate_field_value_action)
+  * [Send email action](#Send_email_action)
+  * [Change tran/party status action](#Change_tran_party_status_action)
+  * [Show error/message action](#Show_error_message_action)
+  * [Set/cancel timer action](#Set_cancel_timer_action)
+  * [Map report fields](#Map_report_fields)
+
 # Introduction 
 
 All customization and programming of documents, workflows and emails is done through the web-based interface. **No programmers are needed.** For those who prefer to have professional help, though, Yozons has partnered with other companies that offer professional services to handle all of your needs, or perhaps to get you started so that you can then just make new versions as necessary going forward.
@@ -27,6 +54,7 @@ Even Yozons found it hard to keep a large group of dedicated, talented software 
 
 _Programming is much easier if you have a Full HD or better monitor to give you adequate "screen real estate" to edit the document, fields, etc._
 
+<a name="Programming_overview"/>
 # Programming overview ![](http://open.esignforms.com/images/HowToGuidesWiki/programmingIcon.png)
 
 All programming is done by opening the Programming menu item, which includes links to the [Libraries](#Libraries), [Packages](#Packages), [Transaction Templates](ReportsAndTransactionSetup#Transaction_Templates) and [Report Templates](ReportsAndTransactionSetup#Report_Templates).
@@ -1466,6 +1494,7 @@ Like always, click **Ok** to save your changes. Click **Cancel** to abandon the 
 
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package. Once you do, when  you click on the **IF condition** button, your conditions will be updated._
 
+<a name="Set_field_value_action"/>
 ### Set field value action
 
 When you need to change (or clear) a value, use the **Set field value** action. Click the **Add field to set** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addFieldToSetButton.png) to add a new field to set. Or you can click on a previously created rule to update it.
@@ -1501,6 +1530,7 @@ Note that you can set multiple fields at the same time using this view.
 
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
+<a name="Calculate_field_value_action"/>
 ### Calculate field value action
 
 When you need to calculate a value (add, subtract, multiple or divide), use the **Calculate field value** action. Click the **Add field to calculate** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addFieldToCalculateButton.png) to add a new field to calculate. Or you can click on a previously created rule to update it.
@@ -1555,6 +1585,7 @@ Note that you can calculate multiple monthly payments at the same time using thi
 
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
+<a name="Send_email_action"/>
 ### Send email action
 
 When you need to send an email other than the party activation email (which is set in the [package party view](#Package_party_configuration)), use the **Send email** action. Click the **Add email to send** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addEmailToSendButton.png) to add a new email to send. Or you can click on a previously created rule to update it.
@@ -1674,6 +1705,7 @@ For the HTTP Send Action, use the **Add party LINKs...** button to add one or mo
 
 Click the **Add** button to add the selected parties' pick up LINKs to be sent out.  Click **Cancel** to not add any party links.
 
+<a name="Change_tran_party_status_action"/>
 ### Change tran/party status action
 
 When you need to cancel a transaction (now or in the future), skip a document, skip a party step in your workflow, or activate a party step ahead of its normal workflow sequence, use the **Change tran/party status** action. Click the **Add status change** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addStatusChangeButton.png) to add a new status change. Or you can click on a previously created rule to update it.
@@ -1759,6 +1791,7 @@ Note that you can do multiple status change actions using this view.
 
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
+<a name="Show_error_message_action"/>
 ### Show error/message action
 
 When you need to display a message or report a custom data validation error, the show error/message action can be used. For data validations, you should use this action in a rule that specifies the **Party review document** event. 
@@ -1851,6 +1884,7 @@ Note that you can set multiple parties and file upload fields to skip at the sam
 
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
+<a name="Set_cancel_timer_action"/>
 ### Set/cancel timer action
 
 When you need to set a timer to trigger a future action, or to cancel an existing named timer, or to cancel all timers, use the **Set/cancel timer** action.  Click the **Add timer action** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addTimerActionButton.png) to add a new timer action. Or you can click on a previously created action to update it.
