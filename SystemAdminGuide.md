@@ -361,6 +361,7 @@ Under the **System** column:
 Under the **Web server** column:
   * **Version** is the web server version, which by default is [Apache Tomcat](http://tomcat.apache.org/).
   * **Vaadin version** is the version of [Vaadin](http://www.vaadin.com) used, which provides the user interface code for the Web 2.0 look.
+  * **Vaadin push mode** is the UI push mode used. The value AUTOMATIC is normal when push is enabled. DISABLED means push is not enabled.
   * **HTTP threads** specifies the number of HTTP (non-secure) access threads are in the web server (and how many are inactive). This is for all web applications.
   * **HTTPS threads** specifies the number of HTTPS (secure) access threads are in the web server (and how many are inactive). This is for all web applications.
   * **Backgrounder thread** should say 'Running' to indicate that the background task processor is running.
