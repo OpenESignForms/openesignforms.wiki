@@ -671,6 +671,7 @@ This is the best place to put document-specific extra data validations. Just sel
     * **Party completed document** occurs when a party completes a given document. The party cannot complete the document if any action produces an error or warning message.
     * **Party view completed document** occurs when a party views a document that has already been completed.
     * **Party saved document** occurs when a party clicks the 'Save' button, such as updating a document via the ESF_reports_access party when accessing the transaction from a report.
+    * **Party auto-post in document** occurs when a party changes the value of a dropdown box that is configured for auto-post so the values are updated based on the change.
   * In **Limit only to pages (optional)** check any pages where the actions should only fire when the selected event(s) occur, but also only when the specified page is being processed. If you do not select any, then it will not matter which page is involved.
   * In **Limit only to parties (optional)** check any parties if the actions should only fire when the selected event(s) occur, but also only when the specified party is processing the document. If you do no select any, then it will not matter which party is involved.
   * In **Actions** you can drag to re-order existing actions or click the *Delete* button to remove it.
@@ -1326,7 +1327,7 @@ It is often necessary to add additional processing logic to fine tune the proces
 
 Click on the **Customize logic** button on the package version to configure additional logic.
 
-Click on the **Create new custom logic** button ![](http://open.esignforms.com/images/HowToGuidesWiki/createNewCustomLogicButton.png) to add new processing logic rule. Or you can click on a previously created rule to update it.
+Click on the **Create new custom logic** button ![](http://open.esignforms.com/images/HowToGuidesWiki/createNewCustomLogicButton.png) to add new processing logic rule to the package workflow. Or you can click on a previously created rule to update it.
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/customLogic.png)
 
@@ -1343,7 +1344,9 @@ Click on the **Create new custom logic** button ![](http://open.esignforms.com/i
     * **Transaction started** occurs when the transaction is first started.
     * **Transaction completed** occurs when the transaction is completed.
     * **Transaction canceled** occurs when the transaction is canceled.
-    * **Timer expired** occurs when a user-defined timer expires. Because a timer fires independently in the future (no party is processing a document at the time), you should not select limiting documents or parties. A timer expired event can fire even after the transaction is completed, but it will be ignored if the transaction is canceled or suspended at the time it expires.
+    * **Transaction suspended** occurs when the transaction is suspended.
+    * **Transaction resumed** occurs when a suspended transaction is resumed.
+    * **Timer expired** occurs when a user-defined timer expires. Because a timer fires independently in the future (no party is processing a document at the time), you should not select limiting documents or parties. A timer expired event can fire even after the transaction is completed. However, if it fires when the transaction is canceled, the timer will be renamed by appending "-Canceled".  And if the transaction is suspended, the timer will be renamed by appending "-Suspended". This allows you to handle a timer event for canceled or suspended transactions if you really need to do so, but it won't match your standard expired timer name when canceled or suspended unless you specify the timer name with the appropriate suffix.
   * In **Limit only to documents (optional)** check any documents if the actions should only fire when the selected event(s) occur, but also only when the specified document is being processed. If you do not select any, then it will not matter which document is involved.
   * In **Limit only to parties (optional)** check any parties if the actions should only fire when the selected event(s) occur, but also only when the specified party is processing the transaction. If you do no select any, then it will not matter which party is involved.
   * In **Actions** you can drag to re-order existing actions or click the **Delete** button to remove it.
@@ -1354,7 +1357,7 @@ Click on the **Create new custom logic** button ![](http://open.esignforms.com/i
     * Choose **Calculate monthly payment** to calculate a monthly payment amount based on the loan amount, term in months, and interest rate (APR).
     * Choose **Send email** to send an email. You only need to send emails that are not invitations for a party. Party invitations are specified in the package party configuration.
     * Choose **HTTP send data** to send data to another system via HTTP(S) GET/POST.
-    * Choose **Change tran/party status** to cancel the transaction now or in the future, clear a future auto-cancel, skip a party step or skip an entire document. 
+    * Choose **Change tran/party status** to cancel the transaction now or in the future, clear a future auto-cancel, suspend a transaction, resume a suspended transaction, skip a party step or skip an entire document. 
     * Choose **Show error/message** to display a message or report an error to the user (mostly used during the **Party review document** and **Party completed page** events).
     * Choose **PayPal direct charge** to specify credit card fields in your document that will be submitted to the PayPal NVP API for a credit card sale.
     * Choose **Change File field access** to block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing. 
@@ -1730,6 +1733,24 @@ If you set a future date for a transaction to auto-cancel if it has not yet comp
 
   * For **Status change type** choose 'Clear cancel transaction'.
   * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the transaction is no longer going to be canceled. The reason appears in the transaction activity log.
+
+#### Suspend transaction action
+
+Allows you to suspend a transaction. A suspended transaction will not progress until resumed, but unlike a canceled transaction, it's not considered "done."  You can use reports to search for suspended transactions to resume them manually.  If you also perform an Error or Warning message action when the document party completes the document, the transaction will be suspended, but the document will not be completed.  This allows that party to resume where the party left off if it's later resumed, often by picking it up again via the To Do list.
+
+![](http://open.esignforms.com/images/HowToGuidesWiki/suspendTransactionAction.png)
+
+  * For **Status change type** choose 'Suspend transaction'.
+  * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the transaction is being suspended. The reason appears in the transaction activity log.
+
+#### Resume suspended transaction action
+
+Allows you to resume a suspended transaction. Once resumed, it will be at the last workflow step (party and document) that was in progress when it was suspended.
+
+![](http://open.esignforms.com/images/HowToGuidesWiki/resumeSuspendedTransactionAction.png)
+
+  * For **Status change type** choose 'Resume suspended transaction'.
+  * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the transaction is being resumed. The reason appears in the transaction activity log.
 
 #### Skip document action
 
