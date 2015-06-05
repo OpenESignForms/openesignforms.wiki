@@ -30,7 +30,7 @@ _**Because of the conversion from Google Code to GitHub, there are likely cross-
 
   * [Email tips including SPF and Sender ID setup to reduce spam-blocking](SPF-and-Sender-ID-to-reduce-spam-blocking)
 	  
-  * [Open eSignForms user interface changed with the Vaadin 7 port in releaes 13.6.8](OpenESF_UI_Changes_v13_6_8)
+  * [Open eSignForms user interface changed with the Vaadin 7 port in release 13.6.8](OpenESF_UI_Changes_v13_6_8)
 	 
 	  
 	  
