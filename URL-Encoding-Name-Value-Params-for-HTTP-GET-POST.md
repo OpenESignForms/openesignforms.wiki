@@ -1,10 +1,10 @@
+# URL Encoding Name Value Params for HTTP GET POST
+
 <table><tr>
 <td><a href="http://open.esignforms.com" alt="OpenESF logo"><img src="http://open.esignforms.com/images/OpenESignFormsLogo.gif"/></a></td>
 <td>&nbsp; &nbsp; &nbsp; &nbsp; is brought to you by &nbsp; &nbsp; &nbsp; &nbsp;</td>
 <td><a href="http://www.yozons.com" alt="Yozons logo"><img src="http://www.yozons.com/images/logoSmall.gif"/></a></td>
 </tr></table>
-
-# URL Encoding
 
 This is a useful tip for those who do integration with Open eSignForms.  When you post data (or add to an URL), both the parameter name and parameter value should be URL encode.
 
