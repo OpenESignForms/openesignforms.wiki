@@ -4,7 +4,7 @@
 <td><a href="http://www.yozons.com" alt="Yozons logo"><img src="http://www.yozons.com/images/logoSmall.gif"/></a></td>
 </tr></table>
 
-# Encoding name-value pairs in URLs and in HTTP(S) POST bodies
+# Encoding name-value pairs in URLs and in HTTP POST bodies
 
 # URL Encoding
 
