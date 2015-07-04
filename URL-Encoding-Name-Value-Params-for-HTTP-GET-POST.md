@@ -4,8 +4,6 @@
 <td><a href="http://www.yozons.com" alt="Yozons logo"><img src="http://www.yozons.com/images/logoSmall.gif"/></a></td>
 </tr></table>
 
-# Encoding name-value pairs in URLs and in HTTP POST bodies
-
 # URL Encoding
 
 This is a useful tip for those who do integration with Open eSignForms.  When you post data (or add to an URL), both the parameter name and parameter value should be URL encode.
