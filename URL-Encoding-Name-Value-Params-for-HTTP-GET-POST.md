@@ -10,7 +10,7 @@
 
 This is a useful tip for those who do integration with Open eSignForms.  When you post data (or add to an URL), both the parameter name and parameter value should be URL encode.
 
-Source is from PayPal: https://developer.paypal.com/docs/classic/api/NVPAPIOverview/
+Source is from PayPal: [https://developer.paypal.com/docs/classic/api/NVPAPIOverview/](https://developer.paypal.com/docs/classic/api/NVPAPIOverview/)
 
 Use the following methods to URL-encode or URL-decode your NVP strings:
 
