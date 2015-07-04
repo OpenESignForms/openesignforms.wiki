@@ -110,7 +110,7 @@ The base URL to retrieve CSV data is:
 
 Next, you can add various named-value parameters to control the CSV export process:
 
-  * **rid** - Optional report template id; if present, this is the report template ID to use to find the report if `YourReportPathNameHere` could not be found.
+  * **rtid** - Optional report template id; if present, this is the report template ID to use to find the report if `YourReportPathNameHere` could not be found.
   * **ESFLOGINUSER** - Required user name; the email address of the user account used to authenticate the request to run the report.
   * **ESFLOGINPASSWORD** - Required user password; the password to authenticate the request.
   * **ESFTEST** - Optional type of transactions to retrieve; if not present, assumes Production transactions should be retrieved. If present, assumes Test transactions unless the value is set to N or F or 0 to turn it off.
