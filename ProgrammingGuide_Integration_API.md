@@ -37,7 +37,7 @@ When integrating, you may pass name-value params, typically via an HTTPS POST, t
 
 You may also pre-populate file upload fields by sending the file contents, Base64-encoded (and then URL encoded). Assuming the file upload field in your document is named MyFile, you can submit a param named MyFile with the file's base-64 encoded data as the value.  You may also provide the file name to use via the suffix `__fileName` and the file's MIME/content type via the suffix `__fileMimeType`.  So, in this example, you could also send the param `MyFile__fileName=ExampleFile.pdf` and param `MyFile__fileMimeType=application/pdf` to indicate it is a PDF file.  If no file name is provided, the param name of the file will be used, and if no mime type is provided, it will be assumed to be `application/octet-stream`.
 
-_Note: The name and value of all params must be [URLEncodingNameValueParams URL encoded](URL_Encoding_Name_Value_Params_for_HTTP_GET_POST) as per the standard for HTTP._
+_Note: The name and value of all params must be [URLEncodingNameValueParams URL encoded](URL-Encoding-Name-Value-Params-for-HTTP-GET-POST) as per the standard for HTTP._
 
 ## From an email you send out, inline process
 
