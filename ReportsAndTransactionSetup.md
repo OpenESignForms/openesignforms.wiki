@@ -56,6 +56,7 @@ It also has special permissions related to the transactions that are specified u
   * **Re-Activate** permission specifies who can re-activate a canceled transaction.
   * **Suspend** permission specifies who can suspend a running transaction.
   * **Resume** permission specifies who can resume a suspended transaction.
+  * **Use the Update API** permission specifies who can use the Update API (via the /U/ path) to update an existing transaction. 
 
 On the lower left side are URLs that can be used to start a transaction of this type. The **Production URL** is the base URL used to start a transaction.  The **Test URL** adds the `ESFTEST=Yes` parameter. And the **Test like Production URL** adds the `ESFLIKEPRODUCTION=Yes` parameter to the Test URL.
 
