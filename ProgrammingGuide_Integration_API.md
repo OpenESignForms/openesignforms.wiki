@@ -95,6 +95,18 @@ We call this "email process" because the next user will only gain access to the 
 
 _Note that no document snapshots will exist for the first party since the documents were not, in fact, presented in Review mode. Data snapshots still are done._
 
+## Update API
+You can use the Update API to update an existing transaction by doing an HTTPS POST to the Update API URL (via the /U/ path, i.e. https://example.com/WEBAPP/U/). The identified user must be given "Use Update API" permission on the transaction template that matches the specified transaction id to update. 
+
+The following params should be sent along to the Update API URL, along with the name-values of the fields to update to the new values:
+
+  * **ESFTID** is used to specify the transaction id to update. It is required.
+  * **ESFLOGINUSER** is used to specify the user account that has been authorized to update this type of transaction.
+  * **ESFLOGINPASSWORD** is the corresponding password for ESFLOGINUSER. It is required.
+  * **ESFDOCUMENT** can be used to specify the name of a particular document in the transaction to be updated. If it's omitted, all documents will be update if they have matching field names.
+  * **ESFPARTY** is the name of the party the update will work with.  This is normally not required, but it is required when sending over a "File Upload" type field as the file upload is not only data, but it's associated with a given party.  When sending over a file, it must be Base64-encoded (and then URL encoded).  Assuming the file upload field in your document is named MyFile, you can submit a param named MyFile with the file's base-64 encoded data as the value.  You may also provide the file name to use via the suffix `__fileName` and the file's MIME/content type via the suffix `__fileMimeType`.  So, in this example, you could also send the param `MyFile__fileName=ExampleFile.pdf` and param `MyFile__fileMimeType=application/pdf` to indicate it is a PDF file.  If no file name is provided, the param name of the file will be used, and if no mime type is provided, it will be assumed to be `application/octet-stream`.
+  * **ESFEVENTNAME** is used to identify this particular Update API call. If not present, "UpdateAPI" is assumed. It is mostly used for custom logic rules that operate whenever the Update API is called, using a condition to test the event name. Of course, if you only have one system using the Update API in your transaction, there is no need to differentiate between them.
+
 ## Sending data back to your system
 
 Please view the custom logic setup for the [HTTP Send Data Action](ProgrammingGuide#HTTP_send_data_action) for details on sending back data to your system.  This allows you to do an HTTP(S) GET/POST of name-value pairs including fields defined in your documents.
