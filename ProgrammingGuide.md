@@ -1406,6 +1406,7 @@ Right-click on **(Right-click to add conditions to AND)** to add new conditions 
   * Click **Add ANY FIELD BLANK check** to add a condition in which any (at least one) of the fields you specify must be blank. If you negate this check, it means "ALL FIELDS are NON-BLANK," that is, it's true if all of the list of fields have a value. You can just specify a single field to check.
   * Click **Add SOME BUT NOT ALL FIELDS BLANK check** to add a condition in which at least one field is blank and at least one field has a value. To work as expected, you must specify at least two fields.
   * Click **Add EXPIRED TIMER check** to add a condition that checks if a specific timer expired. Generally, this is only used when the custom logic action is for a **Timer expired** event.
+  * Click **Add Update API Event check** to add a condition that checks if a specific Update API event has occurred. Generally, this is only used when the custom logic action is for a **Transaction updated by API** event.
 
 <a name="All_blank_condition"/>
 #### All blank condition
@@ -1493,6 +1494,20 @@ Click the **Add expired timer check** button to specify a new timer to check if 
   * Specify the name of the timer to check if it expired. The timer name is not case sensitive. The corresponding timer is named in a SET TIMER action.
  
 If your condition should be true if any one of several timers expired, simply add additional timers. The condition will be true if any one of the listed timers expired.  You can think of this as a list of timers checked with an OR condition. A 'timer expired' event will occur only after one timer has expired.
+
+Like always, click **Ok** to save your changes. Click **Cancel** to abandon the change. Click **Close** to close the popup window. Click **Delete** to delete a selected field check.
+
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package. Once you do, when  you click on the **IF condition** button, your conditions will be updated._
+
+#### Update API event name condition
+
+Click the **Add Update API Event check** button to specify a new Update API event to check if it just occurred.
+
+![](http://open.esignforms.com/images/HowToGuidesWiki/ConditionsOnPackageActionsUpdateApiForm.png)
+
+  * Specify the name of the Update API event to check if it occurred. The event name is not case sensitive. The corresponding even is named in the Update API request sent by the integrated system via the ESFEVENTNAME param. By default, the name is "UpdateAPI".
+ 
+If your condition should be true if any one of several Update API calls have occurred, simply add additional event names. The condition will be true if any one of the listed Update API event names occurred.  You can think of this as a list of event names checked with an OR condition.
 
 Like always, click **Ok** to save your changes. Click **Cancel** to abandon the change. Click **Close** to close the popup window. Click **Delete** to delete a selected field check.
 
