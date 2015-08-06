@@ -21,6 +21,7 @@ _**Because of the conversion from Google Code to GitHub, there are likely cross-
 
 There are various ways to integrate other applications and web sites with Open eSignForms. They all assume the ability to access HTTPS links to the web site.
 
+<a name="start"></a>
 # Start a transaction
 
 Each transaction template shows the "Start URL" which is used to start a new transaction of its type.  There are two standard options you can include on the URL (or as HTTPS POST parameters):
@@ -95,8 +96,11 @@ We call this "email process" because the next user will only gain access to the 
 
 _Note that no document snapshots will exist for the first party since the documents were not, in fact, presented in Review mode. Data snapshots still are done._
 
-## Update API
-You can use the Update API to update an existing transaction by doing an HTTPS POST to the Update API URL (via the /U/ path, i.e. https://example.com/WEBAPP/U/). The identified user must be given "Use Update API" permission on the transaction template that matches the specified transaction id to update. 
+<a name="update"></a>
+# Update API
+You can use the Update API to update an existing transaction by doing an HTTPS POST to the Update API URL (via the /U/ path, i.e. https://example.com/WEBAPP/U/). The identified user must be given "Use Update API" permission on the transaction template that matches the specified transaction id to update.
+
+Unauthorized or invalid requests are rejected with HTTP status codes other than 200 and do not have a text response. For example, http status 403 (FORBIDDEN) is returned if not authenticated or does not have permission; http status 404 (NOT FOUND) if the ESFTID or specified documents/parties are not in legal values or the transaction cannot be found; and http status 503 (SERVICE UNAVAILABLE) for system errors.
 
 The following params should be sent along to the Update API URL, along with the name-values of the fields to update to the new values:
 
@@ -107,11 +111,13 @@ The following params should be sent along to the Update API URL, along with the 
   * **ESFPARTY** is the name of the party the update will work with.  This is normally not required, but it is required when sending over a "File Upload" type field as the file upload is not only data, but it's associated with a given party.  When sending over a file, it must be Base64-encoded (and then URL encoded).  Assuming the file upload field in your document is named MyFile, you can submit a param named MyFile with the file's base-64 encoded data as the value.  You may also provide the file name to use via the suffix `__fileName` and the file's MIME/content type via the suffix `__fileMimeType`.  So, in this example, you could also send the param `MyFile__fileName=ExampleFile.pdf` and param `MyFile__fileMimeType=application/pdf` to indicate it is a PDF file.  If no file name is provided, the param name of the file will be used, and if no mime type is provided, it will be assumed to be `application/octet-stream`.
   * **ESFEVENTNAME** is used to identify this particular Update API call. If not present, "UpdateAPI" is assumed. It is mostly used for custom logic rules that operate whenever the Update API is called, using a condition to test the event name. Of course, if you only have one system using the Update API in your transaction, there is no need to differentiate update API callers. For ease of updating later, we recommend using a name to identify the purpose for the Update API taking place so if others are added later, they can be differentiated using custom logic conditions.
 
-## Sending data back to your system
+<a name="httpsenddata"></a>
+# Sending data back to your system
 
 Please view the custom logic setup for the [HTTP Send Data Action](ProgrammingGuide#HTTP_send_data_action) for details on sending back data to your system.  This allows you to do an HTTP(S) GET/POST of name-value pairs including fields defined in your documents.
 
-## Retrieve CSV data back to your system
+<a name="csv"></a>
+# Retrieve CSV data back to your system
 
 Assuming you have built a Report to list the fields you want to retrieve, you can run a CSV Report by using a special link/URL (HTTPS POST of name-value pairs is best) that will run that report and return the data in CSV format.
 
@@ -119,7 +125,7 @@ The CSV data fields will be separated by a comma. When necessary, data values wi
 
 The base URL to retrieve CSV data is:
 
-`https://example.com/WEBAPP/csv/YourReportPathNameHere`
+`https://esign.example.com/WEBAPP/csv/YourReportPathNameHere`
 
 `YourReportPathNameHere` must be the EsfPathName of the report you created and have permission to run, as well as permission to export CSV data.
 
@@ -145,7 +151,7 @@ Next, you can add various named-value parameters to control the CSV export proce
 
 For example, assuming a report named `API/ContactReport` in a customer webapp named `demo`, to retrieve production transactions completed yesterday, the URL would be:
 
-    https://example.com/demo/csv/API/ContactReport?ESFLOGINUSER=demo@example.com&ESFLOGINPASSWORD=demopass&dateType=lastUpdated&startDate=-1&endDate=-1
+    https://esign.example.com/demo/csv/API/ContactReport?ESFLOGINUSER=demo@example.com&ESFLOGINPASSWORD=demopass&dateType=lastUpdated&startDate=-1&endDate=-1
 
 When possible, we recommend using an HTTPS POST instead of a simple URL/link like above to ensure none of the parameters are recorded in server logs. With an HTTPS POST, you use the same name-value pairs, just sent as the body of the request instead of on the URL/link.
 
@@ -160,7 +166,7 @@ The following API is used to interact with existing transactions. You can use th
 
 At a high level, the external app does an HTTPS POST request to an URL like `https://esign.example.com/WEBAPP/tranadmin/REQUEST-NAME` and the response will be XML with the answer or an error. The first three (3) params must always be present as they identify the requester and the transaction.
 
-Unauthorized or invalid requests are rejected with HTTP status codes other than 200 and do not have an XML response. For example, http status 403 (FORBIDDEN) is returned if not authenticated; http status 404 (NOT FOUND) if the ESFTID or specified documents/parties are not in legal values or the transaction cannot be found; and http status 503 (SERVICE UNAVAILABLE) for system errors.
+Unauthorized or invalid requests are rejected with HTTP status codes other than 200 and do not have an XML response. For example, http status 403 (FORBIDDEN) is returned if not authenticated or does not have permission; http status 404 (NOT FOUND) if the ESFTID or specified documents/parties are not in legal values or the transaction cannot be found; and http status 503 (SERVICE UNAVAILABLE) for system errors.
 
 XML error responses are returned if the ESFLOGINUSER is authenticated with permission to make the call and the ESFTID points to a valid transaction.
 
