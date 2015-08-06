@@ -150,3 +150,83 @@ For example, assuming a report named `API/ContactReport` in a customer webapp na
 When possible, we recommend using an HTTPS POST instead of a simple URL/link like above to ensure none of the parameters are recorded in server logs. With an HTTPS POST, you use the same name-value pairs, just sent as the body of the request instead of on the URL/link.
 
 _Note: The name and value of all params must be [URL encoded](URL-Encoding-Name-Value-Params-for-HTTP-GET-POST) as per the standard for HTTP._
+
+<a name="tranadmin"></a>
+# Transaction Administration API _(Coming Soon)_
+
+_This API is currently under development. It will be included in the 15.8.22 release._
+
+The following API is used to interact with existing transactions. You can use the Transaction Administration API to get status information about a transaction by doing an HTTPS POST to the Tran Admin API URL (via the /tranadmin/ path). The identified user must belong to a group specified in the "Use Tran Admin API" permission on the transaction template that matches the specified transaction id. 
+
+At a high level, the external app does an HTTPS POST request to an URL like `https://esign.example.com/WEBAPP/tranadmin/REQUEST-NAME` and the response will be XML with the answer or an error. The first three (3) params must always be present as they identify the requester and the transaction.
+
+Unauthorized or invalid requests are rejected with HTTP status codes other than 200 and do not have an XML response. For example, http status 403 (FORBIDDEN) is returned if not authenticated; http status 404 (NOT FOUND) if the ESFTID or specified documents/parties are not in legal values or the transaction cannot be found; and http status 503 (SERVICE UNAVAILABLE) for system errors.
+
+XML error responses are returned if the ESFLOGINUSER is authenticated with permission to make the call and the ESFTID points to a valid transaction.
+
+## GetStatus
+
+The GetStatus request-name is used to retrieve status information about the transaction, it's parties and where those parties are with respect to each document in the package.
+
+Request URL:
+`https://esign.example.com/WEBAPP/tranadmin/GetStatus`
+
+Params:
+  * **ESFLOGINUSER** - Required user name; the email address of the user account used to authenticate the request to use the API.
+  * **ESFLOGINPASSWORD** - Required user password; the password to authenticate the request.
+  * **ESFTID** - Required transaction id
+  * **ESFDOCUMENT** - Optional document name, if missing or has no value, assumes all documents
+  * **ESFPARTY** - Optional party name, if missing or no value, assumes all parties
+
+Response XML: 
+_Will include the current transaction status, status text, last updated timestamp; the pickup URL, email address, last accessed timestamp, party name and status for each party; and for each document handled by the party, the document name, status, last update timestamp, esign IP+host address and esign timestamp (if esigned)._
+
+Error XML is returned for no such document or no such party when specified.
+
+## GetDocumentSnapshot
+
+The GetDocumentSnapshot request-name is used to get a completed document snapshot in various formats.
+
+Request URL:
+`https://esign.example.com/WEBAPP/tranadmin/GetDocumentSnapshot`
+
+Params:
+  * **ESFLOGINUSER** - Required user name; the email address of the user account used to authenticate the request to use the API.
+  * **ESFLOGINPASSWORD** - Required user password; the password to authenticate the request.
+  * **ESFTID** - Required transaction id
+  * **ESFDOCUMENT** - Optional document name, if missing or has no value, assumes all completed documents
+  * **ESFPARTY** - Optional party name, if missing or no value, assumes _latest_ party to have completed the associated document
+  * **FORMAT** - Required value of  HTML|PDF|XMLDSIG|PDFMERGE
+    * **HTML** is the native document format; 
+    * **PDF** is the HTML document converted to PDF;
+    * **XMLDSIG** is the XML digitally signed HTML;
+    * **PDFMERGE** is all documents merged into a single PDF (makes most sense for a particular party or for "latest party" as it is unusual to request a merge of the same document across parties
+  * **INCLUDEDATA** Optional value of XMLDSIG|XML, if missing or no value, no document data (name-value pairs for fields in the document) is returned.
+    * **XMLDSIG** returns the XML digitally signed data;
+    * **XML** returns the data in XML format.
+
+Response XML: 
+_Would include the document status, last update timestamp, and optional document snapshots (if completed) with optional esign IP+host address and esign timestamp (if esigned) based on filters. If the specified document/party has not been completed, the document status will indicate this and there will be no corresponding document itself returned (as there is none)._
+
+Error XML is returned for no such document, no such party, unexpected format or unexpected include-data format.
+
+## 
+
+Conceptually, this API request is not really needed as you can do a standard Update API call for the transaction id with an event name that triggers any Actions you want, including sending an email to any party or canceling the transaction, etc. as defined in the package's custom logic.
+
+Request URL:
+`https://esign.example.com/WEBAPP/tranadmin/RenotifyParty`
+
+Params:
+  * **ESFLOGINUSER** - Required user name; the email address of the user account used to authenticate the request to use the API.
+  * **ESFLOGINPASSWORD** - Required user password; the password to authenticate the request.
+  * **ESFTID** - Required transaction id
+  * **ESFPARTY** - Optional party name or email address; if this value includes an '@' symbol it is assumed to be an email address, but it is more typical to be a party EsfName.  If omitted, this will renotify all currently active/retrieved, but not yet completed, parties (normally this is only a single party).
+  * **TRANSFERPARTY** - Optional email address to transfer the specified ESFPARTY to. If present with a value, will attempt to do a "transfer party" using the new email address before sending out the email renotification.
+
+Response XML: 
+_Would include the the party name, email address, last accessed timestamp, status and pickup URL. Of course, an email renotification would also take place. When a party name is specified and that party is configured with a To Do Group with 'notify all To Do Group', multiple emails may be sent out to all members of that group. If an email address is specified for the party, multiple parties could be renotified and returned if more than one party used that email address. If a transfer party param is specified and the email address matches the current party email address, no transfer will take place (and not an error). If a transfer party param is specified but the party is not active/retrieved, no transfer will take place (and not an error)._
+
+Error XML is returned for no such party, party has no email address/todo-group associated with it, or party has no email template assigned to it. In general, to notify a party, the party must belong to a To Do Group or have an email address, and the party status must activated, retrieved or completed.
+
+_Note: The name and value of all params must be [URL encoded](URL-Encoding-Name-Value-Params-for-HTTP-GET-POST) as per the standard for HTTP._
