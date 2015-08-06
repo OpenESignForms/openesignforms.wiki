@@ -216,7 +216,7 @@ _Would include the document status, last update timestamp, and optional document
 
 Error XML is returned for no such document, no such party, unexpected format or unexpected include-data format.
 
-## 
+## RenotifyParty
 
 Conceptually, this API request is not really needed as you can do a standard Update API call for the transaction id with an event name that triggers any Actions you want, including sending an email to any party or canceling the transaction, etc. as defined in the package's custom logic.
 
