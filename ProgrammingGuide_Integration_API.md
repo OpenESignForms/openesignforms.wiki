@@ -181,13 +181,80 @@ Params:
   * **ESFLOGINUSER** - Required user name; the email address of the user account used to authenticate the request to use the API.
   * **ESFLOGINPASSWORD** - Required user password; the password to authenticate the request.
   * **ESFTID** - Required transaction id
-  * **ESFDOCUMENT** - Optional document name, if missing or has no value, assumes all documents
-  * **ESFPARTY** - Optional party name, if missing or no value, assumes all parties
+  * **ESFDOCUMENT** - Optional document name, if missing or has no value, assumes all documents. You may specify this parameter multiple times to select more than one document, but not all.  Documents are returned only as they are processed by at least one party.
+  * **ESFPARTY** - Optional party name, if missing or no value, assumes all parties. You may specify this parameter multiple times to select more than one party, but not all.
 
-Response XML: 
-_Will include the current transaction status, status text, last updated timestamp; the pickup URL, email address, last accessed timestamp, party name and status for each party; and for each document handled by the party, the document name, status, last update timestamp, esign IP+host address and esign timestamp (if esigned)._
+GetStatusResponse XML:
 
-Error XML is returned for no such document or no such party when specified.
+The response includes the overall transaction status information, followed by each party and the documents that party has access to.
+
+```xml
+<GetStatusResponse xmlns="http://open.esignforms.com/XMLSchema/TranAdminApi/2015">
+  <Transaction>
+    <id>6b846d0e-1ab5-4601-9b7e-4da9ba28d75c</id>
+    <status>Completed</status>
+    <statusCode>C</statusCode>
+    <statusText>Completed</statusText>
+    <lastUpdatedTimestamp>2015-08-07T22:40:03Z</lastUpdatedTimestamp>
+    <cancelTimestamp/>
+    <expireTimestamp>2015-11-07T22:34:16Z</expireTimestamp>
+    <Party>
+      <id>022ecd56-80ab-4a27-a7d4-ebbe1e409427</id>
+      <esfname>FirstParty</esfname>
+      <status>Completed</status>
+      <statusCode>C</statusCode>
+      <emailAddress>party@example.com</emailAddress>
+      <pickupCode>nOJuMVVgqpqoRVzfwLol</pickupCode>
+      <pickupUrl>https://esign.example.com/WEBAPP/P/nOJuMVVgqpqoRVzfwLol</pickupUrl>
+      <lastAccessedTimestamp>2015-08-07T22:40:03Z</lastAccessedTimestamp>
+      <PartyDocument>
+        <esfname>Contract</esfname>
+        <documentNumber>1</documentNumber>
+        <status>Completed</status>
+        <statusCode>C</statusCode>
+        <lastUpdatedTimestamp>2015-08-07T22:40:03Z</lastUpdatedTimestamp>
+        <esignIpHostAddr>cloud.example.com (198.1.2.3)</esignIpHostAddr>
+        <esignTimestamp>2015-08-07T22:40:01Z</esignTimestamp>
+      </PartyDocument>
+    </Party>
+  </Transaction>
+</GetStatusResponse>
+```
+Empty elements indicate no value. For example, an empty 'cancelTimestamp' means it's not set to auto-cancel. An empty 'expireTimestamp' means it's not set to be deleted (retention is forever).  Missing 'esignTimestamp' means the document has not been signed by this party. 
+
+Transaction status (code) values:
+  * In progress (I)
+  * Completed (C)
+  * Canceled (X)
+  * Suspended (S)
+
+Party status (code) values:
+  * Not yet activated (U)
+  * Activated (A)
+  * Retrieved (R)
+  * Rejected (X)
+  * Completed (C)
+  * Transferred (T)
+  * Skipped (S)
+
+PartyDocument status (code) values:
+  * Not yet retrieved (U)
+  * View optional (V)
+  * View optional viewed (v)
+  * Retrieved (R)
+  * Completed (C)
+  * Rejected (X)
+  * Skipped (S)
+
+Error XML is returned for no such document or no such party when specified.  For example, this indicates a requested document name is not part of the requested transaction.
+
+```xml
+<Error xmlns="http://open.esignforms.com/XMLSchema/TranAdminApi/2015">
+  <transactionId>ac804546-704c-4fb7-9f4d-54dd50b4ef01</transactionId>
+  <requestName>GetStatus</requestName>
+  <reason>Document name not found: BadDocName</reason>
+</Error>
+```
 
 ## GetDocumentSnapshot
 
