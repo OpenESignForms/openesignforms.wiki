@@ -269,14 +269,15 @@ Params:
   * **ESFTID** - Required transaction id
   * **ESFDOCUMENT** - Optional document name, if missing or has no value, assumes all completed documents
   * **ESFPARTY** - Optional party name, if missing or no value, assumes _latest_ party to have completed the associated document
-  * **FORMAT** - Required value of  HTML|PDF|XMLDSIG|PDFMERGE
+  * **FORMAT** - Optional value of  HTML|PDF|XMLDSIG|PDFMERGE, if missing or has no value, assumes XMLDSIG.
     * **HTML** is the native document format; 
     * **PDF** is the HTML document converted to PDF;
     * **XMLDSIG** is the XML digitally signed HTML;
     * **PDFMERGE** is all documents merged into a single PDF (makes most sense for a particular party or for "latest party" as it is unusual to request a merge of the same document across parties
-  * **INCLUDEDATA** Optional value of XMLDSIG|XML, if missing or no value, no document data (name-value pairs for fields in the document) is returned.
+  * **INCLUDEDATA** Optional value of XMLDSIG|XML|NONE, if missing or no value, assumes NONE.
     * **XMLDSIG** returns the XML digitally signed data;
     * **XML** returns the data in XML format.
+    * **NONE** means do not return the data
 
 Response XML: 
 _Would include the document status, last update timestamp, and optional document snapshots (if completed) with optional esign IP+host address and esign timestamp (if esigned) based on filters. If the specified document/party has not been completed, the document status will indicate this and there will be no corresponding document itself returned (as there is none)._
