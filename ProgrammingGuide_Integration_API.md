@@ -246,7 +246,7 @@ PartyDocument status (code) values:
   * Rejected (X)
   * Skipped (S)
 
-Error XML is returned for no such document or no such party when specified.  For example, this indicates a requested document name is not part of the requested transaction.
+Error XML is returned for no such document or no such party when specified.  For example, this indicates a requested document name is not part of the requested transaction. The `<reason>` element describes the error.
 
 ```xml
 <Error xmlns="http://open.esignforms.com/XMLSchema/TranAdminApi/2015">
@@ -346,7 +346,7 @@ The response includes the basic transaction status information, followed by each
 </GetDocumentSnapshotResponse>
 ```
 
-Error XML is returned for no such document, no such party, unexpected format or unexpected include-data format. An error is also returned if no document snapshots can be found.
+Error XML is returned for no such document, no such party, unexpected format or unexpected include-data format. An error is also returned if no document snapshots can be found. The `<reason>` element describes the error.
 
 ```xml
 <Error xmlns="http://open.esignforms.com/XMLSchema/TranAdminApi/2015">
