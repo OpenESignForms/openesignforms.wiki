@@ -279,10 +279,82 @@ Params:
     * **XML** returns the data in XML format.
     * **NONE** means do not return the data
 
-Response XML: 
-_Would include the document status, last update timestamp, and optional document snapshots (if completed) with optional esign IP+host address and esign timestamp (if esigned) based on filters._
+Response XML:
 
-Error XML is returned for no such document, no such party, unexpected format or unexpected include-data format. An error is also returned if no document snapshots can be found.  Documents that have no snapshot are not included in the response.
+The response includes the basic transaction status information, followed by each document (latest or for one party) requested in the `<PartyDocument>` element.  Documents that have no snapshot are not included in the response. If the `FORMAT=PDFMERGE` option is used, no `<snapshotDocument>` element will be present in the `<PartyDocument>` element; instead there will be a single `<PDFMerge>` element.  The `<snapshotData>` element is only present if the `INCLUDEDATA` param requests it.
+
+```xml
+<GetDocumentSnapshotResponse xmlns="http://open.esignforms.com/XMLSchema/TranAdminApi/2015">
+ <Transaction>
+  <id>6b846d0e-1ab5-4601-9b7e-4da9ba28d75c</id>
+  <status>Completed</status>
+  <statusCode>C</statusCode>
+  <statusText>Completed</statusText>
+  <lastUpdatedTimestamp>2015-08-07T22:40:03Z</lastUpdatedTimestamp>
+  <PartyDocument>
+   <esfname>Contract</esfname>
+   <documentNumber>1</documentNumber>
+   <status>Completed</status>
+   <statusCode>C</statusCode>
+   <lastUpdatedTimestamp>2015-08-07T22:40:03Z</lastUpdatedTimestamp>
+   <esignIpHostAddr>cloud.example.com (198.1.2.3)</esignIpHostAddr>
+   <esignTimestamp>2015-08-07T22:40:01Z</esignTimestamp>
+   <snapshotDocument>(this element is present unless FORMAT=PDFMERGE is used -- if FORMAT=PDF is used, it will be a PDF file Base-64 encoded.)</snapshotDocument>
+   <snapshotData><esfRecord xmlns="http://open.esignforms.com/XMLSchema/2009">
+ <id>305dfb3f-9ba1-46f4-b895-53701bee563b</id>
+ <esfname>TestDDEmail</esfname>
+ <encrypt>true</encrypt>
+ <compress>true</compress>
+<nameValues count="8">
+ <nameValue clone="false">
+  <name>signature_IPOnly</name>
+  <value>198.1.2.3</value>
+ </nameValue>
+ <nameValue clone="false">
+  <name>signature</name>
+  <value>John Smith</value>
+ </nameValue>
+ <nameValue clone="false" type="datetime">
+  <name>signature_Timestamp</name>
+  <value>2015-08-07T22:40:03Z</value>
+ </nameValue>
+ <nameValue>
+  <name>location</name>
+  <value />
+ </nameValue>
+ <nameValue type="datetime">
+  <name>finalNoticeDateTime</name>
+  <value null="true" />
+ </nameValue>
+ <nameValue>
+  <name>firstName</name>
+  <value>John</value>
+ </nameValue>
+ <nameValue clone="false">
+  <name>signature_IP</name>
+  <value>cloud.example.com (198.1.2.3)</value>
+ </nameValue>
+ <nameValue>
+  <name>lastName</name>
+  <value>Smith</value>
+ </nameValue>
+</nameValues>
+</esfRecord></snapshotData>
+  </PartyDocument>
+ <PDFMerge>(this element is present only if FORMAT=PDFMERGE is used -- it will be the merged PDF file Base-64 encoded.)</PDFMerge>
+ </Transaction>
+</GetDocumentSnapshotResponse>
+```
+
+Error XML is returned for no such document, no such party, unexpected format or unexpected include-data format. An error is also returned if no document snapshots can be found.
+
+```xml
+<Error xmlns="http://open.esignforms.com/XMLSchema/TranAdminApi/2015">
+  <transactionId>6b846d0e-1ab5-4601-9b7e-4da9ba28d75c</transactionId>
+  <requestName>GetDocumentSnapshot</requestName>
+  <reason>Document name not found: BadDocName</reason>
+</Error>
+```
 
 ## RenotifyParty
 
