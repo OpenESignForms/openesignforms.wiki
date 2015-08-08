@@ -355,6 +355,112 @@ Error XML is returned for no such document, no such party, unexpected format or 
   <reason>Document name not found: BadDocName</reason>
 </Error>
 ```
+### XML Digitally Signed Document and Data
+
+This shows how XML digitally signed versions of the HTML document and the XML data will appear in their respective elements `<snapshotDocument>` and `<snapshotData>`:
+
+```xml
+<snapshotDocument>
+<snapshot xmlns="http://open.esignforms.com/XMLSchema/2011" timestamp="2015-08-07T15:40:03-07:00" type="document"><![CDATA[<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   (the rest of the HTML document CDATA contents are here)
+</html>
+]]>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#" Id="OpenESignForms_Seal">
+<SignedInfo>
+  <CanonicalizationMethod Algorithm="http://www.w3.org/2006/12/xml-c14n11#WithComments" />
+  <SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha512" />
+  <Reference Id="Payload_Reference_ID" URI="">
+    <Transforms>
+      <Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" />
+    </Transforms>
+    <DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512" />
+    <DigestValue>oqoRRb8Bfvl4Qehx5BPlpqBTSaFNqfls7vf/7TnM2QFyTQN5scWF9fgGPat8d6G+C6RbGl6SoX1v
+/lDq5IvkPQ==</DigestValue>
+  </Reference>
+  <Reference URI="#KeyInfo_ID">
+    <DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512" />  
+    <DigestValue>TDo5qpXuWAaWu+PbdIYAppHFZcekUwQ4m9ZU7GTU6cyA//u2ybmUPTMzeW1FdUnAC7x0uKIuqCr7
+ijVfKzAfog==</DigestValue>
+  </Reference>
+  <Reference URI="#QualifyingProperties_ID">
+    <DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512" />
+    <DigestValue>jcrmfYIoAVBhNmR+7N6vysXqwC7m6EI9z+muI63vFKBngJG1Mxx/mdNQIHxRl79VfPxf91VyN8Vz
+11jRVnSEZg==</DigestValue>
+  </Reference>
+  <Reference URI="#OpenESignForms_Seal_ID">
+    <DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512" />
+    <DigestValue>E/0d7RqwMoPR9XH5L9AE8/YESzeyKqYBaMYOwkp+2DN65IbzZAkAXEo6+/iz3zY0qItfZfgFGf/f
+dhWHm4F60A==</DigestValue>
+   </Reference>
+</SignedInfo>
+<SignatureValue>GAsYF7/Wz+63mSFwfpxOC4wTXM/CNnFdBx906M/sGG8L8FHvKAZRUk8QK53TfLgQSb5E9GjzSnNg
+5R4dqMeGmFD5dVgmh3xqHPYg3QDEJxRJaV3wG5f8eUp01h25VldONnjoRBXVyZeGcPKaKdk2mcNR
+mJUBN81DFDCNRPGPLf3VTu2tUnYQ3OVQ17WoA89MsPXuo1VB3pB0NKt9o0pQ9PQBFX1a+xkiAvZZ
+QeBg9fKroqtgTSxK8da7mf3U4vq7Pc7qa58jS+OjT4AKoB+Afa8TvgXczC8fZzSEVlIkyxSm79VK
+qP7LhNH+irWlAuo0UvjB5Sib37g67dANyOhpsP5kcIgC5tSolDQg/KqNHtUsd5yY8PbkasHC2TC6
+mxyJW3BBpzt5f11kwTwfbgY4aqY6erXuxM1oE3wlyPrtv5eZfRRnM+RtOtW2LrawCOOHTmhyJdMH
+MnKb/xbN3CXr9xL83410vrBA1A4QRlBoKbm7kUSlZpf4CX+YuAho/q/Fva/ILBrKsRDMRXeimBgr
+CO0GWbnnqy1FeV14tR0lmjEQmEqCurRb60IyLO20lF1gAZoETX4YDyNBHUkqfmxPb7YSlEQMZA0M
+Bsf0tRB2naVej77k5toRGFf7R9b4gXSWIDLYyfle0pI4RUfvnjHtKYGC7LnEGK6ubGbJ1WY0VtU=</SignatureValue>
+<KeyInfo Id="KeyInfo_ID">
+  <KeyName>02dbc009-102b-4ea7-9ac8-760e8b36859f</KeyName>
+  <KeyValue>
+    <RSAKeyValue>
+      <Modulus>kPCr+Fy0NInaICpnzDpGLkNQ93kd0NzZfTBfQOb3PUH1Bt4OrBWcvYoch7wUm6k1Il3apsi7s2B9
+Geqbh7tzF41MwvTWBNCQg3Kw3FKcF0jzKZ7D+na8Ndc52YPmsjU9zjpf+SDfKqb0NIDe3Bo3csWW
+I42CkF3sI9AFknogovrfRM7ITJatA6WRHU8Kv6Qee8VfXZ1XAdKzWcc9EWbj74Kagiz8bMeATujU
+MCI/XQb1luwvlrVxZUtnfLL9WD6Nvmj3uDYK52z5E80vqTKIq7EJvmlR7kcEdH1NuxDQSWCJQgQX
+oU2TzuB0Nmov7P/pZ40JPF72Knb18Rgu4aRSMiaKKw+jzFHpw75VlQn2YkdfjNMwfUaEaZ4wuHoJ
+Qjud79jilbam++eUQFRxjcXK9Nl/z01KtmuV1mPhm97LRaKQlsbBxa56pncrkAmF0cuIipPzo9aB
+snJZkUQuwQtD/moDkUm84v5SOU1hn4RpWdGAkaJ1ubIrnKfF0qKmbCOcO69SEL5zP0JXEgSZ+D6z
+Vv7VkAJizdJ91KKs4y/ypel4lurNcyBd3hzw8xpz9joMl8DOTLCcLhGp350Vrccbh9vauAcRcK/n
+C+yaPI/mghmN2D2yZ3LZ3Z6k78Jl9BUV7PL5YyuxQmZjVP07lJvi6glLUm23o+c3c4D7rgHL4gM=</Modulus>
+      <Exponent>AQAB</Exponent>
+    </RSAKeyValue></KeyValue><X509Data>   
+    <X509Certificate>MIIKvTCCCKWgAwIBAgIJAPaU10x5GhRQMA0GCSqGSIb3DQEBDQUAMIHYMU0wSwYDVQQDDERPcGVu
+X2VTaWduRm9ybXNfaHR0cHM6Ly9sb2NhbGhvc3QubG9jYWxkb21haW4vb3Blbi1lU2lnbkZvcm1z
+(snipped for brevity)
+3xaXcwd32t1+/aOa7jgJRTgSklxhhcRCMHI9HWNlLgUWmvZ2O5G70reY4Kyg1NAS56qX48Xbckvy
+VMfem/JPPYT/veThnefIgQk=</X509Certificate>
+   </X509Data>
+  </KeyInfo>
+  <Object>
+    <QualifyingProperties Id="QualifyingProperties_ID">
+      <SignedProperties>
+        <SignedSignatureProperties>
+          <SigningTime>2015-08-07T15:40:03-07:00</SigningTime>
+        </SignedSignatureProperties>
+        <SignedDataObjectProperties>
+          <DataObjectFormat ObjectReference="#Payload_Reference_ID">
+            <Description>Contract.html</Description>
+            <MimeType>text/html</MimeType>
+          </DataObjectFormat>
+        </SignedDataObjectProperties>
+      </SignedProperties>
+    </QualifyingProperties>
+  </Object>
+  <Object>     
+    <SignatureProperties>
+      <SignatureProperty Id="OpenESignForms_Seal_ID" Target="#OpenESignForms_Seal">
+        <OpenESignForms_XmlDigitalSignatureSeal DeploymentHostAddress="198.1.2.3" DeploymentHostName="esign.example.com" DeploymentId="aa0e2b9e-c9d2-4945-8eef-b648bd63aac4" SignerAddress="esign.example.com (198.1.2.3)" SignerAgent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10.10; rv:39.0) Gecko/20100101 Firefox/39.0" Timestamp="2015-08-07T15:40:03-07:00" Version="15.8.23" />
+      </SignatureProperty>
+    </SignatureProperties>
+  </Object>
+</Signature>
+</snapshot>
+</snapshotDocument>
+
+<snapshotData>
+<snapshot xmlns="http://open.esignforms.com/XMLSchema/2011" timestamp="2015-08-07T15:40:03-07:00" type="data"><esfRecord xmlns="http://open.esignforms.com/XMLSchema/2009">
+   (name value data is here)
+</esfRecord>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#" Id="OpenESignForms_Seal">
+ (rest of XML digital signature like above)
+</Signature>
+</snapshot>
+</snapshotData>
+```
 
 ## RenotifyParty
 
