@@ -355,7 +355,7 @@ Error XML is returned for no such document, no such party, unexpected format or 
   <reason>Document name not found: BadDocName</reason>
 </Error>
 ```
-### XML Digitally Signed Document and Data
+#### XML Digitally Signed Document and Data
 
 This shows how XML digitally signed versions of the HTML document and the XML data will appear in their respective elements `<snapshotDocument>` and `<snapshotData>`:
 
