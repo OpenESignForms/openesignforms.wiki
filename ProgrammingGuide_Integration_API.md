@@ -473,12 +473,48 @@ Params:
   * **ESFLOGINUSER** - Required user name; the email address of the user account used to authenticate the request to use the API.
   * **ESFLOGINPASSWORD** - Required user password; the password to authenticate the request.
   * **ESFTID** - Required transaction id
-  * **ESFPARTY** - Optional party name or email address; if this value includes an '@' symbol it is assumed to be an email address, but it is more typical to be a party EsfName.  If omitted, this will renotify all currently active/retrieved, but not yet completed, parties (normally this is only a single party).
-  * **TRANSFERPARTY** - Optional email address to transfer the specified ESFPARTY to. If present with a value, will attempt to do a "transfer party" using the new email address before sending out the email renotification.
+  * **ESFPARTY** - Optional party name or email address; if this value includes an '@' symbol it is assumed to be an email address, but it is more typical to be a party EsfName.  If omitted, this will renotify all currently active parties (normally this is only a single party).
+  * **TRANSFERTOEMAIL** - Optional email address to transfer the specified ESFPARTY to. If present with a value, will attempt to do a "transfer party" using the new email address before sending out the email renotification.
 
 Response XML: 
-_Would include the the party name, email address, last accessed timestamp, status and pickup URL. Of course, an email renotification would also take place. When a party name is specified and that party is configured with a To Do Group with 'notify all To Do Group', multiple emails may be sent out to all members of that group. If an email address is specified for the party, multiple parties could be renotified and returned if more than one party used that email address. If a transfer party param is specified and the email address matches the current party email address, no transfer will take place (and not an error). If a transfer party param is specified but the party is not active/retrieved, no transfer will take place (and not an error)._
 
-Error XML is returned for no such party, party has no email address/todo-group associated with it, or party has no email template assigned to it. In general, to notify a party, the party must belong to a To Do Group or have an email address, and the party status must activated, retrieved or completed.
+The response includes the basic transaction status information, followed by each party that matches the ESFPARTY param value.  The `<renotifyPartyStatus>` and optional `<transferPartyStatus>` indicate the outcome for the party.
+
+```xml
+<RenotifyPartyResponse xmlns="http://open.esignforms.com/XMLSchema/TranAdminApi/2015">
+ <Transaction>
+  <id>0cc6f3c0-ce63-41ac-ac68-40aaa229fde6</id>
+  <status>Completed</status>
+  <statusCode>C</statusCode>
+  <statusText>Completed</statusText>
+  <lastUpdatedTimestamp>2015-07-09T00:06:43Z</lastUpdatedTimestamp>
+  <Party>
+   <id>30c951db-79e6-4659-aae9-6b5ae85ef73f</id>
+   <esfname>Client</esfname>
+   <renotifyPartyStatus>Completed</renotifyPartyStatus>
+   <status>Completed</status>
+   <statusCode>C</statusCode>
+   <emailAddress>client@example.com</emailAddress>
+   <pickupCode>jinxFoPhjhHlQscksWEs</pickupCode>
+   <pickupUrl>https://esign.example.com/WEBAPP/P/jinxFoPhjhHlQscksWEs</pickupUrl>
+   <lastAccessedTimestamp>2015-07-09T00:06:21Z</lastAccessedTimestamp>
+  </Party>
+ </Transaction>
+</RenotifyPartyResponse>
+```
+
+The element `<transferPartyStatus>` is included when the TRANSFERTOEMAIL parameter is specified. On success, it has a value like 'Completed: newemail@example.com'; on error it has a value like 'Failed: newemail@example.com'. If the party is not active (or retrieved), the value is 'Skipped: status not Activated or Retrieved'.  If the new email address matches the current email address, the value is 'Skipped: email address unchanged'.
+
+The element `<renotifyPartyStatus>` specifies the results of the renotification.  On success, it has the value 'Completed'; on error it has the value 'Failed'; if TRANSFERTOEMAIL was also specified and the transfer succeeded, it has the value 'Completed: transferred'; if the party has no To DO group or email address, the value is 'Skipped: no To Do group or email address assigned'; if the party is not activated, retrieved or completed, the value is 'Skipped: status not Activated, Retrieved or Completed';  
+
+Error XML is returned if the transaction is canceled or suspended, there is no such party, or the TRANSFERTOEMAIL address is not valid. The `<reason>` element describes the error.
+
+```xml
+<Error xmlns="http://open.esignforms.com/XMLSchema/TranAdminApi/2015">
+  <transactionId>6b846d0e-1ab5-4601-9b7e-4da9ba28d75c</transactionId>
+  <requestName>GetDocumentSnapshot</requestName>
+  <reason>No valid parties found with party name (BadPartyName) specified for the ESFPARTY param.</reason>
+</Error>
+```
 
 _Note: The name and value of all params must be [URL encoded](URL-Encoding-Name-Value-Params-for-HTTP-GET-POST) as per the standard for HTTP._
