@@ -164,7 +164,7 @@ _This API is currently under development. It will be included in the 15.8.23 rel
 
 The following API is used to interact with existing transactions. You can use the Transaction Administration API to get status information about a transaction by doing an HTTPS POST to the Tran Admin API URL (via the /tranadmin/ path). The identified user must belong to a group specified in the "Use Tran Admin API" permission on the transaction template that matches the specified transaction id. 
 
-At a high level, the external app does an HTTPS POST request to an URL like `https://esign.example.com/WEBAPP/tranadmin/REQUEST-NAME` and the response will be XML with the answer or an error. The first three (3) params must always be present as they identify the requester and the transaction.
+At a high level, the external app does an HTTPS POST request to an URL like `https://esign.example.com/WEBAPP/tranadmin/REQUEST-NAME` and the response will be XML with the answer or an error. The first three (3) params must always be present as they identify the requester and the transaction. All responses use the XML namespace "http://open.esignforms.com/XMLSchema/TranAdminApi/2015" to uniquely identify it's XML.  Other embedded XML will likely use their own namespaces to ensure element names do not clash.
 
 Unauthorized or invalid requests are rejected with HTTP status codes other than 200 and do not have an XML response. For example, http status 403 (FORBIDDEN) is returned if not authenticated or does not have permission; http status 404 (NOT FOUND) if the ESFTID or specified documents/parties are not in legal values or the transaction cannot be found; and http status 503 (SERVICE UNAVAILABLE) for system errors.
 
@@ -220,7 +220,36 @@ The response includes the overall transaction status information, followed by ea
   </Transaction>
 </GetStatusResponse>
 ```
-Empty elements indicate no value. For example, an empty 'cancelTimestamp' means it's not set to auto-cancel. An empty 'expireTimestamp' means it's not set to be deleted (retention is forever).  Missing 'esignTimestamp' means the document has not been signed by this party. 
+
+On success, a `GetStatusResponse` is returned with the primary `Transaction` element. Inside its `Transaction` element are the following details:
+  * `id` is transaction id
+  * `status` is the transaction status ([more below](#statusCodes))
+  * `statusCode` is the transaction status code ([more below](#statusCodes))
+  * `statusText` is the status text field that generally includes the party and optional document the party is on as the transaction progresses
+  * `lastUpdatedTimestamp` is the date-time when the transaction was last updated
+  * `cancelTimestamp` is when the transaction is set to auto-cancel. If empty, then it has no auto-cancel time set.
+  * `expireTimestamp' is when the transaction is set to be deleted based on its retention value. If empty, then it is set to be kept "forever."
+  * `Party` is a container element for each party to the transaction (may have multiple such elements)
+    * `id` the party id
+    * `esfname` is the party name
+    * `status` is the party status ([more below](#statusCodes))
+    * `statusCode` is the party status code ([more below](#statusCodes))
+    * `emailAddress` is the email address, if any, set for the party
+    * `pickupCode` is the unique pickup code for this party
+    * `pickupUrl` is the ${LINK} value for this party to retrieve/process the transaction
+    * `lastAccessedTimestamp` is the date+time the party last accessed the transaction
+    * `PartyDocument` is a container element for each document the party has access to (may have multiple such elements)
+      * `esfname` is the document name
+      * `documentNumber` is the document number order for this party
+      * `status` is the party document status ([more below](#statusCodes))
+      * `statusCode` is the party document status code ([more below](#statusCodes))
+      * `lastUpdatedTimestamp` is the date-time the party last updated this document
+      * `esignIpHostAddr` is the IP address (with optional host name in parens) of the party at the time it was electronically signed; blank if not e-signed.
+      * `esignTimestamp` is the date-time when the party electronically signed; blank if not e-signed.
+
+
+<a name="statusCodes"></a>
+#### Status and Codes
 
 Transaction status (code) values:
   * In progress (I)
@@ -345,6 +374,24 @@ The response includes the basic transaction status information, followed by each
  </Transaction>
 </GetDocumentSnapshotResponse>
 ```
+
+On success, a `GetDocumentSnapshotResponse` is returned with the primary `Transaction` element. Inside its `Transaction` element are the following details:
+  * `id` is transaction id
+  * `status` is the transaction status ([see above](#statusCodes))
+  * `statusCode` is the transaction status code ([see above](#statusCodes))
+  * `statusText` is the status text field that generally includes the party and optional document the party is on as the transaction progresses
+  * `lastUpdatedTimestamp` is the date-time when the transaction was last updated
+  * `PartyDocument` is a container element for each document the party has access to (may have multiple such elements)
+    * `esfname` is the document name
+    * `documentNumber` is the document number order for this party
+    * `status` is the party document status ([see above](#statusCodes))
+    * `statusCode` is the party document status code ([see above](#statusCodes))
+    * `lastUpdatedTimestamp` is the date-time the party last updated this document
+    * `esignIpHostAddr` is the IP address (with optional host name in parens) of the party at the time it was electronically signed; blank if not e-signed.
+    * `esignTimestamp` is the date-time when the party electronically signed; blank if not e-signed.
+    * `snapshotDocument` is a container that holds the HTML, PDF or Digitally Signed XML document contents when this party completed it.
+    * `snapshotData` is a container that holds the XML or Digitally Signed XML data structure of name-value pairs for each field in the document at the time when this party completed it.
+  * `PDFMerge` this element is included when the FORMAT requested is PDFMERGE (and the PartyDocument elements will not have its corresponding snapshotDocument element as each document is not returned, but the merged documents is returned)
 
 Error XML is returned for no such document, no such party, unexpected format or unexpected include-data format. An error is also returned if no document snapshots can be found. The `<reason>` element describes the error.
 
@@ -480,6 +527,24 @@ Response XML:
 
 The response includes the basic transaction status information, followed by each party that matches the ESFPARTY param value.  The `<renotifyPartyStatus>` and optional `<transferPartyStatus>` indicate the outcome for the party.
 
+On success, a `RenotifyPartyResponse` is returned with the primary `Transaction` element. Inside its `Transaction` element are the following details:
+  * `id` is transaction id
+  * `status` is the transaction status ([see above](#statusCodes))
+  * `statusCode` is the transaction status code ([see above](#statusCodes))
+  * `statusText` is the status text field that generally includes the party and optional document the party is on as the transaction progresses
+  * `lastUpdatedTimestamp` is the date-time when the transaction was last updated
+  * `Party` is a container element for each party requested to be renotified (may have multiple such elements)
+    * `id` the party id
+    * `esfname` is the party name
+    * `status` is the party status ([more below](#statusCodes))
+    * `statusCode` is the party status code ([more below](#statusCodes))
+    * `transferPartyStatus` is present only if a TRANSFERTOEMAIL param was specified; on successful transfer, it has a value like 'Completed: newemail@example.com'; on error it has a value like 'Failed: newemail@example.com'. If the party is not active (or retrieved), the value is 'Skipped: status not Activated or Retrieved'.  If the new email address matches the current email address, the value is 'Skipped: email address unchanged'.
+    * `renotifyPartyStatus` specifies the results of the renotification.  On successful renotification, it has the value 'Completed'; on error it has the value 'Failed'; if TRANSFERTOEMAIL was also specified and the transfer succeeded, it has the value 'Completed: transferred'; if the party has no To DO group or email address, the value is 'Skipped: no To Do group or email address assigned'; if the party is not activated, retrieved or completed, the value is 'Skipped: status not Activated, Retrieved or Completed'. Note that if the party has no email associated, this can succeed even though no email is actually sent. Naturally, sending a renotification to a party who does not have an email associated with it in the package is a configuration issue.
+    * `emailAddress` is the email address, if any, set for the party
+    * `pickupCode` is the unique pickup code for this party
+    * `pickupUrl` is the ${LINK} value for this party to retrieve/process the transaction
+    * `lastAccessedTimestamp` is the date+time the party last accessed the transaction
+
 ```xml
 <RenotifyPartyResponse xmlns="http://open.esignforms.com/XMLSchema/TranAdminApi/2015">
  <Transaction>
@@ -501,11 +566,7 @@ The response includes the basic transaction status information, followed by each
   </Party>
  </Transaction>
 </RenotifyPartyResponse>
-```
-
-The element `<transferPartyStatus>` is included when the TRANSFERTOEMAIL parameter is specified. On success, it has a value like 'Completed: newemail@example.com'; on error it has a value like 'Failed: newemail@example.com'. If the party is not active (or retrieved), the value is 'Skipped: status not Activated or Retrieved'.  If the new email address matches the current email address, the value is 'Skipped: email address unchanged'.
-
-The element `<renotifyPartyStatus>` specifies the results of the renotification.  On success, it has the value 'Completed'; on error it has the value 'Failed'; if TRANSFERTOEMAIL was also specified and the transfer succeeded, it has the value 'Completed: transferred'; if the party has no To DO group or email address, the value is 'Skipped: no To Do group or email address assigned'; if the party is not activated, retrieved or completed, the value is 'Skipped: status not Activated, Retrieved or Completed';  
+``` 
 
 Error XML is returned if the transaction is canceled or suspended, there is no such party, or the TRANSFERTOEMAIL address is not valid. The `<reason>` element describes the error.
 
