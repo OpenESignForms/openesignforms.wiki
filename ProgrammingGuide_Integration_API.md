@@ -76,6 +76,7 @@ Note that the transaction template must allow for a group that the user belongs 
 
 We call this "inline process" because the user works on the document directly after clicking on the link.
 
+<a name="remotestart"></a>
 ## From another web site or web-accessible application, email process (API)
 
 Unlike the process above, this is suitable for full-API integration where your other application will start a new transaction without any user interactions. This API uses web-standard HTTPS POST of name-value pairs and will receive a simple text response for easy parsing of success or failure. Generally, the first party is fully processed and then the second party is notified by email for external users (or perhaps via the To Do queue for an internal user) to process the transaction.
