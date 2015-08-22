@@ -159,9 +159,7 @@ When possible, we recommend using an HTTPS POST instead of a simple URL/link lik
 _Note: The name and value of all params must be [URL encoded](URL-Encoding-Name-Value-Params-for-HTTP-GET-POST) as per the standard for HTTP._
 
 <a name="tranadmin"></a>
-# Transaction Administration API _(Coming Soon)_
-
-_This API is currently under development. It will be included in the 15.8.23 release._
+# Transaction Administration API
 
 The following API is used to interact with existing transactions. You can use the Transaction Administration API to get status information about a transaction by doing an HTTPS POST to the Tran Admin API URL (via the /tranadmin/ path). The identified user must belong to a group specified in the "Use Tran Admin API" permission on the transaction template that matches the specified transaction id. 
 
