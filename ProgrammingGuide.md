@@ -735,10 +735,29 @@ You can add your own javascript just by including a standard HTML script tag at 
 
 Such scripts run entirely in the user's browser and are only in effect if their browser is set to support JavaScript. We do not recommend using JavaScript to generate the document layout so that the captured HTML document on signing can be rendered correctly and consistently in the future. JavaScript generally should not be required for the document to work or render correctly.
 
+Note that the HTML input field element name is the same the document field template name, except all in lowercase letters.  So a field template named `firstName` will use the HTML input attribute name="firstname".
+
+You generally can access such an input field's element using: `document.getElementsByName('firstname')[0]`  With a handle to the element, you can add javascript function handlers for events like onchange or dynamically change styles or its value.
+
+    <script type="text/javascript">
+       var firstNameElement = document.getElementsByName('firstname')[0];
+       var firstNameValue = firstNameElement.value;
+    </script>
+
 #### Java code snippets
 You can add your custom Java programming to your document using JSP code syntax such as:
 
     <% _put your custom java code here_ %>
+
+Per standard JSP code syntax, you can include the display value of the Java code in your HTML (generally used for setting javascript variables more than for showing a field's value) using syntax such as:
+
+    <%=esf.getFieldSpecValue("${fieldName}")%>
+
+The above syntax is generally used to setting JavaScript code in your page to a value of a field, such as:
+
+    <script type="text/javascript">
+       var firstName = <%=esf.getFieldSpecValue("${firstName}")%>;
+    </script>
 
 Unlike JavaScript, this code runs on the server before the page is rendered to the user's browser.  Note that it is important to get the syntax right, especially with respect to open and close brackets for conditions and loops.
 
