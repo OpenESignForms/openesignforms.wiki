@@ -680,6 +680,7 @@ This is the best place to put document-specific extra data validations. Just sel
     * Choose **Set field action** to change any field values in your documents. 
     * Choose **Calculate field value** to calculate a value (add, subtract, multiply, divide). 
     * Choose **Calculate date value** to calculate a date by adding a positive (future) or negative (past) number of days, weeks, months or years. 
+    * Choose **Calculate date interval** to calculate an interval (days or years) between two dates. 
     * Choose **Calculate monthly payment** to calculate a monthly payment amount based on the loan amount, term in months, and interest rate (APR).
     * Choose **Show error/message** to display a message or report an error to the user (mostly used during the **Party review document** and **Party completed page** events).
     * Choose **Change File field access** to specify block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing.
@@ -1375,6 +1376,7 @@ Click on the **Create new custom logic** button ![](http://open.esignforms.com/i
     * Choose **Set field action** to change any field values in your documents. 
     * Choose **Calculate field value** to calculate a value (add, subtract, multiply, divide). 
     * Choose **Calculate date value** to calculate a date by adding a positive (future) or negative (past) number of days, weeks, months or years. 
+    * Choose **Calculate date interval** to calculate an interval (days or years) between two dates. 
     * Choose **Calculate monthly payment** to calculate a monthly payment amount based on the loan amount, term in months, and interest rate (APR).
     * Choose **Send email** to send an email. You only need to send emails that are not invitations for a party. Party invitations are specified in the package party configuration.
     * Choose **HTTP send data** to send data to another system via HTTP(S) GET/POST.
@@ -1598,6 +1600,69 @@ Click the **Delete** button to delete the selected action.
 Note that you can calculate multiple fields at the same time using this view. Also, if you have a multi-step calculation, you can set the field to the first party of the calculation, and then in the next calculation reference that field in the left or right side to perform more operations on it.
 
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
+
+<a name="Calculate_date_action"/>
+### Calculate date action
+
+When you need to calculate a date in the future or past, use the **Calculate date value** action. Click the **Add date to calculate** button to add a new date to calculate. Or you can click on a previously created rule to update it.
+
+This is only available for Date and Date+Time fields.
+
+![](http://open.esignforms.com/images/HowToGuidesWiki/calculateDateAction.png)
+
+You can think of this as doing the following in code:
+`InDocument.SetField = FromDocument.Field OFFSET BY # Units`
+
+  * For **In document** select the document where the field exists that will be set to the calculated date.
+  * For **Set field** select the field in the selected "in document" that will be set by the calculation. This is the field that is changed.
+  * For **From document** select the document where the date field can be found. 
+  * For **Field** select the date field in the selected "from document" that will be used in the calculation. This field is not changed.
+  * For **#** specifies the number of units to use as the offset to be applied to the 'from document date field'.
+  * For **Units** choose from Minutes, Hours, Days, Weekdays, Weeks, Months or Years.
+
+Click the **Ok** button to keep your changes, or click **Cancel**.
+
+Click the **Close** button to close the calculate date actions window.
+
+Click the **Delete** button to delete the selected action.
+
+Note that you can calculate multiple date fields at the same time using this view. Also, if you have a multi-step calculation, you can set the field to the first party of the calculation, and then in the next calculation.
+
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package or document._
+
+<a name="Calculate_date__interval_action"/>
+### Calculate date interval action
+
+When you need to calculate the interval between two dates, such as calculating a person's age, use the **Calculate date interval value** action. Click the **Add date interval to calculate** button to add a new date interval to calculate. Or you can click on a previously created rule to update it.
+
+This is only available for Date and Date+Time fields that set an Integer field.
+
+![](http://open.esignforms.com/images/HowToGuidesWiki/calculateDateIntervalAction.png)
+
+You can think of this as doing the following in code:
+`InDocument.SetIntegerField = INTERVAL FOR FromDocument.FromDateField TO ToDocument.ToDateField`
+
+  * For **In document** select the document where the integer field exists that will be set to the interval between the two dates. It will be negative if the "To Date" is earlier than the "From Date."
+  * For **Set integer field** select the Integer field in the selected "in document" that will be set by the calculation. This is the field that is changed.
+  * For **Interval** select one of: 'Days between' or 'Years between'.
+  * For **From document** select the document where the starting date field can be found. 
+  * For **From date field** select the 'from' date field in the selected "from document" that is the starting date. This field is not changed.
+  * For **Spec?** checkbox, click to use a date field spec instead of a date field.
+  * For **From date field spec** enter the date field spec (Enter +numDays (i.e. +1 for tomorrow) for the current date plus the specified number of days, or -numDays (i.e. -1 for yesterday) for the current date minus the specified number of days. Use 'now' or +0 or -0 to use the current date. Use yyyy-mm-dd format to specify a fixed date. May be a field path expression using ${} notation that expands to such a specification.) if you have checked the associated **Spec?** box.
+  * For **To document** select the document where the ending date field can be found. 
+  * For **To date field** select the 'to' date field in the selected "to document" that is the ending date. This field is not changed.
+  * For **Spec?** checkbox, click to use a date field spec instead of a date field.
+  * For **To date field spec** enter the date field spec to use if you have checked the associated **Spec?** box.
+
+Click the **Ok** button to keep your changes, or click **Cancel**.
+
+Click the **Close** button to close the calculate date interval actions window.
+
+Click the **Delete** button to delete the selected action.
+
+Note that you can calculate multiple date intervaal fields at the same time using this view.
+
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package or document._
 
 ### Calculate monthly payment action
 
