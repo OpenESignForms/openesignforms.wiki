@@ -116,7 +116,7 @@ Click on the **View activity log** button to display activity associated with th
   * Check **Config** to include user updates, like adding, changing or deleting records.
   * Enter some text in **Log record contains** field to search for records that contain the specified string.
 
-Click the **Find matching** button to list all matching records.
+Click the **Find matching** button to list up to 20,000 matching records.
 
 ## View user email
 
@@ -139,6 +139,11 @@ Click on any row to view the email text:
 Click the **Send RESET password email** to reset a user's password so that the user cannot login until he or she retrieves the email, clicks on the unique link it contains, and then chooses a password.
 
 _Note that the user cannot login once you click this button until they set a new password. The original password will no longer be valid once the button is clicked._
+
+## Property sets
+Click the **Property sets....** button to create or override a property for a given user.  Most often this is used to store user-centric authentication credentials for external systems or to expand the list of pre-defined user fields (phone, title, ID, etc.).  User properties will be searched before transaction template branding libraries, document libraries and the system default template library.
+
+[Setup is the same as when done in a library.](ProgrammingGuide#Property_sets)
 
 <a name="Create_a_new_user_account"/>
 ## Create a new user account
