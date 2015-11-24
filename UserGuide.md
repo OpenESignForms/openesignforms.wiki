@@ -269,13 +269,14 @@ Lastly, there's an option to select one or more documents (either the latest ver
 
 Note that for those transactions that fully skip documents (meaning all parties to the document were skipped) defined in the package, those skipped documents are not listed above. Instead, they are shown in a small list at the bottom so they don't "disappear" from the listing, but don't interfere with the list of documents that are being processed. _(Skipped documents are generally in packages that have multiple flavors and only one -- or a subset -- are chosen. An obvious example in human resources are the state tax forms, in which the employee only fills out for the state where they live/work and those belonging to other states are skipped.)_
 
+<a name="ReportTransactionActivityLog"/>
 ## Report transaction activity log 
 
 You can use the report's transaction activity log to follow every step the transaction has taken:
 
 ![](https://open.esignforms.com/images/HowToGuidesWiki/reportTranActivityLog.png)
 
-Select the **From date** and **To date** to narrow the range, or leave both blank to include the oldest through the newest records.  Check **General** to include general log records, those that relate to the basic process flow. Check **Basic trace** to include more details about the processing steps. And check **Detail trace** to include the most details about the processing steps.  The latter two are particularly important when programming test transactions to determine what may be wrong with your configuration.  You may also search for a particular string in the **Log record contains** field. Click the **Find matching** button to list all matching log records related to the transaction.
+Select the **From date** and **To date** to narrow the range, or leave both blank to include the oldest through the newest records.  Check **General** to include general log records, those that relate to the basic process flow. Check **Basic trace** to include more details about the processing steps. And check **Detail trace** to include the most details about the processing steps.  The latter two are particularly important when programming test transactions to determine what may be wrong with your configuration.  You may also search for a particular string in the **Log record contains** field. Click the **Find matching** button to list up to 20,000 matching log records related to the transaction.
 
 ## View HTTP Send log 
 
@@ -492,7 +493,7 @@ See [report transaction details](#Report_transaction_details) for details on thi
 
 ## General search transaction activity log
 
-See [report transaction activity log](#Report_transaction_activity_log) for details on this function.
+See [report transaction activity log](#ReportTransactionActivityLog) for details on this function.
 
 # Change my password ![](https://open.esignforms.com/images/HowToGuidesWiki/changeMyPasswordIcon.png)
 
