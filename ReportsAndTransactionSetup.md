@@ -40,7 +40,7 @@ Click on a transaction template to view or configure it. To create a new transac
   * Enter a **#** number and **Production retention** value to specify how long to keep production transactions. If you select "Forever" or "Now", the number field will not be necessary. Use of "Now" makes little sense in this context. **_Be very careful when reducing the retention for production transactions because it will update all existing production transactions of this type to use the new value._**
   * Select **Test enabled** if you are ready to run testing-only transactions. You will then be able to run test transactions. Select **Test disabled** to prevent test transactions from starting.
   * Enter a **#** number and **Test retention** value to specify how long to keep test transactions. If you select "Forever" or "Now", the number field will not be necessary. Use of "Now" makes little sense in this context. We recommend shorter retention values for test transactions, such as keeping them for 3 to 6 months. This will update all existing test transactions of this type to use the new retention value.
-  * In **PathName** enter the name of this transaction template. It will be displayed under the **[Start transaction](UserGuide#Start_a_transaction)** menu item.
+  * In **PathName** enter the name of this transaction template. It will be displayed under the **[Start transaction](UserGuide#start-a-transaction)** menu item.
   * In **Display name** put a friendly name to display for this transaction type. This name will be used in the menu display under the **Start transaction** option.
   * In **Description** give a brief overview of what this transaction is.
   * In **Package to use** select the package that will be run.
