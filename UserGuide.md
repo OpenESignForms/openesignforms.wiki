@@ -251,11 +251,11 @@ Below is a typical detail screen for a transaction:
 
 The **Reason/note to log** field can be populated and then click the **Change status / Add log record** button next to it to choose from the action type to take: **Add reason/note to log (no status change)** is used to simply add a comment to the log for this transaction; **Cancel transaction** will cancel the transaction if it's currently in progress; **Suspend transaction** will suspend the transaction if it's currently in progress; **Cancel suspended transaction** will cancel the currently suspended transaction; **Resume suspended transaction** will re-activate the suspended transaction so it's in progress again; **Re-activate canceled transaction** will re-activate a canceled transaction so it's in progress again.
 
-The **View activity log** button will popup an activity log ([see below for more](#Report_transaction_activity_log)) that shows all actions taken with respect to the transaction, as well as any user-defined log records.
+The **View activity log** button will popup an activity log ([see below for more](#report-transaction-activity-log)) that shows all actions taken with respect to the transaction, as well as any user-defined log records.
 
 The **View email** button will popup a window that lists all emails sent related to this transaction, as well as any correlated replies or bounces. See [the view user email information in the system administrator guide for any details.](SystemAdminGuide#View_user_email)
 
-The **View HTTP Send** button will popup an activity log for all HTTP Send actions including the request sent and the response received. See [the HTTP send log for details.](#View_HTTP_Send_log)
+The **View HTTP Send** button will popup an activity log for all HTTP Send actions including the request sent and the response received. See [the HTTP send log for details.](#view-http-send-log)
 
 The **Completed docs** dropdown button allows you to view any completed document (by specific party, or "latest" to get the latest version of a given document). The document viewed is the same one the party saw when submitting it.
 
@@ -269,7 +269,6 @@ Lastly, there's an option to select one or more documents (either the latest ver
 
 Note that for those transactions that fully skip documents (meaning all parties to the document were skipped) defined in the package, those skipped documents are not listed above. Instead, they are shown in a small list at the bottom so they don't "disappear" from the listing, but don't interfere with the list of documents that are being processed. _(Skipped documents are generally in packages that have multiple flavors and only one -- or a subset -- are chosen. An obvious example in human resources are the state tax forms, in which the employee only fills out for the state where they live/work and those belonging to other states are skipped.)_
 
-<a name="ReportTransactionActivityLog"/>
 ## Report transaction activity log 
 
 You can use the report's transaction activity log to follow every step the transaction has taken:
