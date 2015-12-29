@@ -1871,6 +1871,25 @@ Click the **Delete** button to delete the selected action.
 
 Note that you can do multiple status change actions using this view.
 
+#### Skip document party action
+
+Change the **Status change type** to 'Skip document party':
+
+![](http://open.esignforms.com/images/HowToGuidesWiki/skipDocumentPartyAction.png)
+
+  * For **Status change type** choose 'Skip document party'.
+  * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the document is being skipped for the specified party. The reason appears in the transaction activity log.
+  * For **In Documents** select one or more documents.
+  * For **Parties to skip** select one or more parties to be skipped for the specified document(s).
+
+Click the **Ok** button to keep your changes, or click **Cancel**.
+
+Click the **Close** button to close the transaction/party status change window.
+
+Click the **Delete** button to delete the selected action.
+
+Note that you can do multiple status change actions using this view.
+
 #### Skip party action
 
 Change the **Status change type** to 'Skip party':
