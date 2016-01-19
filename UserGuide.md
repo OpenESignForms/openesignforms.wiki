@@ -179,7 +179,7 @@ All reports are custom-built, but this example explains the main search criteria
 
 See the [Point & Click Programmer's Guide](ProgrammingGuide) for details on mapping data fields from your packages to report fields, and for building a custom report that includes such report fields.
 
-By default, users with permission to run the report can view transactions they started or they were a party to. Additional permissions can be set in Report Template to allow these to be expanded to "any user" the report runner can list.
+By default, users with permission to run the report can view transactions they started or they were a party to. Additional permissions can be set in Report Template to allow these to be expanded to "any user" the report runner can list. A user must have List permission to a transaction template specified in the report to see any such transactions of that type.
 
 Reports allow you to view the data stored in documents in your transactions, as well as provide basic control and monitoring of the related transactions themselves.
 
@@ -193,7 +193,7 @@ Below is a typical search and filtering control for reports.
 
 The search will select production transactions if your current mode is **PRODUCTION: Live**, otherwise it will list test transactions.  You can also search for transactions based on who started them, or who was a party to them.
 
-  * Select **Any transaction type** when you'd like to report on all transaction types defined for this report, which are listed below the "Any" entry. You may also select one or more specific transaction types to narrow the results.
+  * Select **Any transaction type** when you'd like to report on all transaction types defined for this report in which you have List permission and are listed below the "Any" entry. You may also select one or more specific transaction types to narrow the results.
   * Enter an email address, or partial email address, in the **Party email** field to limit records to those transactions in which one of the parties is associated with a matching email address.
   * Enter a unique transaction id in the **Tran id only search** field to search for a particular transaction. This mode skips all other search criteria, but of course the transaction found must be one of the types listed for the report.
   * Click either the **Started by** or the **Party to** tab to determine if you'd like to search by who started the transactions, or who was a party to the transactions.
@@ -201,7 +201,7 @@ The search will select production transactions if your current mode is **PRODUCT
     * For **Party to**, select **Any user a party to**, if the report authorizes you to do so, to find those transactions in which any of the users (also listed individually) were a party to it.  Select **I was a party to** to find only those you were a party to. If additional users are listed below, you may select individual users.  Multiple selections are allowed.
   * Check **In progress** to include transactions that are currently in progress.
   * Check **Completed** to include transactions that have been completed.
-  * Check **Suspended** to include transactions that have been suspended. A suspended transaction cannot be processed further until re-activated.
+  * Check **Suspended** to include transactions that have been suspended. A suspended transaction cannot be processed further until resumed.
   * Check **Only stalled** to limit the report to transactions that have stalled; that is, transactions that are in progress, but have no active party (or the active party has no email address or related TO DO group associated with it -- if they are currently working on it, then it may not be truly stalled).
   * Choose the which date associated with the transactions to use: **Started** means the date the transaction was started; **Last updated** means the date the transaction was last changed or in use by a party; **Will cancel** means the date the transaction is set to automatically cancel itself if it does not complete before; and **Will expire** means the date the transaction will expire and be removed from the data base.
   * For **In date range** choose from one of the options: **Today** will show matching transactions for the current date; **Yesterday** will show matching transactions from yesterday; **Last 7 days** will show matching transactions for the last 7 days; **Last 30 days** will show matching transactions for the last 30 days; **Last 90 days** will show matching transactions for the last 90 days; **Last 365 days** will show matching transactions for the last 365 days; or **Date range** will let you choose your own date range starting from the **From date** through the **To date** fields.
@@ -211,7 +211,7 @@ In this example, the custom report also allows for additional fields from your d
 
 Click the **Find matching** button to generate the report based on matching transactions. The list of matching transactions will appear below.
 
-Assuming at least one matching transaction was found, and you have permission, two or three additional buttons appear. Click **Export to Excel** to copy the data listed in your report into a Microsoft Excel spreadsheet.  Click **Download CSV** to copy the data listed in your report into a standard Comma-Separated-Value text file, most of which are also easily imported in a spreadsheet, which can then be used to upload that data into other systems. Note that you can re-arrange the fields, or hide some, and they will then appear in the same way in your Excel or CSV files. Click **Download archive** to download the transactions in a ZIP file for long-term storage and review offline (without access to the service).
+Assuming at least one matching transaction was found, and you have permission, two or three additional buttons appear. Click **Export to Excel** to copy the data listed in your report into a Microsoft Excel spreadsheet.  Click **Download CSV** to copy the data listed in your report into a standard Comma-Separated-Value text file, most of which are also easily imported in a spreadsheet, which can then be used to upload that data into other systems. Note that you can re-arrange the fields, or hide some, and they will then appear in the same way in your Excel or CSV files. Click **Download archive** to download the transactions in a ZIP file for long-term storage and review offline (without access to the service).  Non-data button columns in the report are not included as they have no data value associated with them.
 
 Click on any transaction row to bring up details and additional controls regarding the transaction. Again, many of these capabilities are configured in the report template to be limited to only authorized users.
 
