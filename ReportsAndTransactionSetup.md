@@ -21,9 +21,9 @@ _**Because of the conversion from Google Code to GitHub, there are likely cross-
 
 Report templates and transaction templates are setup under the [Programming tab](ProgrammingGuide).  
 
-Report fields are first mapped in Packages before they are added to reports.  That is, you must define which fields in your package of documents can be reported on.
+Report fields are first mapped in Packages before they are added to reports.  That is, you must define which fields in your package of documents can be reported on.  This maps field values in documents to "report fields" that are then used in reports.
 
-And Packages are defined before specified as a runnable transaction using transaction templates.
+Packages must be linked to transaction templates before they can be run by users and parties.
 
 <a name="Transaction_Templates"/>
 # Transaction Templates ![](http://open.esignforms.com/images/HowToGuidesWiki/tranTemplateIcon.png)
@@ -48,6 +48,8 @@ Click on a transaction template to view or configure it. To create a new transac
   * In **Comments** enter any information you want to maintain about the transaction.
 
 The transaction template has standard List, View Details, Create Like, Update and Delete permissions under **Permissions to access this transaction template**.
+
+Note that a user must have at least List permission in order for it to appear in a report that the user is allowed to run.  Each report includes a list of transaction templates that it covers, hence the need for List permission.
 
 It also has special permissions related to the transactions that are specified under **Permissions for transaction**
 
@@ -76,14 +78,14 @@ Click on a report template to view or configure it. To create a new report templ
   * In **Display name** enter a friendly name for this report. It will be shown in the menu under **Reports**.
   * In **Description** enter a short description of this report.
   * In **Comments** enter any information you want to remember about this report.
-  * In **Tran templates** select one or more transaction types to be included this report. Of course, for the report to run as expected, the report fields must make sense across the various transaction types. Any report field that is not mapped by the transaction's package will be blank in the report.
+  * In **Tran templates** select one or more transaction types to be included this report. Of course, for the report to run as expected, the report fields must make sense across the various transaction types. Any report field that is not mapped by the transaction's package will be blank in the report.  Note that a user who has permission to run this report may not report against any transaction templates listed if the user doesn't also have List permission to that transaction template.
   * In **Limit access to selected documents** select all documents that should be made available to those running the report. By default, no limits are in place, so all documents in the selected transactions are made available. However, there may be times when a report for a particular set of users must limit access to only a subset of documents, and this allows such a limit to be configured.
 
 The report template has standard List, View Details, Create Like, Update and Delete permissions under **Permissions to access this report template**.
 
 It also has special permissions related to the reports that are specified under **Permissions for reports**
 
-  * **Run** permission specifies who can run the report. By default, users can only see test transactions they started themselves or they were a party to.
+  * **Run** permission specifies who can run the report. By default, users can only see test transactions they started themselves or they were a party to.  Even with Run permission, a User will be limited to those transaction templates they have List permission to.
   * **See transactions started by external users** specifies who can also see transactions started by external users.
   * **See transactions started by any other user** specifies who can also see transactions started by any other user. Note that "any user" is limited to those users the user running the report is allowed to list.
   * **See transactions with any other user a party to** specifies who can also see transactions in which any other user was a party. Note that "any user" is limited to those users the user running the report is allowed to list.
