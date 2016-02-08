@@ -1558,7 +1558,7 @@ When you need to change (or clear) a value, use the **Set field value** action. 
     * **Alphabetic only** will remove all characters that are not letters or whitespace.
     * **Alphanumeric only** will remove all characters that are not letters, numbers or whitespace.
     * **First character only** will remove all characters after the first. This is a shorthand for using a substring offset of 0 with a length of 1.
-  * **SubString offset** is used to extract a portion of the value. The offset specifies the number of characters to skip from the beginning. Leave blank to keep the entire value. Specify 0 to include from the beginning.
+  * **SubString offset** is used to extract a portion of the value after any of the above Transforms are done. The offset specifies the number of characters to skip from the beginning. Leave blank to keep the entire value. Specify 0 to include from the beginning.
   * **Substring length** (appears only if a substring offset is specified) is the number of characters after skipping the specified number of offset characters. If blank (or number less than 1 or longer than the actual number of remaining characters), it will return all characters after the offset characters are skipped. In the string "1234567890" if the offset is 5 and the length is 4, you end u with "6789".
 
 Click the **Ok** button to keep your changes, or click **Cancel**.
