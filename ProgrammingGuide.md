@@ -380,7 +380,7 @@ On the right side is the *Parties* tab and list of parties who work on this docu
 
 This shows all parties defined in the document. You only need to define parties who are expected to fill out portions of the document.  You do not need to specify any parties who will only view the document.  You can drag to reorder the parties listed so that they appear in the expected order that the document will be completed.
 
-Use the special party ESF_reports_template to define special access for updating this document via the reports when the report is configured to allow such updating.
+Use the special party `ESF_reports_access` to define special access for updating this document via the reports when the report is configured to allow such updating.
 
 Click on a party to change its configuration:
 
