@@ -17,14 +17,12 @@ These are just some quick notes on setting up **wkhtmltopdf** on our CentOS Linu
   * Install using rpm (while logged in as 'root')
     `rpm -ivh wkhtmltox-0.12.3_linux-centos6-amd64.rpm`
     or
-    `tar xvf wkhtmltox-0.12.3_linux-generic-amd64.tar.xz`  (and put in `~/bin` or `/usr/local/bin`)
+    `tar xvf wkhtmltox-0.12.3_linux-generic-amd64.tar.xz`  (and put in `~/bin` or `/usr/local/bin` or link to them)
 
   * Install dependencies via yum:
     `yum install fontconfig libXrender libXext xorg-x11-fonts-Type1 xorg-x11-fonts-75dpi freetype libpng zlib libjpeg-turbo openssl`
 
-    (In particular you want urw-fonts, but you probably want others too, like xorg-x11-fonts-truetype for CentOS 5.  Sourceforge has a [CoreFonts project](http://corefonts.sourceforge.net/) that has instructions for creating RPMs for your system. Sourceforge also has a [MSCoreFonts project](http://mscorefonts2.sourceforge.net/) that has instructions for installing from pre-built RPMs which is what we use. We use this to get the [cabextract RPM](http://www.cabextract.org.uk/).
-
-  * The RPM will install in /usr/local/bin.  If it's not in the PATH for the user account that runs Tomcat/Java, make sure it is added.
+  * The RPM will install in /usr/local/bin.  If it's not in the PATH for the user account that runs Tomcat/Java, make sure it is added.  For 'tar' extracts, you'll want to move them, link to them, or otherwise ensure the wkhtmltopdf executable is in your PATH.
 
   * For our HTML, we typically use options:
     `wkhtmltopdf --javascript-delay 5000 --page-size Letter --encoding utf-8 --print-media-type --disable-external-links --image-quality 100 --margin-left 5mm --margin-right 5mm --margin-top 5mm --margin-bottom 5mm`
