@@ -1265,7 +1265,7 @@ Packages allow you to bundle one or more documents so that they are processed as
 
 You also configure the package parties who will process the documents. The initial list of parties come from the names defined in the documents you add. But you may find that you need to rename or group the parties; for example, one document may say call the party who fills in the document as "FirstParty" while another document may have called that party "Customer". In the package, if these are really the same person, you can bundle them together.
 
-Click on **Programming->Packages** to show all packages of documents that are available to you. 
+Click on **Programming->Packages** to show all packages of documents that are available to you. You must have LIST and VIEW DETAILs permissions on the package for it to appear here.
 
 Click on a package to view or configure it. To create a new package, select a template or similar existing package you have permission to access and click the **Create new like** button.
 
