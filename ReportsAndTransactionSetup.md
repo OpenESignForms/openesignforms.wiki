@@ -30,7 +30,7 @@ Packages must be linked to transaction templates before they can be run by users
 
 Transaction templates are used to define a runnable package of documents.
 
-Click on **Programming->Tran templates** to list all transactions templates available to you.
+Click on **Programming->Tran templates** to list all transactions templates available to you.  You must have LIST and VIEW DETAILs permissions on the transaction template for it to appear here.
 
 Click on a transaction template to view or configure it. To create a new transaction template, select a template or similar existing transaction template you have permission to access and click the **Create like** button.
 
@@ -49,7 +49,7 @@ Click on a transaction template to view or configure it. To create a new transac
 
 The transaction template has standard List, View Details, Create Like, Update and Delete permissions under **Permissions to access this transaction template**.
 
-Note that a user must have at least List permission in order for it to appear in a report that the user is allowed to run.  Each report includes a list of transaction templates that it covers, hence the need for List permission.
+Note that a user must have at least List permission in order for it to appear in a report that the user is allowed to run.  Each report includes a list of transaction templates that it covers, hence the need for List permission.  You must have VIEW DETAIL permission as well to have it appear in the transaction templates list.
 
 It also has special permissions related to the transactions that are specified under **Permissions for transaction**
 
@@ -69,7 +69,7 @@ Report templates are used to define a custom report that lists data elements abo
 
 Click on **Programming->Report templates** to list all report templates available to you.
 
-Click on a report template to view or configure it. To create a new report template, select a template or similar existing report template you have permission to access and click the **Create like** button.
+Click on a report template to view or configure it. To create a new report template, select a template or similar existing report template you have permission to access and click the **Create like** button.  You must have LIST and VIEW DETAILs permissions on the report template for it to appear here.
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/reportTemplate.png)
 
