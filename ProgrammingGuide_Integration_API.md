@@ -99,7 +99,9 @@ _Note that no document snapshots will exist for the first party since the docume
 
 <a name="update"></a>
 # Update API
-You can use the Update API to update an existing transaction by doing an HTTPS POST to the Update API URL (via the /U/ path, i.e. https://example.com/WEBAPP/U/). The identified user must be given "Use Update API" permission on the transaction template that matches the specified transaction id to update.
+You can use the Update API to update an existing transaction by doing an HTTPS POST to the Update API URL (via the /U/ path, i.e. https://example.com/WEBAPP/U/). `WEBAPP` is the name of your deployment. For those who run their own systems, this may not be present if you are using the ROOT webapp. For most hosted customers, this will be the same name you use when you login.
+
+The identified user must be given "Use Update API" permission on the transaction template that matches the specified transaction id to update.
 
 Unauthorized or invalid requests are rejected with HTTP status codes other than 200 and do not have a text response. For example, http status 403 (FORBIDDEN) is returned if not authenticated or does not have permission; http status 404 (NOT FOUND) if the ESFTID or specified documents/parties are not in legal values or the transaction cannot be found; and http status 503 (SERVICE UNAVAILABLE) for system errors.
 
@@ -165,6 +167,8 @@ The following API is used to interact with existing transactions. You can use th
 
 At a high level, the external app does an HTTPS POST request to an URL like `https://esign.example.com/WEBAPP/tranadmin/REQUEST-NAME` and the response will be XML with the answer or an error. The first three (3) params must always be present as they identify the requester and the transaction. All responses use the XML namespace "http://open.esignforms.com/XMLSchema/TranAdminApi/2015" to uniquely identify it's XML.  Other embedded XML will likely use their own namespaces to ensure element names do not clash.
 
+`WEBAPP` above is the name of your deployment. For those who run their own systems, this may not be present if you are using the ROOT webapp. For most hosted customers, this will be the same name you use when you login.
+
 Unauthorized or invalid requests are rejected with HTTP status codes other than 200 and do not have an XML response. For example, http status 403 (FORBIDDEN) is returned if not authenticated or does not have permission; http status 404 (NOT FOUND) if the ESFTID or specified documents/parties are not in legal values or the transaction cannot be found; and http status 503 (SERVICE UNAVAILABLE) for system errors.
 
 XML error responses are returned if the ESFLOGINUSER is authenticated with permission to make the call and the ESFTID points to a valid transaction.
@@ -175,6 +179,8 @@ The GetStatus request-name is used to retrieve status information about the tran
 
 Request URL:
 `https://esign.example.com/WEBAPP/tranadmin/GetStatus`
+
+`WEBAPP` is the name of your deployment. For those who run their own systems, this may not be present if you are using the ROOT webapp. For most hosted customers, this will be the same name you use when you login.
 
 Params:
   * **ESFLOGINUSER** - Required user name; the email address of the user account used to authenticate the request to use the API.
@@ -290,6 +296,8 @@ The GetDocumentSnapshot request-name is used to get a completed document snapsho
 
 Request URL:
 `https://esign.example.com/WEBAPP/tranadmin/GetDocumentSnapshot`
+
+`WEBAPP` is the name of your deployment. For those who run their own systems, this may not be present if you are using the ROOT webapp. For most hosted customers, this will be the same name you use when you login.
 
 Params:
   * **ESFLOGINUSER** - Required user name; the email address of the user account used to authenticate the request to use the API.
@@ -514,6 +522,8 @@ Conceptually, this API request is not really needed as you can do a standard Upd
 
 Request URL:
 `https://esign.example.com/WEBAPP/tranadmin/RenotifyParty`
+
+`WEBAPP` is the name of your deployment. For those who run their own systems, this may not be present if you are using the ROOT webapp. For most hosted customers, this will be the same name you use when you login.
 
 Params:
   * **ESFLOGINUSER** - Required user name; the email address of the user account used to authenticate the request to use the API.
