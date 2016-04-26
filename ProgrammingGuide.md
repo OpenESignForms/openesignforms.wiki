@@ -766,6 +766,7 @@ Also, this syntax is only supported on a single line. The starting '<%' and endi
 
 This is particularly useful for optional HTML to display in a document. The variable **esf** can be used in your document custom Java code to access the server-side state. The Java interface for this object is shown below:
 
+<a name="EsfDocumentPageInterface"/>
 ```
 public interface EsfDocumentPageInterface 
 {
@@ -897,10 +898,52 @@ For example, to conditionally show some HTML based on whether the current page i
     _put the optional HTML here to show only if the document is being filled out and/or signed_
     <% } %>
 
-Or
+Or:
 
     <% if ( esf.isReviewMode() ) { %>
     _put the optional HTML here to show only if the document is being reviewed before submitting_
+    <% } %>
+
+Or together:
+
+    <% if ( esf.isEditMode() ) { %>
+    _put the optional HTML here to show only if the document is being filled out and/or signed_
+    <% } else if ( esf.isReviewMode() ) { %>
+    _put the optional HTML here to show only if the document is being reviewed before submitting_
+    <% } %>
+
+<a name="Java_code_examples"/>
+#### Java code examples
+
+##### Optional HTML for a given party
+To show a section of a document for a given party, in this case so only the Accounting document party can even see the `approvalCode` field:
+
+    <% if ( esf.isParty("Accounting") ) { %>
+      <p>For Internal Use Only</p>
+      <p>${approvalCode}</p>
+    <% } %>
+
+##### Change HTML CSS/style based on some value
+To show a given set of HTML, such as changing the CSS style class associated with a block of HTML, you can set a Java variable `approvedCss` to the CSS class name depending on whether a given form field has a specific value:
+
+    <style type="text/css">
+    .approved { background-color: green; font-weight: normal; }
+    .disapproved { background-color: red; font-weight: bold; }
+    </style>
+
+    <p>Select one: ${rbApprove} &nbsp; ${rbDisapprove}</p>
+
+    <% String approvedCss = "approve".equalsIgnoreCase(esf.getFieldSpecValue("${rb}")) ? "approved" : "disapproved"; %>
+
+    <p class="<%=approvedCss%>">This background will be either red (disapproved) or green (approved) on page review.</p>
+
+##### Change HTML shown alternative based on some value
+To show a given set of HTML depending on whether a given form field has a specific value:
+
+    <% if ( "approve".equalsIgnoreCase(esf.getFieldSpecValue("${rb}")) ) { %>
+    <p>Show this APPROVED section.</p>
+    <% } else { %>
+    <p>Show this DISAPPROVED section.</p>
     <% } %>
 
 <a name="Button_message_sets"/>
