@@ -979,7 +979,7 @@ To change the HTML shown based on whether a checkbox is checked or not, using Ja
     <script type="text/javascript">
     // add hook to checkbox
     var cbElems = document.getElementsByName('cb');
-    cbElems[0].onchange = function() { if ( cbElems[0].checked ) esf.displayById('showIfChecked'); else esf.hideById('showIfChecked'); }
+    cbElems[0].onchange = function() { if ( this.checked ) esf.displayById('showIfChecked'); else esf.hideById('showIfChecked'); }
     </script>
 
 <a name="Button_message_sets"/>
