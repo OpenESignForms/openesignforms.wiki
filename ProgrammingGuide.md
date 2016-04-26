@@ -947,7 +947,7 @@ To show a given set of HTML depending on whether a given form field has a specif
     <% } %>
 
 ##### Change HTML shown based on radio button clicks (requires Javascript)
-To change the HTML shown based on which radio button is clicked, using JavaScript so it changes immediately, not just on page review, add an onclick function to each radio button field:
+To change the HTML shown based on which radio button is clicked, using JavaScript so it changes immediately, not just on page review, add an `onclick` function to each radio button field:
 
     <p>${rbg1} ${rbg2} ${rbg3}</p>
 
@@ -960,6 +960,19 @@ To change the HTML shown based on which radio button is clicked, using JavaScrip
     rbgElems[0].onclick = function() { esf.displayById('show1'); esf.hideById('show2'); esf.hideById('show3'); }
     rbgElems[1].onclick = function() { esf.hideById('show1'); esf.displayById('show2'); esf.hideById('show3'); }
     rbgElems[2].onclick = function() { esf.hideById('show1'); esf.hideById('show2'); esf.displayById('show3'); }
+    </script>
+
+##### Change HTML shown based on a checkbox (requires Javascript)
+To change the HTML shown based on whether a checkbox is checked or not, using JavaScript so it changes immediately, not just on page review, add an `onchange` function to checkbox field:
+
+    <p>${cb}</p>
+
+    <p id="showIfChecked" style="display: none;">This this only shown when the checkbox is checked.</p>
+
+    <script type="text/javascript">
+    // add hook to checkbox
+    var cbElems = document.getElementsByName('cb');
+    cbElems[0].onchange = function() { if ( cbElems[0].checked ) esf.displayById('showIfChecked'); else esf.hideById('showIfChecked'); }
     </script>
 
 <a name="Button_message_sets"/>
