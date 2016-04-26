@@ -912,8 +912,7 @@ Or together:
     _put the optional HTML here to show only if the document is being reviewed before submitting_
     <% } %>
 
-<a name="Java_code_examples"/>
-#### Java code examples
+#### Java code examples (runs when page is shown)
 
 ##### Optional HTML for a given party
 To show a section of a document for a given party, in this case so only the Accounting document party can even see the `approvalCode` field:
@@ -946,7 +945,9 @@ To show a given set of HTML depending on whether a given form field has a specif
     <p>Show this DISAPPROVED section.</p>
     <% } %>
 
-##### Change HTML shown based on radio button clicks (requires Javascript)
+#### JavaScript code examples (runs while page is loaded)
+
+##### Change HTML shown based on radio button clicks
 To change the HTML shown based on which radio button is clicked, using JavaScript so it changes immediately, not just on page review, add an `onclick` function to each radio button field:
 
     <p>${rbg1} ${rbg2} ${rbg3}</p>
@@ -962,7 +963,7 @@ To change the HTML shown based on which radio button is clicked, using JavaScrip
     rbgElems[2].onclick = function() { esf.hideById('show1'); esf.hideById('show2'); esf.displayById('show3'); }
     </script>
 
-##### Change HTML shown based on a checkbox (requires Javascript)
+##### Change HTML shown based on a checkbox
 To change the HTML shown based on whether a checkbox is checked or not, using JavaScript so it changes immediately, not just on page review, add an `onchange` function to checkbox field:
 
     <p>${cb}</p>
