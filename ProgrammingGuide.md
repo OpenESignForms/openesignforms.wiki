@@ -912,7 +912,11 @@ Or together:
     _put the optional HTML here to show only if the document is being reviewed before submitting_
     <% } %>
 
-#### Java code examples (runs when page is shown)
+Note that you can freely use both Java and JavaScript in the same document to alter the document's behavior and what is displayed to a given party.
+
+#### Java code examples
+
+Java code runs when a page is initially rendered, whether it's for view-only, for edit mode, or for review mode. Therefore the page content is adjusted on the server before being delivered to the party's web browser.
 
 ##### Optional HTML for a given party
 To show a section of a document for a given party, in this case so only the Accounting document party can even see the `approvalCode` field:
@@ -945,7 +949,9 @@ To show a given set of HTML depending on whether a given form field has a specif
     <p>Show this DISAPPROVED section.</p>
     <% } %>
 
-#### JavaScript code examples (runs while page is loaded)
+#### JavaScript code examples
+
+JavaScript code runs after a page is rendered in the party's web browser. Changes are reflected immediately in the document without any changes being sent to the server until a button is clicked.  If a party has disabled JavaScript in his/her web browser, this code will have no effect.
 
 ##### Change HTML shown based on radio button clicks
 To change the HTML shown based on which radio button is clicked, using JavaScript so it changes immediately, not just on page review, add an `onclick` function to each radio button field:
