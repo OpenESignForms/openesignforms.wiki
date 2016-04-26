@@ -951,9 +951,9 @@ To change the HTML shown based on which radio button is clicked, using JavaScrip
 
     <p>${rbg1} ${rbg2} ${rbg3}</p>
 
-    <p id="show1" style="display: none;">This this only when ONE is selected.</p>
-    <p id="show2" style="display: none;">This this only when TWO is selected.</p>
-    <p id="show3" style="display: none;">This this only when THREE is selected.</p>
+    <p id="show1" style="display: none;">This this only shown when ONE is selected.</p>
+    <p id="show2" style="display: none;">This this only shown when TWO is selected.</p>
+    <p id="show3" style="display: none;">This this only shown when THREE is selected.</p>
     <script type="text/javascript">
     // add hook to all rbg radio buttons
     var rbgElems = document.getElementsByName('rbg');
