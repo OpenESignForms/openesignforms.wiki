@@ -677,13 +677,13 @@ This is the best place to put document-specific extra data validations. Just sel
   * In **Limit only to parties (optional)** check any parties if the actions should only fire when the selected event(s) occur, but also only when the specified party is processing the document. If you do no select any, then it will not matter which party is involved.
   * In **Actions** you can drag to re-order existing actions or click the *Delete* button to remove it.
   * Click the **Add action** button to add the actions you'd like to occur when the specified event arises, possibly limited based on the documents and parties selected.  
-    * Choose **Set field action** to change any field values in your documents. 
-    * Choose **Calculate field value** to calculate a value (add, subtract, multiply, divide). 
-    * Choose **Calculate date value** to calculate a date by adding a positive (future) or negative (past) number of days, weeks, months or years. 
-    * Choose **Calculate date interval** to calculate an interval (days or years) between two dates. 
-    * Choose **Calculate monthly payment** to calculate a monthly payment amount based on the loan amount, term in months, and interest rate (APR).
-    * Choose **Show error/message** to display a message or report an error to the user (mostly used during the **Party review document** and **Party completed page** events).
-    * Choose **Change File field access** to specify block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing.
+    * Choose [**Set field value action**](#Set_field_value_action) to change any field values in your documents. 
+    * Choose [**Calculate field value**](#calculate-field-value-action) to calculate a value (add, subtract, multiply, divide). 
+    * Choose [**Calculate date value**](#calculate-date-action) to calculate a date by adding a positive (future) or negative (past) number of days, weeks, months or years. 
+    * Choose [**Calculate date interval**](#calculate-date-interval-action) to calculate an interval (days or years) between two dates. 
+    * Choose [**Calculate monthly payment**](#calculate-monthly-payment-action) to calculate a monthly payment amount based on the loan amount, term in months, and interest rate (APR).
+    * Choose [**Show error/message**](#show-errormessage-action) to display a message or report an error to the user (mostly used during the **Party review document** and **Party completed page** events).
+    * Choose [**Change File field access**](#change-file-field-access-action) to specify block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing.
 
 See [conditional actions in a package](#Conditional_actions) for details on conditions which are the same for package-level and document-level custom logic.
 
