@@ -1452,18 +1452,18 @@ Click on the **Create new custom logic** button ![](http://open.esignforms.com/i
   * In **Limit only to parties (optional)** check any parties if the actions should only fire when the selected event(s) occur, but also only when the specified party is processing the transaction. If you do no select any, then it will not matter which party is involved.
   * In **Actions** you can drag to re-order existing actions or click the **Delete** button to remove it.
   * Click the **Add action** button to add the actions you'd like to occur when the specified event arises, possibly limited based on the documents and parties selected.  
-    * Choose **Set field action** to change any field values in your documents. 
-    * Choose **Calculate field value** to calculate a value (add, subtract, multiply, divide). 
-    * Choose **Calculate date value** to calculate a date by adding a positive (future) or negative (past) number of days, weeks, months or years. 
-    * Choose **Calculate date interval** to calculate an interval (days or years) between two dates. 
-    * Choose **Calculate monthly payment** to calculate a monthly payment amount based on the loan amount, term in months, and interest rate (APR).
-    * Choose **Send email** to send an email. You only need to send emails that are not invitations for a party. Party invitations are specified in the package party configuration.
-    * Choose **HTTP send data** to send data to another system via HTTP(S) GET/POST.
-    * Choose **Change tran/party status** to cancel the transaction now or in the future, clear a future auto-cancel, suspend a transaction, resume a suspended transaction, skip a party step or skip an entire document. 
-    * Choose **Show error/message** to display a message or report an error to the user (mostly used during the **Party review document** and **Party completed page** events).
-    * Choose **PayPal direct charge** to specify credit card fields in your document that will be submitted to the PayPal NVP API for a credit card sale.
-    * Choose **Change File field access** to block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing. 
-    * Choose **Set/cancel timer** to set a new timer that will fire a **Timer expired** event in the future, or to cancel a previously set timer. You may also cancel all timers.
+    * Choose [**Set field value action**](#set-field-value-action) to change any field values in your documents. 
+    * Choose [**Calculate field value**](#calculate-field-value-action) to calculate a value (add, subtract, multiply, divide). 
+    * Choose [**Calculate date value**](#calculate-date-action) to calculate a date by adding a positive (future) or negative (past) number of days, weeks, months or years. 
+    * Choose [**Calculate date interval**](#calculate-date-interval-action) to calculate an interval (days or years) between two dates. 
+    * Choose [**Calculate monthly payment**](#calculate-monthly-payment-action) to calculate a monthly payment amount based on the loan amount, term in months, and interest rate (APR).
+    * Choose [**Send email**](#send-email-action) to send an email. You only need to send emails that are not invitations for a party. Party invitations are specified in the package party configuration.
+    * Choose [**HTTP send data**](#http-send-data-action) to send data to another system via HTTP(S) GET/POST.
+    * Choose [**Change tran/party status**](#change-tranparty-status-action) to [cancel the transaction](#cancel-transaction-action) now or in the future, [clear a future auto-cancel](#clear-cancel-transaction-action), [suspend a transaction](#suspend-transaction-action), [resume a suspended transaction](#resume-suspended-transaction-action), [skip a party](#skip-party-action) step, [skip a document party](#skip-document-party-action), [skip an entire document](#skip-document-action), or [activate a party](#activate-party-action) out of normal sequence. 
+    * Choose [**Show error/message**](#show-errormessage-action) to display a message or report an error to the user (mostly used during the **Party review document** and **Party completed page** events).
+    * Choose [**PayPal direct charge**](#pay-pal-direct-charge-action) to specify credit card fields in your document that will be submitted to the PayPal NVP API for a credit card sale.
+    * Choose [**Change File field access**](#change-file-field-access-action) to block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing. 
+    * Choose [**Set/cancel timer**](#setcancel-timer-action) to [set a new timer](#set-timer-action) that will fire a **Timer expired** event in the future, or to [cancel a previously set timer](#cancel-timer-action). You may also [cancel all timers](#cancel-all-timers-action).
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/packageAddActionButton.png)
 
@@ -1503,11 +1503,11 @@ Right-click on **(Right-click to add conditions to AND)** to add new conditions 
   * Click **Add OR condition** if you need to add a condition that itself is true only if one of the sub-conditions you add to it is true.
   * Click **Add AND condition** if you need to add a condition that itself is true only if all of the sub-conditions you add to it are true.
   * Click **Add COMPARISON check** to a condition with tests if a field equals, starts with, ends with or contains another value.
-  * Click **Add ALL FIELDS BLANK check** to add a condition in which all fields you specify must be blank (have no value). If you negate this check, it means "ANY FIELD is NON-BLANK," that is, it's true if any of the list fields has a value. You can just specify a single field to check.
-  * Click **Add ANY FIELD BLANK check** to add a condition in which any (at least one) of the fields you specify must be blank. If you negate this check, it means "ALL FIELDS are NON-BLANK," that is, it's true if all of the list of fields have a value. You can just specify a single field to check.
-  * Click **Add SOME BUT NOT ALL FIELDS BLANK check** to add a condition in which at least one field is blank and at least one field has a value. To work as expected, you must specify at least two fields.
-  * Click **Add EXPIRED TIMER check** to add a condition that checks if a specific timer expired. Generally, this is only used when the custom logic action is for a **Timer expired** event.
-  * Click **Add Update API Event check** to add a condition that checks if a specific Update API event has occurred. Generally, this is only used when the custom logic action is for a **Transaction updated by API** event.
+  * Click [**Add ALL FIELDS BLANK check**](#all-blank-condition) to add a condition in which all fields you specify must be blank (have no value). If you negate this check, it means "ANY FIELD is NON-BLANK," that is, it's true if any of the list fields has a value. You can just specify a single field to check.
+  * Click [**Add ANY FIELD BLANK check**](#any-blank-condition) to add a condition in which any (at least one) of the fields you specify must be blank. If you negate this check, it means "ALL FIELDS are NON-BLANK," that is, it's true if all of the list of fields have a value. You can just specify a single field to check.
+  * Click [**Add SOME BUT NOT ALL FIELDS BLANK check**](#some-but-not-all-fields-blank-condition) to add a condition in which at least one field is blank and at least one field has a value. To work as expected, you must specify at least two fields.
+  * Click [**Add EXPIRED TIMER check**](#expired-timer-condition) to add a condition that checks if a specific timer expired. Generally, this is only used when the custom logic action is for a **Timer expired** event.
+  * Click [**Add Update API Event check**](#update-api-event-name-condition) to add a condition that checks if a specific Update API event has occurred. Generally, this is only used when the custom logic action is for a **Transaction updated by API** event.
 
 <a name="All_blank_condition"/>
 #### All blank condition
