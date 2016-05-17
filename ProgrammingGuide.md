@@ -982,6 +982,42 @@ To change the HTML shown based on whether a checkbox is checked or not, using Ja
     cbElems[0].onchange = function() { if ( this.checked ) esf.displayById('showIfChecked'); else esf.hideById('showIfChecked'); }
     </script>
 
+
+##### Change HTML shown based on radio button clicks and the current value of that radio button
+To change the HTML shown based on which radio button is clicked and the current value of the radio button, using JavaScript so it changes immediately and holds that setting on page review, add an `onclick` function to each radio button field and set the current visible/invisible style using the radio button group's value.  In this example, if rbOne is set to N, we show the rbOneCorr radio buttons TD, and if rbTwo is set to N, we show the rbTwoCorr radio buttons TD (otherwise those respective TDs are made invisible):
+
+    <table>
+        <tbody>
+            <tr>
+                <td>Has question one been done?</td>
+                <td>${rbOneYes} &nbsp; ${rbOneNo}</td>
+                <td id="rbOneCorr" style="background-color: pink;">Corrected? ${rbOneCorrYes} &nbsp; ${rbOneCorrNo}</td>
+            </tr>
+            <tr>
+                <td>Has question two been done?</td>
+                <td>${rbTwoYes} &nbsp; ${rbTwoNo}</td>
+                <td id="rbTwoCorr" style="background-color: pink;">Corrected? ${rbTwoCorrYes} &nbsp; ${rbTwoCorrNo}</td>
+            </tr>
+        </tbody>
+    </table>
+    <script type="text/javascript">
+    function setupQuestionRadios(questionRB,noAnswerTD,questionRBValue)
+    {
+      <% if ( esf.isEditMode() ) { /* input elements only exist while in EDIT mode */ %>
+      var rbQuestionElems = document.getElementsByName(questionRB.toLowerCase());
+      rbQuestionElems[0].onclick = function() { esf.makeInvisibleById(noAnswerTD); }
+      rbQuestionElems[1].onclick = function() { esf.makeVisibleById(noAnswerTD); }
+      <% } %>
+      if ( questionRBValue.startsWith('N') )
+          esf.makeVisibleById(noAnswerTD);
+      else
+          esf.makeInvisibleById(noAnswerTD);
+    }
+    
+    setupQuestionRadios('rbOne','rbOneCorr','<%=esf.getFieldSpecValue("${rbOne}")%>');
+    setupQuestionRadios('rbTwo','rbTwoCorr','<%=esf.getFieldSpecValue("${rbTwo}")%>');
+    </script>
+
 <a name="Button_message_sets"/>
 ## Button message sets ![](http://open.esignforms.com/images/HowToGuidesWiki/buttonMessageSetIcon.png)
 
