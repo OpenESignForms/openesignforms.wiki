@@ -350,8 +350,8 @@ By default, new fields are given the **General** type, meaning they are standard
   * The **Display if empty value** specifies a fixed value or a field specification, which is displayed for this field when the value is blank (null, spaces, empty string, etc.) To activate this, you need to check the box to its left.
   * The **Auto POST** checkbox allows you to submit all data on the form to the server when it's value changes. This is generally only done when linking two drop boxes such that the second drop box list is set dynamically based on the value of the first drop down list.
   * The **Dynamic drop down list name spec** appears for drop down list fields so that the actual drop down list used can be based on the value of other fields.
-  * The **User tooltip** allows you to enter a tooltip that will display when the party hovers the mouse over the field on the document.
-  * The **Input prompt** allows you to set a short tip that will appear inside the field when it's in input mode. Once any data is entered into the field, the input prompt will disappear. It is often used for a simple tip (and it is not recommended to be used in place of a label), such as put 'mm/dd/yyyy' in a date selection field, for example, or '(999) 555-5555' for a phone field, etc. Note that field has no value set until something is entered into the field and the input prompt disappears.
+  * The **User tooltip** allows you to enter a tooltip that will display when the party hovers the mouse over the field on the document (${} field specs allowed).
+  * The **Input prompt** allows you to set a short tip (${} field specs allowed) that will appear inside the field when it's in input mode. Once any data is entered into the field, the input prompt will disappear. It is often used for a simple tip (and it is not recommended to be used in place of a label), such as put 'mm/dd/yyyy' in a date selection field, for example, or '(999) 555-5555' for a phone field, etc. Note that field has no value set until something is entered into the field and the input prompt disappears.
   * The **Input format** specifies the expected format for input into the field.
   * The **Display format** specifies the format to use when displaying the field (not in input/edit mode).
 
@@ -359,7 +359,7 @@ Each field can also be displayed with its label, automatically. By defining the 
 
   * Select the **Label position** to use when allowing the label to be automatically shown with the field.  Select "None" to prevent the label from automatically appearing with the field. We recommend you do put the label somewhere nearby, though, using the syntax `${label:fieldName}`.
   * Check **Show input only** if the label should only be shown when the field is open for input (edit mode). This is mostly useful for a field inside a paragraph of text where the label is useful as a field prompt, but once populated the label no longer is necessary.
-  * For **Label to show** enter the value to show as the field's label.
+  * For **Label to show** enter the value to show as the field's label (${} field specs allowed).
   * Choose the **Separator** drop down to define the separation of the label and the field as "None" (no separator), "Colon :" (put a colon and space between), or "Space" (put a space between).
   * Choose the **Size** of the label as "Small" (use a smaller font, which is typical when using a label position of "Above Left") or "Normal" (use the same font size for the label).
 
