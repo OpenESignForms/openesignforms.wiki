@@ -540,6 +540,7 @@ The names are used as programming variables and thus have are limited to 50 char
 
 If a given field appears in multiple locations in a document, only one should be used for input with the standard field notation.  The other references to the field, where it's only displayed, should use:
   * `${out:fieldName}` will show the field 'fieldName' for display-only. It also can be used to make a field use the output format specification defined in its field template rather than use its default format.
+  * `${outv:fieldName}` will show the formatted value of the 'fieldName' for display-only. No HTML layout surrounds the value.
 
 While fields are often shown together with a label, you can specify these be shown individually using the notation:
   * `${label:fieldName}` will show the label configured for the field 'fieldName'.
