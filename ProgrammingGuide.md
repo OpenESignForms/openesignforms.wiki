@@ -682,7 +682,7 @@ This is the best place to put document-specific extra data validations. Just sel
     * Choose [**Set field value action**](#Set_field_value_action) to change any field values in your documents. 
     * Choose [**Calculate field value**](#calculate-field-value-action) to calculate a value (add, subtract, multiply, divide). 
     * Choose [**Calculate date value**](#calculate-date-action) to calculate a date by adding a positive (future) or negative (past) number of days, weeks, months or years. 
-    * Choose [**Calculate date interval**](#calculate-date-interval-action) to calculate an interval (days or years) between two dates. 
+    * Choose [**Calculate date interval**](#calculate-date-interval-action) to calculate an interval (days, months or years) between two dates. 
     * Choose [**Calculate monthly payment**](#calculate-monthly-payment-action) to calculate a monthly payment amount based on the loan amount, term in months, and interest rate (APR).
     * Choose [**Show error/message**](#show-errormessage-action) to display a message or report an error to the user (mostly used during the **Party review document** and **Party completed page** events).
     * Choose [**Change File field access**](#change-file-field-access-action) to specify block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing.
@@ -1533,7 +1533,7 @@ Click on the **Create new custom logic** button ![](http://open.esignforms.com/i
     * Choose [**Set field value action**](#set-field-value-action) to change any field values in your documents. 
     * Choose [**Calculate field value**](#calculate-field-value-action) to calculate a value (add, subtract, multiply, divide). 
     * Choose [**Calculate date value**](#calculate-date-action) to calculate a date by adding a positive (future) or negative (past) number of days, weeks, months or years. 
-    * Choose [**Calculate date interval**](#calculate-date-interval-action) to calculate an interval (days or years) between two dates. 
+    * Choose [**Calculate date interval**](#calculate-date-interval-action) to calculate an interval (days, months or years) between two dates. 
     * Choose [**Calculate monthly payment**](#calculate-monthly-payment-action) to calculate a monthly payment amount based on the loan amount, term in months, and interest rate (APR).
     * Choose [**Send email**](#send-email-action) to send an email. You only need to send emails that are not invitations for a party. Party invitations are specified in the package party configuration.
     * Choose [**HTTP send data**](#http-send-data-action) to send data to another system via HTTP(S) GET/POST.
@@ -1801,7 +1801,7 @@ You can think of this as doing the following in code:
 
   * For **In document** select the document where the integer field exists that will be set to the interval between the two dates. It will be negative if the "To Date" is earlier than the "From Date."
   * For **Set integer field** select the Integer field in the selected "in document" that will be set by the calculation. This is the field that is changed.
-  * For **Interval** select one of: 'Days between' or 'Years between'.
+  * For **Interval** select one of: 'Days between', 'Months between' or 'Years between'.
   * For **From document** select the document where the starting date field can be found. 
   * For **From date field** select the 'from' date field in the selected "from document" that is the starting date. This field is not changed.
   * For **Spec?** checkbox, click to use a date field spec instead of a date field.
