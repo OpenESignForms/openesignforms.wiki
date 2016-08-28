@@ -1,7 +1,7 @@
 # How To Install Open eSignForms on CentOS 7
 
 Contibuting Author: Daniel Alfaro
-Original post in the forum: https://groups.google.com/forum/#!topic/openesignformsdev/GaLOmcDX7nk
+Original post in the forum: <https://groups.google.com/forum/#!topic/openesignformsdev/GaLOmcDX7nk>
 
 The following walkthrough could not have been written and proven in the real-world without the contributions of:
 
@@ -39,145 +39,145 @@ _*** Perform all of these steps as 'root' unless otherwise indicated! ***_
 * Change BOOTPROTO to "none"
 * Change IPV6INIT to "no"
 * Add the following lines to the end of the file:
-    * IPADDR="<ip_address>"
+    * IPADDR="\<ip_address\>"
     * PREFIX="24"
-    * GATEWAY="<gateway_ip>
-    * DNS1="<dns_ip>"
-    * DNS2="<dns_ip>
+    * GATEWAY="\<gateway_ip\>"
+    * DNS1="\<dns_ip\>"
+    * DNS2="\<dns_ip\>"
 * Save the file and exit vim
 * Restart networking for your changes to go into effect:
     * systemctl restart network.service
         * If for some reason your network interface doesn't come back up:
-            * Ifup <interface_name>
+            * ifup \<interface_name\>
 * Use ip a to verify your static IP is configured and in use
  
-Install some pre-requisites and tools we'll need to complete the rest of the build:
-Yum install wget open-vm-tools vim net-tools ntp logwatch dos2unix gpg bind-utils jwhois telnet traceroute make gcc libgcc gcc-c++ glibc-devel readline readline-devel ncurses ncurses-devel zlib zlib-devel zip unzip bzip2 pam pam-devel postfix screen lynx dovecot rsync fontconfig libXrender libXext xorg-x11-fonts-Type1 xorg-x11-fonts-75dpi freetype libpng zlib libjpeg-turbo openssl
+### Install some pre-requisites and tools we'll need to complete the rest of the build:
+* yum install wget open-vm-tools vim net-tools ntp logwatch dos2unix gpg bind-utils jwhois telnet traceroute make gcc libgcc gcc-c++ glibc-devel readline readline-devel ncurses ncurses-devel zlib zlib-devel zip unzip bzip2 pam pam-devel postfix screen lynx dovecot rsync fontconfig libXrender libXext xorg-x11-fonts-Type1 xorg-x11-fonts-75dpi freetype libpng zlib libjpeg-turbo openssl
  
  
-Ensure your hostname is set properly:
-vi /etc/hosts
-NOTE: <ip_address> <TAB> <hostname.domain_name.suffix>
-vi /etc/sysconfig/network
-HOSTNAME=esign.example.com
+### Ensure your hostname is set properly:
+* vi /etc/hosts
+    * NOTE: \<ip_address\> \<TAB\> \<hostname.domain_name.suffix\>
+* vi /etc/sysconfig/network
+    * HOSTNAME=esign.example.com
  
-Ensure your time and time zone are set properly:
-Date
-If your time zone is incorrect you can use the following the correct it:
-rm -f /etc/localtime
-ln -s /usr/share/zoneinfo/<country>/<city/region/area> /etc/localtime
-vi /etc/sysconfig/clock (create a new file if it doesn't already exist)
-ZONE="<county>/<city/region/area>"
-UTC=true
-Save and exit VIM
-Start the network time daemon and set it to start on boot:
-service ntpd start
-chkconfig ntpd on
+### Ensure your time and time zone are set properly:
+* Date
+    * If your time zone is incorrect you can use the following the correct it:
+        * rm -f /etc/localtime
+        * ln -s /usr/share/zoneinfo/\<country\>/\<city/region/area\> /etc/localtime
+* vi /etc/sysconfig/clock (create a new file if it doesn't already exist)
+    * ZONE="\<county\>/\<city/region/area\>"
+    * UTC=true
+    * Save and exit VIM
+* Start the network time daemon and set it to start on boot:
+    * service ntpd start
+    * chkconfig ntpd on
  
-Double-check name servers are set properly:
-cat /etc/resolv.conf
-If you need to make changes:
-vim /etc/resolv.conf
-Search <domain.suffix>
-nameserver <ip_address_of_name_server>
-nameserver <ip_address_of_secondary_name_server>
+### Double-check name servers are set properly:
+* cat /etc/resolv.conf
+    * If you need to make changes:
+        * vim /etc/resolv.conf
+            * Search \<domain.suffix\>
+            * nameserver \<ip_address_of_name_server\>
+            * nameserver \<ip_address_of_secondary_name_server\>
  
-Ensure CentOS is up-to-date:
-yum update -y
+### Ensure CentOS is up-to-date:
+* yum update -y
  
-Create and secure the esignforms user account:
-useradd esignforms
-passwd esignforms
+### Create and secure the esignforms user account:
+* useradd esignforms
+* passwd esignforms
  
-Switch to the esignforms user account:
-su esignforms
- 
- 
-Install Java:
- 
-*** You should be at /home/esignforms at this point! ***
-*** You should still be signed in as the esignforms user! ***
- 
-Download Java JDK:
-wget --no-cookies --no-check-certificate --header "Cookie: oraclelicense; oraclelicense=accept-securebackup-cookie" "http://download.oracle.com/otn-pub/java/jdk/8u102-b14/jdk-8u102-linux-x64.tar.gz"
- 
-Extract Java JDK files and rename folder:
-tar xvf jdk-8u102-linux-x64.tar.gz
-mv jdk1.8.0_102 java
- 
-Add the Java bin directory to the PATH:
-vim /home/esignforms/.bash_profile
-Add :$HOME/java/bin to the end of the PATH= line
-Save and exit vim
- 
-Reload the bash_profile:
-. /home/esignforms/.bash_profile
- 
-Ensure the PATH has been updated properly:
-echo $PATH
-You should see your PATH change in the output
- 
-Verify the installed and recognized version of Java is 1.8.0_102:
-java -version
- 
-Install the Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files:
-Download Jurisdiction Policy Files 8 using:
-wget --no-cookies --no-check-certificate --header "Cookie: oraclelicense; oraclelicense=accept-securebackup-cookie" "http://download.oracle.com/otn-pub/java/jce/8/jce_policy-8.zip"
-Unzip the files using:
-unzip jce_policy-8.zip
-Move the .jar files from the UnlimitedJCEPolicyJDK8 folder you just created into your Java security folder:
-mv UnlimitedJCEPolicyJDK8/*.jar /home/esignforms/java/jre/lib/security/
+### Switch to the esignforms user account:
+* su esignforms
  
  
-Install Open eSignForms:
+## Install Java:
  
-*** You should be at /home/esignforms at this point! ***
-*** You should still be signed in as the esignforms user! ***
+_*** You should be at /home/esignforms at this point! ***_
+_*** You should still be signed in as the esignforms user! ***_
  
-Download Open eSignForms into /home/esignforms:
-Upload the Open eSignForms zip file via SCP, SFTP, FTP, whatever
+### Download Java JDK:
+* wget --no-cookies --no-check-certificate --header "Cookie: oraclelicense; oraclelicense=accept-securebackup-cookie" "http://download.oracle.com/otn-pub/java/jdk/8u102-b14/jdk-8u102-linux-x64.tar.gz"
  
-Unzip the Open eSignForms zip file:
-unzip open-eSignForms-16.8.20.zip
-A folder named open-eSignForms-16.8.20.zip is now available at /home/esignforms/
-mv open-eSignForms-16.8.20/* /home/esignforms/
+### Extract Java JDK files and rename folder:
+* tar xvf jdk-8u102-linux-x64.tar.gz
+* mv jdk1.8.0_102 java
  
-Create a bin directory in the home folder for the esignforms user account:
-(You should still be in /home/esignforms at this point)
-mkdir bin
+### Add the Java bin directory to the PATH:
+* vim /home/esignforms/.bash_profile
+* Add :$HOME/java/bin to the end of the PATH= line
+* Save and exit vim
  
-Copy and configure scripts to /home/esignforms/bin:
-cp scripts/* bin/.
-chmod 755 bin/*
-dos2unix ~/bin/*
+### Reload the bash_profile:
+* . /home/esignforms/.bash_profile
  
-Prep the ddl directory contents:
-chmod +x /home/esignforms/database/postgresql/ddl/*
-dos2unix /home/esignforms/database/postgresql/ddl/*
+### Ensure the PATH has been updated properly:
+* echo $PATH
+* You should see your PATH change in the output
  
-Modify .bashrc:
-vim .bashrc
-Add these lines to the new file:
-alias ls='ls --color=auto'
-PS1='[\u@\h \W] '
-PS1="\[\e]0;\u@\h: \w\a\]$PS1"
-PATH=$PATH:~/bin
-Save the file and exit VIM
+### Verify the installed and recognized version of Java is 1.8.0_102:
+* java -version
  
-Modify bin/profile:
-vim bin/profile
-PGUSER=esignforms (this is used to create the default postgres user account during the Postgres source make/installation below! It must match the username you're installing all of these packages as which for this walkthrough is esignforms!)
-PGPASSWORD=esignforms
-JAVA_HOME=~/java
-CATALINA_HOME=~/tomcat
-Save and exit vim
+### Install the Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files:
+* Download Jurisdiction Policy Files 8 using:
+    * wget --no-cookies --no-check-certificate --header "Cookie: oraclelicense; oraclelicense=accept-securebackup-cookie" "http://download.oracle.com/otn-pub/java/jce/8/jce_policy-8.zip"
+* Unzip the files using:
+    * unzip jce_policy-8.zip
+* Move the .jar files from the UnlimitedJCEPolicyJDK8 folder you just created into your Java security folder:
+    * mv UnlimitedJCEPolicyJDK8/*.jar /home/esignforms/java/jre/lib/security/
  
  
+## Install Open eSignForms:
  
-Install PostgreSQL:
+_*** You should be at /home/esignforms at this point! ***_
+_*** You should still be signed in as the esignforms user! ***_
  
-*** You should be at /home/esignforms at this point! ***
-*** You should still be signed in as the esignforms user! ***
+### Download Open eSignForms into /home/esignforms:
+* Upload the Open eSignForms zip file via SCP, SFTP, FTP, whatever
+ 
+### Unzip the Open eSignForms zip file:
+* unzip open-eSignForms-16.8.20.zip
+* A folder named open-eSignForms-16.8.20.zip is now available at /home/esignforms/
+* mv open-eSignForms-16.8.20/* /home/esignforms/
+ 
+### Create a bin directory in the home folder for the esignforms user account:
+* _(You should still be in /home/esignforms at this point)_
+* mkdir bin
+ 
+### Copy and configure scripts to /home/esignforms/bin:
+* cp scripts/* bin/.
+* chmod 755 bin/*
+* dos2unix ~/bin/*
+ 
+### Prep the ddl directory contents:
+* chmod +x /home/esignforms/database/postgresql/ddl/*
+* dos2unix /home/esignforms/database/postgresql/ddl/*
+ 
+### Modify .bashrc:
+* vim .bashrc
+    * Add these lines to the new file:  
+        alias ls='ls --color=auto'  
+        PS1='[\u@\h \W] '  
+        PS1="\[\e]0;\u@\h: \w\a\]$PS1"  
+       PATH=$PATH:~/bin
+* Save the file and exit VIM
+ 
+### Modify bin/profile:
+* vim bin/profile
+    * PGUSER=esignforms (this is used to create the default postgres user account during the Postgres source make/installation below! It must match the username you're installing all of these packages as which for this walkthrough is esignforms!)
+    * PGPASSWORD=esignforms
+    * JAVA_HOME=~/java
+    * CATALINA_HOME=~/tomcat
+    * Save and exit vim
+ 
+ 
+ 
+## Install PostgreSQL:
+ 
+_*** You should be at /home/esignforms at this point! ***_
+_*** You should still be signed in as the esignforms user! ***_
  
 Download PostgreSQL source:
 wget https://ftp.postgresql.org/pub/source/v9.5.4/postgresql-9.5.4.tar.bz2
