@@ -1,5 +1,7 @@
 # How-To Install Open eSignForms on Amazon EC2 for Free
 
+Contributing Author: Theodis Butler
+
 This guide is a work in progress!  This is an add-on document that was not created or maintained by Yozons. Please visit https://github.com/OpenESignForms/openesignforms/wiki/InstallationUsingVaadin7 for generic install instructions. 
 
 **Table of Contents**
