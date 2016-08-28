@@ -5,15 +5,14 @@ Original post in the forum: https://groups.google.com/forum/#!topic/openesignfor
 
 The following walkthrough could not have been written and proven in the real-world without the contributions of:
 
- 
-Yozons
-Theodis Butler
-Mike Mully
+* [Yozons](https://github.com/OpenESignForms/openesignforms/wiki/InstallationUsingVaadin7)
+* [Theodis Butler](https://github.com/OpenESignForms/openesignforms/wiki/HowtoInstallOpeneSignFormsonAmazonEC2forFree)
+* [Mike Mully](https://groups.google.com/forum/#!msg/openesignformsdev/6ledpF2v-1M/5Aks6PZM-v8J)
  
 We're going to use a few different packages to build the Open eSignForms AGPL server. It's important to keep in mind that:
  
-Open eSignForms runs as the user esignforms
-All of the necessary software is run from respective folders in the directory /home/esignforms
+* Open eSignForms runs as the user **esignforms**
+* All of the necessary software is run from respective folders in the directory **/home/esignforms**
  
 So, yes, unless you want to spend time configuring a non-root user account (the esignforms user account) to be able to run services that were installed as root you'll want to perform most of the installation while signed in as the esignforms user.
  
@@ -21,37 +20,36 @@ First, we need the latest version of CentOS, minimal version.
 Next, a virtual machine set to 1 CPU, 2GB of RAM and 40gb disk (or whatever you want, your server, your call)
 Keep in mind that I'm not installing iptables or any other software firewall.
  
-*** Perform all of these steps as 'root' unless otherwise indicated! ***
+_*** Perform all of these steps as 'root' unless otherwise indicated! ***_
  
+## Prepare the OS:
  
-Prepare the OS:
+### Install CentOS onto the new VM
+* Change time zone to your time zone
+* Change time format to AM/PM
+* In the Network and Host Name section click the OFF button to change it to ON. Now you're connected to the network. While you're in here change the IPv6 option to Ignore.
+* In the same window change the host name
+* In the Installation Destination section we need to select our only hard disk
+* Click the Begin Installation button
+* On the Installation Progress window click Set Root Password and set a password for your root account
+* Wait for the install to finish
  
-Install CentOS onto the new VM
-Change time zone to your time zone
-Change time format to AM/PM
-In the Network and Host Name section click the OFF button to change it to ON. Now you're connected to the network. While you're in here change the IPv6 option to Ignore.
-In the same window change the host name
-In the Installation Destination section we need to select our only hard disk
-Click the Begin Installation button
-On the Installation Progress window click Set Root Password and set a password for your root account
-Wait for the install to finish
- 
-Configure networking (add a static IP):
-vi /etc/sysconfig/network-scripts/ifcfg-ens33
-Change BOOTPROTO to "none"
-Change IPV6INIT to "no"
-Add the following lines to the end of the file:
-IPADDR="<ip_address>"
-PREFIX="24"
-GATEWAY="<gateway_ip>
-DNS1="<dns_ip>"
-DNS2="<dns_ip>
-Save the file and exit vim
-Restart networking for your changes to go into effect:
-systemctl restart network.service
-If for some reason your network interface doesn't come back up:
-Ifup <interface_name>
-Use ip a to verify your static IP is configured and in use
+### Configure networking (add a static IP):
+* vi /etc/sysconfig/network-scripts/ifcfg-ens33
+* Change BOOTPROTO to "none"
+* Change IPV6INIT to "no"
+* Add the following lines to the end of the file:
+    * IPADDR="<ip_address>"
+    * PREFIX="24"
+    * GATEWAY="<gateway_ip>
+    * DNS1="<dns_ip>"
+    * DNS2="<dns_ip>
+* Save the file and exit vim
+* Restart networking for your changes to go into effect:
+    * systemctl restart network.service
+        * If for some reason your network interface doesn't come back up:
+            * Ifup <interface_name>
+* Use ip a to verify your static IP is configured and in use
  
 Install some pre-requisites and tools we'll need to complete the rest of the build:
 Yum install wget open-vm-tools vim net-tools ntp logwatch dos2unix gpg bind-utils jwhois telnet traceroute make gcc libgcc gcc-c++ glibc-devel readline readline-devel ncurses ncurses-devel zlib zlib-devel zip unzip bzip2 pam pam-devel postfix screen lynx dovecot rsync fontconfig libXrender libXext xorg-x11-fonts-Type1 xorg-x11-fonts-75dpi freetype libpng zlib libjpeg-turbo openssl
