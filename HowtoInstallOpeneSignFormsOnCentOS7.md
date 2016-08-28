@@ -1,6 +1,6 @@
 # How To Install Open eSignForms on CentOS 7
 
-Contributing Author: Daniel Alfaro
+Contributing Author: Daniel Alfaro  
 Original post in the forum: <https://groups.google.com/forum/#!topic/openesignformsdev/GaLOmcDX7nk>
 
 **NOTE WELL: Do not use any example passwords in production.**
