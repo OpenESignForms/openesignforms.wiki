@@ -42,7 +42,7 @@ If you find that scripts won't run on Linux or via Cygwin's shell, you may need 
 
 ## Apache Tomcat
 
-For testing, we generally run Tomcat from Eclipse, so it's best to download and install Tomcat next. If you plan on running Tomcat as a Windows service, there's a special installer for it. But we just download the ZIP file and really only run it via Eclipse, extracting to C:\. The version tested here was 8.0.15. Tomcat 7 may be used, but it's not recommend if you enable Vaadin server push.
+For testing, we generally run Tomcat from Eclipse, so it's best to download and install Tomcat next. If you plan on running Tomcat as a Windows service, there's a special installer for it. But we just download the ZIP file and really only run it via Eclipse, extracting to C:\. The version tested here was 8.0.23. Tomcat 7 may be used, but it's not recommend if you enable Vaadin server push.
 
 On Tomcat version upgrades, we basically make the following changes on Linux:
   * `bin/startup.sh` - add the following before the last 'exec' line (only include the debug info if you remotely debug your Tomcat, and your memory values will need to match your server):
@@ -103,6 +103,10 @@ SSL_RSA_WITH_RC4_128_MD5"
     <Connector port="8009" protocol="AJP/1.3" redirectPort="8443" />
 -->
 ```
+  * If your esign server will accept large API requests to submit data, generally this only occurs if receiving big files as named params, you can increase Tomcat's ability to process them by adding the following option to your Connector:  
+      `maxPostSize="10485760"`  
+The Tomcat default is 2MB, and this will increase it to 10MB. You generally only need this on your HTTPS Connector.
+
   * `conf/server.xml` - We also change the `<Host>` entry to turn off auto deploy:
 ```xml
       <Host name="localhost"  appBase="webapps"
