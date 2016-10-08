@@ -152,6 +152,17 @@ Next, you can add various named-value parameters to control the CSV export proce
   * **showSuspended** - Optional; assumes **N** to not include suspended transactions. If **Y** transactions that are suspended will be included.
   * **includeHeaderLine** - Optional; assumes **Y** to include the first line in the CSV data that lists the field names; If **N** then that line will not be included and you will just get CSV data records.
 
+Optional extra params for non-date search field filtering (if used, both are required and must have the same number of params each)
+
+  *   **searchFieldName** - Specify the (non-date) searchable report field template name to search against
+  *   **searchFieldValue** - Specify the search field value pattern to match. [This is the same filter patterns used when running the report online](https://github.com/OpenESignForms/openesignforms/wiki/UserGuide#text-field-searching-tip).
+
+Optional extra params for date search field filtering (if used, all three are required and must have the same number of params each)
+
+  *   **searchDateFieldName** - Specify the (date) searchable report field template name to search against
+  *   **searchDateFieldFrom** - Specify the search date field FROM date. Assumes 'now' if blank. Use -1 for yesterday or number of days previously or YYYY-MM-DD format.
+  *   **searchDateFieldTo** - Specify the search date field TO date. Assumes 'now' if blank. Use -1 for yesterday or number of days previously or YYYY-MM-DD format.
+
 For example, assuming a report named `API/ContactReport` in a customer webapp named `demo`, to retrieve production transactions completed yesterday, the URL would be:
 
     https://esign.example.com/demo/csv/API/ContactReport?ESFLOGINUSER=demo@example.com&ESFLOGINPASSWORD=demopass&dateType=lastUpdated&startDate=-1&endDate=-1
