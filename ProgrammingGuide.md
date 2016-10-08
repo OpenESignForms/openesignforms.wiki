@@ -652,7 +652,7 @@ Note that the **Field spec to copy/use** will hold the field specification strin
 #### Links to advanced configuration options
 There are a few data types that allow for customization using Java's built in capabilities, but they are a bit technical. For advanced folks who need them, here are some useful links to documentation that describe these more.
 
-For Date, use [SimpleDateFormat](http://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html) specifications
+For Date, use [DateTimeFormatter](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html) specifications
 
 For Decimal and Money and even Integer, use [DecimalFormat](http://docs.oracle.com/javase/8/docs/api/java/text/DecimalFormat.html) specifications
 
