@@ -13,7 +13,7 @@ This guide assumes you will be developing on a Microsoft Windows operating syste
 
 ## Apache Tomcat
 
-  * We recommend using the latest stable version of Tomcat 7. We are using 7.0.53 for this guide.
+  * We recommend using the latest stable version of Tomcat 8. 
     1. Download the windows zip file (not the installer) and extract it to a folder on your computer
 
 ## Eclipse IDE 
