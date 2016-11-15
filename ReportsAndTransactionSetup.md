@@ -90,6 +90,7 @@ It also has special permissions related to the reports that are specified under 
   * **See transactions started by any other user** specifies who can also see transactions started by any other user. Note that "any user" is limited to those users the user running the report is allowed to list.
   * **See transactions with any other user a party to** specifies who can also see transactions in which any other user was a party. Note that "any user" is limited to those users the user running the report is allowed to list.
   * **See Production Transactions as well as Test** specifies who can also see production transactions. By default, only Test transactions can be seen.
+  * **Override any search field filters** specifies who can override (change as desired) any of search field filters that have been specified.  This is designed for managers or administrators who need to use a report without a search filter limitation that's otherwise set for those who can run the report. 
   * **Download report data in Excel or CSV format** specifies who can download report data in Excel or CSV formats. 
   * **View transaction email log** specifies who can see email details about a transaction. 
   * **View/download document snapshots** specifies who can see and download document snapshots.
