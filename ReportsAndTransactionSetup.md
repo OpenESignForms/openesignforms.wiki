@@ -53,7 +53,7 @@ Note that a user must have at least List permission in order for it to appear in
 
 It also has special permissions related to the transactions that are specified under **Permissions for transaction**
 
-  * **Start** permission specifies who can start the transaction. Specify **ESF/Group/ExternalUsers** to allow non-authenticated users to start the transaction, such as from a link on your web site.
+  * **Start** permission specifies who can start the transaction. Specify **ESF/Group/ExternalUsers** to allow non-authenticated users to start the transaction, such as from a link on your web site. Note that all logged-in users can also start transactions that are set to be started by external users via the 'Start URL', though such transactions will not appear in the menu to start a transaction.  Only transactions with explicit start permission for the logged in user will appear in the 'Start tran' menu.
   * **Cancel** permission specifies who can cancel a running transaction.
   * **Re-Activate** permission specifies who can re-activate a canceled transaction.
   * **Suspend** permission specifies who can suspend a running transaction.
