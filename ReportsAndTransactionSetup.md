@@ -167,7 +167,7 @@ You cannot rename built-in fields that begin with the 'esf_' prefix.
 
 The type of a report field is initially set based on the type of the document field being mapped. You cannot change the type unless it's a General field type, in which case you can tweak it to be 'Numbers only' (numeric) or 'Letter/numbers only' (alphanumeric). If you have existing data already mapped and you change a General type like this, you'll need to [reload the transaction data from the package](ProgrammingGuide#Reload_transaction_report_fields) if you want prior report data to also have the new numbers only or letters/numbers content in your reports.
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/reportFieldTEmplate.png)
+![](http://open.esignforms.com/images/HowToGuidesWiki/reportFieldTemplate.png)
 
   * In **Type** select the type of the field if it is a string type like General, Numbers only, or Letter/Numbers only.
   * In **EsfName** you can change the name of the report field template if it's not a built-in type.
