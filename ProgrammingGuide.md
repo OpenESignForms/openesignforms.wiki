@@ -972,7 +972,31 @@ To show a given set of HTML depending on whether a given form field has a specif
 
 JavaScript code runs after a page is rendered in the party's web browser. Changes are reflected immediately in the document without any changes being sent to the server until a button is clicked.  If a party has disabled JavaScript in his/her web browser, this code will have no effect.
 
-##### Change HTML shown based on radio button clicks
+##### Change HTML shown based on a Checkbox
+To change the HTML shown based on whether a Checkbox is checked, using JavaScript so it changes immediately, not just on page review, Open eSignForm provides a JavaScript method `esf.setupDisplayIfChecked(checkboxName,elemIdToShowIfChecked,currentCheckboxFieldValue,checkboxValueWhenChecked)` to enable this.  In this example, we have a field `cb` defined as a Checkbox field that is configured to have the value 'Cool' when checked, and the `div` with id 'showChecked' is not initially displayed and is only shown if and when the user checks 'cb':
+
+    <div>${cb}</div>
+    <div id="showChecked" style="display:none;">
+        <h1>You checked it!</h1>
+    </div>
+    <script type="text/javascript">
+        esf.setupDisplayIfChecked('cb','showChecked','${outv:cb}','Cool');
+    </script>
+
+##### Change HTML shown based on Yes-No radio button clicks
+To change the HTML shown based on which Yes or No radio button is clicked, using JavaScript so it changes immediately, not just on page review, Open eSignForm provides a JavaScript method `esf.setupDisplayIfYesNoRadioButtonGroupIsYes(yesNoRadioButtonGroupName,elemIdToShowIfYes,currentRadioButtonGroupFieldValue)` to enable it.  The value of 'Yes' is based on the currentRadioButtonGroupFieldValue's lowercase value starting with 'y' or 't' or '1'.  In this example, we have a radio button group field `rb` with two radio buttons `rbYes` and `rbNo` defined so that `rbYes` sets the field group `rb` to 'Y' or 'Yes', and the div with id 'showYes' is not initially displayed and is only shown if or when the user selects the 'rbYes' radio button:
+
+    <div>${rbYes} &nbsp; ${rbNo}</div>
+    <div id="showYes" style="display:none;">
+        <h1>You clicked YES!</h1>
+    </div>
+    <script type="text/javascript">
+        esf.setupDisplayIfYesNoRadioButtonGroupIsYes('rb','showYes','${outv:rb}');
+    </script>
+
+Note that there's a companion script `esf.setupDisplayIfYesNoRadioButtonGroupIsNo(yesNoRadioButtonGroupName,elemIdToShowIfNo,currentRadioButtonGroupFieldValue)` that can be used to show the hidden 'div' (or other element) if the 'No' radio button is selected.  The value of 'No' is based on the currentRadioButtonGroupFieldValue's lowercase value starting with 'n' or 'f' or '0'.  
+
+##### Change HTML shown based on general radio button clicks
 To change the HTML shown based on which radio button is clicked, using JavaScript so it changes immediately, not just on page review, add an `onclick` function to each radio button field:
 
     <p>${rbg1} ${rbg2} ${rbg3}</p>
@@ -988,7 +1012,7 @@ To change the HTML shown based on which radio button is clicked, using JavaScrip
     rbgElems[2].onclick = function() { esf.hideById('show1'); esf.hideById('show2'); esf.displayById('show3'); }
     </script>
 
-##### Change HTML shown based on a checkbox
+##### Change HTML shown based on a general checkbox
 To change the HTML shown based on whether a checkbox is checked or not, using JavaScript so it changes immediately, not just on page review, add an `onchange` function to checkbox field:
 
     <p>${cb}</p>
@@ -1002,7 +1026,7 @@ To change the HTML shown based on whether a checkbox is checked or not, using Ja
     </script>
 
 
-##### Change HTML shown based on radio button clicks and the current value of that radio button
+##### Change HTML shown based on general radio button clicks and the current value of that radio button
 To change the HTML shown based on which radio button is clicked and the current value of the radio button, using JavaScript so it changes immediately and holds that setting on page review, add an `onclick` function to each radio button field and set the current visible/invisible style using the radio button group's value.  In this example, if rbOne is set to N, we show the rbOneCorr radio buttons TD, and if rbTwo is set to N, we show the rbTwoCorr radio buttons TD (otherwise those respective TDs are made invisible):
 
     <table>
