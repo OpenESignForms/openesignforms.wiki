@@ -86,7 +86,7 @@ Unlike the previous "inline process" versions, no web page is returned because i
 Add the following additional HTTPS POST params for API-processing:
   * `ESFLOGINUSER=useremail@example.com` specifies the user's login email address to authenticate the user who will start the transaction in API mode.
   * `ESFLOGINPASSWORD=user+password` specifies the user's login password to authenticate the user who will start the transaction in API mode.
-  * `ESFAUTOCOMPLETEFIRSTPARTY=Yes` means that the first party, as defined by the required `ESFLOGINUSER` and `ESFLOGINPASSWORD` params, will be completed as a result of this API request, with any second party then notified.
+  * `ESFAUTOCOMPLETEFIRSTPARTY=Yes` means that the first party, as defined by the recommended `ESFLOGINUSER` and `ESFLOGINPASSWORD` params, will be completed as a result of this API request, with any second party then notified. It is possible to allow non-authenticated transactions to be started, but this would mean anybody could start such transactions by posting data to its Start URL.
 
 Since no user is actually present, a standard web page response is not returned. Instead of a `text/html` (content/mime type) response, a `text/plain` response is sent as follows:
   * If the request is not even processed due to an error, an HTTP 404 response code is sent to indicate the error.
