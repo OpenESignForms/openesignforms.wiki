@@ -908,6 +908,34 @@ public interface EsfDocumentPageInterface
 	 * @return true if the case insensitive string 'b' is one of: true, y, yes, t or 1
 	 */
 	public boolean stringToBool( String b );
+
+	/**
+	 * Converts a decimal in a String to a decimal value. If the 'v' is not a valid decimal, it will return the default value.
+	 * @param v the String containing the decimal to convert
+	 * @param defaultValue the default EsfDecimal to return if 'v' cannot be converted
+	 * @return the com.esignforms.open.data.EsfDecimal value of the string 'v', or if 'v' is not a valid decimal, the default value is returned.
+	 */
+	public EsfDecimal stringToDecimal(String v, EsfDecimal defaultValue);
+	/**
+	 * Converts a decimal in a String to a decimal value. If the 'v' is not a valid decimal, it will return 0.0.
+	 * @param v the String containing the decimal to convert
+	 * @return the com.esignforms.open.data.EsfDecimal value of the string 'v', or if 'v' is not a valid decimal, 0.0 is returned.
+	 */
+	public EsfDecimal stringToDecimal(String v);
+
+	/**
+	 * Converts a money amount in a String to a money value. If the 'v' is not a valid amount, it will return the default value.
+	 * @param v the String containing the amount to convert
+	 * @param defaultValue the default EsfMoney to return if 'v' cannot be converted
+	 * @return the com.esignforms.open.data.EsfMoney value of the string 'v', or if 'v' is not a valid amount, the default value is returned.
+	 */
+	public EsfMoney stringToMoney(String v, EsfMoney defaultValue);
+	/**
+	 * Converts a money amount in a String to a money value. If the 'v' is not a valid amount, it will return 0.0.
+	 * @param v the String containing the amount to convert
+	 * @return the com.esignforms.open.data.EsfMoney value of the string 'v', or if 'v' is not a valid amount, 0.0 is returned.
+	 */
+	public EsfMoney stringToMoney(String v);
 }
 ```
 
