@@ -235,9 +235,11 @@ Fields that allow text field searching, such as [Reports](UserGuide#Reports), ar
 
 By default it will perform a 'contains' search, meaning that data matches if what you enter is anywhere in the data. So searching for `cat` would match `cat`, `catamaran`, `scatter` and `fatcat`.
 
-Use a '`=`' prefix for exact email match. Searching for `=cat` would match `cat`, but nothing else.
+Use a '`=`' prefix for exact email match. Searching for `=cat` would match `cat`, but nothing else.  If nothing follows the equals sign, it will search for blank values.
 
 Use a '`^`' prefix for a starts with match. Searching for `^cat` would match `cat` and `catamaran`, but not `scatter` or `fatcat`.
+
+You may start with a '`!`' prefix to negate the search value
 
 Generally, you can hover your mouse over such a field for a tips reminder. If it doesn't show these options, it is limited to only a default 'contains' search.
 
