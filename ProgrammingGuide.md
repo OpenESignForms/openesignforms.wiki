@@ -81,7 +81,7 @@ The general idea is that you create a library to hold all of your documents, ima
 
 Then, once you have your documents ready, you create a package template that defines one or more documents that you want to process together. The package also specifies custom processing rules as well as defines the data fields from your documents that you allow to be included in custom reports.
 
-Then, once your package is ready, you can create one or more transaction templates that will use the package. This gives you the opportunity to create multiple transactions using the same package, but with each specifying a distinct "branding library" that can override images/logos and property values, and each with distinct permissions.
+Then, once your package is ready, you can create one or more transaction templates that will use the package. This gives you the opportunity to create multiple transactions using the same package, but with each specifying a distinct "branding library" that can override images/logos and property values, and each with distinct permissions.  The general rule for resolving external components is first to look in the document version itself; if not found, then look in the transaction's brand library; if not found, then look in the current document's library; if not found, then look in any other libraries that have documents in the package; if not found, then look in the library ESF/Library/Template.
 
 And finally, you can build custom reports that specify which data fields to include for easy tracking, searching and control of transactions, as well as make available for download in Excel or CSV format.
 
