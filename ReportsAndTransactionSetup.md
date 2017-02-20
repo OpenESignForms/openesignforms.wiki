@@ -44,7 +44,7 @@ Click on a transaction template to view or configure it. To create a new transac
   * In **Display name** put a friendly name to display for this transaction type. This name will be used in the menu display under the **Start transaction** option.
   * In **Description** give a brief overview of what this transaction is.
   * In **Package to use** select the package that will be run.
-  * In **Branding library to use** select the library to be searched first to resolve components like images/logos, property sets, To Do parties, email templates, etc. If those items are not found in the branding library, it will look in the library where the current  document is defined, and then **ESF/Library/Template** last.
+  * In **Branding library to use** select the library to be searched first to resolve components like images/logos, property sets, To Do parties, email templates, etc. For parts that can be found in the document version itself, that part will always be used.  Next it will check in the brand library.  If those items are not found in the branding library, it will look in the library where the current document is defined, and if not found, it looks in the other libraries for other documents in the package (if any), and then **ESF/Library/Template** last.
   * In **Comments** enter any information you want to maintain about the transaction.
 
 The transaction template has standard List, View Details, Create Like, Update and Delete permissions under **Permissions to access this transaction template**.
