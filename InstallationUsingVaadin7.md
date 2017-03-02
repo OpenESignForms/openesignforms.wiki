@@ -18,6 +18,8 @@ These instructions are pretty high level right now, so we'll want to nail it dow
 
 _As of release 16.10.8, Java 8 or better is required._
 
+_*NOTE:* Reports suggest that only the Oracle Java VMs work reliably.  We suggest not using OpenJDK or IBM's Java as reports have not shown any successful deployments using it._
+
 We start by installing the latest version of [Java 8 SE](http://www.oracle.com/technetwork/java/javase/downloads/) available. It appears that these days you just need the JRE, but you may find the JDK useful if you need to generate keystores, monitor the JVM and the like. The version tested here was 8.0.25. 
 
 Because of the sophisticated encryption we use, you'll need the Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files installed in your `jre/lib/security` folder. Note that encryption entails issues with the U.S. government's misguided and impractical export rules. For Windows, be careful you may have 32-bit and 64-bit JREs installed and you'll want to update both as much depends on which Eclipse uses when it starts Tomcat, of if you run Tomcat directly yourself.  You can download these files from the Java download site (often at the bottom of the page).
