@@ -287,8 +287,8 @@ Come and see our list of How-To Videos on `YouTube` on our [YozonsHTV Channel](h
 
 # Contact Yozons
 
-Feel free to [contact Yozons](http://www.yozons.com/contact.jsp) for inquiries regarding [pricing or professional services](http://www.yozons.com/Open-eSignForms/pricing.jsp).
+Feel free to [contact Yozons](http://www.yozons.com/#contact) for inquiries regarding [pricing or professional services](http://www.yozons.com/#pricing).
 
 Please use our [Forum](https://groups.google.com/forum/#!forum/openesignformsdev) to view previous questions and answers or to ask your own question or even answer questions as you gain expertise. It takes a community to continually improve Open eSignForms, and we appreciate your help in making Open eSignForms the most useful electronic contracting platform available.
 
-Please follow us on [Twitter](https://twitter.com/#!/OpenESignForms) and help spread the word. We really do appreciate all of our users who help make things better with positive comments and feedback that help improve the technology.
+We really do appreciate all of our users who help make things better with positive comments and feedback that help improve the technology.
