@@ -12,12 +12,12 @@ These are just some quick notes on setting up **wkhtmltopdf** on our CentOS Linu
 
 # Details
 
-  * Download [wkhtmltopdf-0.12.4](http://wkhtmltopdf.org/downloads.html). Tested on CentOS 6.5 and CentOS 7. 
+  * Download [wkhtmltopdf-0.12.3](http://wkhtmltopdf.org/downloads.html). Tested on CentOS 6.5 and CentOS 7.  
 
   * Install using rpm (while logged in as 'root')
-    `rpm -ivh wkhtmltox-0.12.4_linux-centos6-amd64.rpm`
+    `rpm -ivh wkhtmltox-0.12.3_linux-centos6-amd64.rpm`
     or
-    `tar xvf wkhtmltox-0.12.4_linux-generic-amd64.tar.xz`  (and put in `~/bin` or `/usr/local/bin` or link to them)
+    `tar xvf wkhtmltox-0.12.3_linux-generic-amd64.tar.xz`  (and put in `~/bin` or `/usr/local/bin` or link to them)
 
   * Install dependencies via yum:
     `yum install fontconfig libXrender libXext xorg-x11-fonts-Type1 xorg-x11-fonts-75dpi freetype libpng zlib libjpeg-turbo openssl`
@@ -76,6 +76,6 @@ These are just some quick notes on setting up **wkhtmltopdf** on our CentOS Linu
 
 There is generally a Windows installer version for this program that can be used on Windows platforms. Our developers typically are on Windows, and so they make use of the Windows version if they need the PDF export capability.  
 
-We downloaded [wkhtmltopdf-0.12.4](http://wkhtmltopdf.org/downloads.html) and when run, it installed the tool in `C:\Program Files (x86)\wkhtmltopdf`
+We downloaded [wkhtmltopdf-0.12.3](http://wkhtmltopdf.org/downloads.html) and when run, it installed the tool in `C:\Program Files (x86)\wkhtmltopdf`
 
 For Tomcat+Java on Windows 7, we found we had to add that path to Windows PATH. For Windows 7, we did this by clicking on the Windows icon, Right-click on Computer->Properties, click on Advanced system settings, click on Environment Variables button, under System variables scroll and click on Path, click the Edit button, then append at the end: `;C:\Program Files (x86)\wkhtmltopdf\bin`
