@@ -75,6 +75,8 @@ A transaction is created as an instance of a given transaction template, which i
 
 A transaction starts off in the **In progress** state. It remains in this state as long as it is actively in use. Normally, it will enter the **Completed** state once all parties have processed all documents. It is also possible to **Cancel** a transaction so that its considered to be ended, but not successfully. Typically, a canceled transaction is done by a user who has decided that a given transaction is no longer valid, or if it fails to complete before a set auto-cancel date has arrived. Furthermore, a transaction may be **Suspended** if there's a reason to prevent further processing of the transaction, but you do not want to cancel it. You may later **Resume** a suspended transaction. While you may also **Re-activate** a canceled transaction, this is atypical as once a transaction is canceled, you usually mean for it to stay that way.
 
+Transactions that are active are either In Progress or Suspended.  They are inactive when Completed or Canceled.
+
 You can control the transaction status from the [Reports](UserGuide#Reports) or [General tran search](UserGuide#General_tran_search) functions.
 
 # Types of users: User, All Users, External Users
