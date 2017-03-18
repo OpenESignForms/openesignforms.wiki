@@ -61,6 +61,7 @@ Note that the transaction template must allow for "External users" to have "Star
 We call this "inline process" because the external user works on the document directly after clicking on the link.
 
 <a name="From_another_web_site_inline"/>
+
 ## From another web site or web-accessible application, inline process
 
 Like above, this processing allows you to start the transaction as a specific user of Open eSignForms rather than an external user. This is often done from other web portals and applications where the user is authenticated in that system, and now you want to tie that user together with the Open eSignForms user. The link may also be embedded in an IFRAME or FORM, with the FORM allowing you to post some initial data collected from your form or provided by your web site.
