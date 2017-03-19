@@ -62,6 +62,8 @@ We call this "inline process" because the external user works on the document di
 
 _Note: For embedding the Start URL via an IFRAME, if your process may require a login page (authenticated parties), you'll need to update the ESF/Library/Template's property ESF.LoginPageAllowEmbedded to be set to `true`.  Otherwise, the login pages will include HTTP Headers `X-Frame-Options: DENY` and `Content-Security-Policy: frame-ancestors 'none'` to tell browsers not to do it._
 
+_Note 2: For those who need embedded content and are using Tomcat's org.apache.catalina.filters.HttpHeaderSecurityFilter filter, you will also need to set the init param `antiClickJackingEnabled` to `false`._
+
 <a name="From_another_web_site_inline"/>
 
 ## From another web site or web-accessible application, inline process
