@@ -60,11 +60,13 @@ Note that the transaction template must allow for "External users" to have "Star
 
 We call this "inline process" because the external user works on the document directly after clicking on the link.
 
+_Note: For embedding the Start URL via an IFRAME, if your process may require a login page (authenticated parties), you'll need to update the ESF/Library/Template's property ESF.LoginPageAllowEmbedded to be set to `true`.  Otherwise, the login pages will include HTTP Headers `X-Frame-Options: DENY` and `Content-Security-Policy: frame-ancestors 'none'` to tell browsers not to do it._
+
 <a name="From_another_web_site_inline"/>
 
 ## From another web site or web-accessible application, inline process
 
-Like above, this processing allows you to start the transaction as a specific user of Open eSignForms rather than an external user. This is often done from other web portals and applications where the user is authenticated in that system, and now you want to tie that user together with the Open eSignForms user. The link may also be embedded in an IFRAME or FORM, with the FORM allowing you to post some initial data collected from your form or provided by your web site.
+Like above, this processing allows you to start the transaction as a specific user of Open eSignForms rather than an external user. This is often done from other web portals and applications where the user is authenticated in that system, and now you want to tie that user together with the Open eSignForms user. The link may also be embedded in an IFRAME (see Note above) or FORM, with the FORM allowing you to post some initial data collected from your form or provided by your web site.
 
 To do this, you must include the following two additional HTTPS POST params (we do not recommend you ever including username and passwords in the URL as those values will be recorded in web server logs as well as the user's browser cache):
 
