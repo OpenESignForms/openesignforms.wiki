@@ -54,6 +54,8 @@ We call this "inline process" because the external user works on the document di
 
 If you already have a web site, you can start a new transaction by embedding the transaction template's "Start URL" in your web site.  When external users click on your link, it will take them to your Open eSignForms site where they can complete and sign as necessary. The link may also be embedded in an IFRAME or FORM, with the FORM allowing you to post some initial data collected from your form or provided by your web site.
 
+When embedding the Start URL in a web page, add the HTML attribute `rel="nofollow,noindex"` to keep search engines that will discover your web page from starting transactions.  You will also likely want such a transaction (via the package's custom logic) to auto-cancel and delete itself if the first party does not complete at least the first document within a reasonable amount of time. This will get rid of transactions accidentally started, or started before they were truly ready, or those started by things like search engines.
+
 The external user will start the transaction and act as the first party defined for the package of document(s).
 
 Note that the transaction template must allow for "External users" to have "Start" permission on the transaction.
