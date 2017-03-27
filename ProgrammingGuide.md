@@ -73,6 +73,7 @@ Even Yozons found it hard to keep a large group of dedicated, talented software 
 _Programming is much easier if you have a Full HD or better monitor to give you adequate "screen real estate" to edit the document, fields, etc._
 
 <a name="Programming_overview"/>
+
 # Programming overview ![](http://open.esignforms.com/images/HowToGuidesWiki/programmingIcon.png)
 
 All programming is done by opening the Programming menu item, which includes links to the [Libraries](#Libraries), [Packages](#Packages), [Transaction Templates](ReportsAndTransactionSetup#Transaction_Templates) and [Report Templates](ReportsAndTransactionSetup#Report_Templates).
@@ -99,6 +100,7 @@ This is a rough overview of the steps of modifying a working document, such as t
   * Put yourself in **TEST: Like Production** mode, and test it again to ensure it's working as you want as this will create a test transaction using only production-level components.  If testing is good, then you are done and can just put yourself back in **PRODUCTION: Live** mode.  If there's an issue, you probably want to return to that document and click **Revert to Test** so it's not longer in production (and the prior version will be back in production until your fixes are done).
 
 <a name="Libraries"/>
+
 # Libraries ![](http://open.esignforms.com/images/HowToGuidesWiki/librariesIcon.png)
 
 When you click on **Programming->Libraries** from the menu, you will see a list of libraries that are available to you. 
@@ -129,6 +131,7 @@ Click the **[Export config](#Library_export_config)** button to download the con
 Click the **[Import config](#Library_import_config)** button to upload the configuration previously exported and then select which components to add to the library.
 
 <a name="Library_export_config"/>
+
 ## Library export config 
 
 Click on the **Export config** button in a library to select which components you'd like to export (download to your computer):
@@ -150,6 +153,7 @@ By default, no components are automatically selected for export.
 Once you have selected the items to include in the exported file, click on the **Download/export selected configuration** button to save the XML data file containing the specified configuration to your computer.
 
 <a name="Library_import_config"/>
+
 ## Library import config 
 
 Click on the **Import config** button in a library to select a previously exported file to upload:
@@ -171,6 +175,7 @@ Note that all components will automatically be at the Test level (nothing is imp
 Click the **Import selected objects into library** button once you are ready to import the configuration into your library.  
 
 <a name="Library_programming"/>
+
 # Library programming ![](http://open.esignforms.com/images/HowToGuidesWiki/programmingLibraryIcon.png)
 
 Click on one of the libraries listed when you open the **Programming->Libraries** arrow to access the contents of that library.
@@ -196,6 +201,7 @@ Click on one of the following to program that type of component:
   * **Tips** just displays the programming tips page that is displayed when you first open a library for programming.
 
 <a name="Documents"/>
+
 ## Documents ![](http://open.esignforms.com/images/HowToGuidesWiki/documentsIcon.png)
 
 Click on **Documents** to show all documents in the selected library.
@@ -244,6 +250,7 @@ If you have selected a Production version and there is no existing Test version,
 Click the **Test** button to view the document in the standalone document tester.
 
 <a name="Document_page_editor"/>
+
 ### Document page editor
 
 From the document version form, if you click on a page, the document page editor is displayed:
@@ -273,6 +280,7 @@ Click the **Test**  button to test the page in the document-only tester, which s
 Click the **Customize logic** button to add document-specific actions and data validations. It is very similar to the [customize logic configuration for a package](#Customize_logic) except that it only operates on the specified document and thus should generally only contain rules that are always true when using the document regardless of how it's packaged.
 
 <a name="CKEditor_tips"/>
+
 ### CKEditor tips 
 
 To use one of the editor's styles, highlight existing text to change, then click the **Styles** drop down and choose a new style.
@@ -318,6 +326,7 @@ Click the Source button, for advanced users, who want to see the HTML generated.
 Click the Show Blocks button to display the page in terms of blocks, indicating the type of tags used to create them.
 
 <a name="Fields_in_document"/>
+
 ### Fields
 
 On the right side is the **Fields** tab and list of fields:
@@ -389,6 +398,7 @@ Click the **Create new like** button to create a new field like this one. Note t
 Click the **Delete** button to delete the field. Note that you must also remove the associated `${ }` specification in the document because when you save the document page, all undefined fields will be re-created as a General type field.
 
 <a name="Parties_to_document"/>
+
 ### Parties to document
 
 On the right side is the *Parties* tab and list of parties who work on this document:
@@ -418,6 +428,7 @@ Click the **Create new like** button to create a new party like this one.
 Click the **Delete** button to delete the party. 
 
 <a name="Files_linked_in_document"/>
+
 ### Files linked in document
 
 On the right side is the **Files** tab and list of files linked to in this document:
@@ -446,6 +457,7 @@ Click the **Cancel** button to discard the changes made to the file.
 Click the **Delete** button to delete the file. 
 
 <a name="Images_in_document"/>
+
 ### Images in document
 
 On the right side is the **Images** tab and list of images that are used only in this document:
@@ -478,6 +490,7 @@ Click the **Cancel** button to discard the changes made to the image.
 Click the **Delete** button to delete the image. 
 
 <a name="Position_overlay_fields"/>
+
 ### Position overlay fields
 
 If you have specified that some fields overlay your image, you will then have to specify the position (left and top) and size (width and height) on the image where the field is to be placed.
@@ -503,6 +516,7 @@ Note that the width and height create a "box" where the field will be placed.  I
 Click **Ok** to save your change, **Cancel** to abandon the change, and **Close** to dismiss the field overlay positioning window.
 
 <a name="Microsoft_Paint_tip"/>
+
 #### Microsoft Paint tip
 
 There are lots of image processing tools that can help you with the positioning of overlay fields.  This is just a quick tip for the free/bundled Microsoft Paint program.
@@ -514,6 +528,7 @@ Using Paint's "Select" tool, draw a box on the image where a field should be pos
 Above, we have used the "Select" tool to draw an area in the "Signature of U.S. person" field. At the bottom of Paint, it shows the left position offset of 151 and the top offset of 748.  Next to it is the width of 380 and the height of 25.
 
 <a name="Drop_downs_in_document"/>
+
 ### Drop downs in document
 
 On the right side is the **Drop downs** tab and list of drop downs used only in this document:
@@ -540,6 +555,7 @@ Click the **Cancel** button to discard the changes made to the drop down.
 Click the **Delete** button to delete the drop down. 
 
 <a name="Document_page_editor_cheatsheet"/>
+
 ### Document page editor cheatsheet
 
 We recommend that when you want to build a new document, start from the top, lay out the first line, test, then lay out the second line, test, etc. This will make it easier to spot layout errors before too much is built.
@@ -641,6 +657,7 @@ To insert the value of a configured property, you may use this notation:
   * `${serial:SerialName}` is replaced by the next serial number defined with the name 'SerialName'. Numbers for test and production transactions are maintained separately. This generally should only be used to set another field value as it will return a new value every time it is referenced (i.e. not to be used directly in your document layout).
 
 <a name="Field_specifications"/>
+
 #### Field specifications
 
 Various configuration fields allow for the specification of field specifications, which are basically the same as the field accesses above, but can be a literal or combination of other fields.
@@ -676,6 +693,7 @@ For Decimal and Money and even Integer, use [DecimalFormat](http://docs.oracle.c
 For General, use regular expression [Pattern](http://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html) specifications
 
 <a name="Customize_logic_on_a_document"/>
+
 ### Customize logic on a document
 
 Customizing logic for a given document is very similar to customizing logic in a package except that it only applies to the document. It also operates on a restricted set of events and actions, though it can operate on page-level events which are not available to the package.
@@ -707,6 +725,7 @@ This is the best place to put document-specific extra data validations. Just sel
 See [conditional actions in a package](#Conditional_actions) for details on conditions which are the same for package-level and document-level custom logic.
 
 <a name="Package+disclosure_documents"/>
+
 ### Package+disclosure documents
 
 There is a special type of document that plays the role of a welcome message, the E-Sign Disclosure (required by law for consumers) and often contains the list of documents contained in the package for a given party. 
@@ -735,6 +754,7 @@ ${transaction:documents.todo}
 You are free to create your own documents with alternative welcome messages, E-Sign Disclosures and/or layout for this purpose. Just specify your package+disclosure document in the [Package configuration](#Packages).
 
 <a name="Advanced_programming_of_a_document"/>
+
 ### Advanced programming of a document
 
 Not everything can be done with point & click programming. Here are a few tips that can be used when CKEditor is in **Source** mode.
@@ -786,6 +806,7 @@ Also, this syntax is only supported on a single line. The starting '<%' and endi
 This is particularly useful for optional HTML to display in a document. The variable **esf** can be used in your document custom Java code to access the server-side state. The Java interface for this object is shown below:
 
 <a name="EsfDocumentPageInterface"/>
+
 ```
 public interface EsfDocumentPageInterface 
 {
@@ -1130,6 +1151,7 @@ Unlike the previous example, this sets TD styles so it works well in static PDF 
     </script>
 
 <a name="Button_message_sets"/>
+
 ## Button message sets ![](http://open.esignforms.com/images/HowToGuidesWiki/buttonMessageSetIcon.png)
 
 Button messages provides a way to customize the button labels, tooltips on the buttons, messages shown to the party about how to use the button as well as other common messages shown to parties when processing a document. Open eSignForms comes with a built-in default button messages in the **ESF/Library/Template** library called **ESF_DefaultButtonMessage**.
@@ -1216,6 +1238,7 @@ Under the **General messages shown to parties** section are the messages shown t
   * **Party has deleted the transaction** is shown if the party was able to delete the transaction and all related documents.
 
 <a name="Document_styles"/>
+
 ## Document styles ![](http://open.esignforms.com/images/HowToGuidesWiki/documentStylesIcon.png)
 
 Document styles provides basic control of the look of your documents. They specify CSS (Cascading Style Sheets) rules. By using a common set of styles, documents will have a consistent look. Open eSignForms comes with a built-in default style in the **ESF/Library/Template** library called **ESF_DefaultDocumentStyle**. It is a clean, modern look.
@@ -1251,6 +1274,7 @@ _Note: You can always specify the fonts for your text directly in the document p
 _Default CSS print style note: The default CSS file includes a brief print style: `div.newPage` will insert an actual page break; fonts are set to 90% of their screen size; and link tags (A HREF) with the "showURL" class will display the value of the link's URL since a printed link would otherwise lose that information._
 
 <a name="Drop_downs"/>
+
 ## Drop downs ![](http://open.esignforms.com/images/HowToGuidesWiki/dropDownsIcon.png)
 
 Click on **Drop downs** to show all drop downs (selection boxes) in the selected library.
@@ -1273,6 +1297,7 @@ Select an option by clicking a row so it is highlighted (such as clicking in the
 Drag a row to another location to rearrange the order that the drop down displays its options.
 
 <a name="Email_templates"/>
+
 ## Email templates ![](http://open.esignforms.com/images/HowToGuidesWiki/emailsIcon.png)
 
 Email templates are used to define any email that needs to be sent from the system. Like a document, they can have variable data substituted to customize them for individual parties.
@@ -1301,6 +1326,7 @@ ${LINK}
 ```
 
 <a name="Files"/>
+
 ## Files ![](http://open.esignforms.com/images/HowToGuidesWiki/filesIcon.png)
 
 Files are used to upload and save files (generally not images, though) linked to by your various documents. When a file is only needed for a particular document, you should consider defining the [Files linked in a document version](#Files_linked_in_document). But by defining the files in the library, they are available for other documents, and of course you can easily override them using a Branding Library should the file change depending on who is using the document.
@@ -1330,6 +1356,7 @@ Click the **Save** button to save the new file.
 _Tip: In a document, while you can reference a file using the `${file:FileName}` syntax, you will probably find it easier to use the editor's link button to insert a link to the file so it's visible in the editor._
 
 <a name="Images_and_Logos"/>
+
 ## Images and Logos ![](http://open.esignforms.com/images/HowToGuidesWiki/imagesLogosIcon.png)
 
 Images/Logos are used to upload and save images and logos used across your various documents. When an image or logo is only needed for a particular document, you should consider defining the [image inside the document version](#Images_in_document). But by defining the images in the library, they are available for other documents, and of course you can easily override them using a Branding Library should the image change depending on who is using the document.
@@ -1359,6 +1386,7 @@ Click the **Save** button to save the new image.
 _Tip: In a document, while you can reference an image using the `${image:imageName}` syntax, you will probably find it easier to use the editor's image button to insert the image so it's visible in the editor._
 
 <a name="Property_sets"/>
+
 ## Property sets ![](http://open.esignforms.com/images/HowToGuidesWiki/propertySetsIcon.png)
 
 Property sets are a bundle of related name-value pairs. This allows you to create more flexible and re-usable documents because certain key information, like company name, address, phone, contact email, etc. can be externalized with the values stored in property sets. Changes can then be made simply by updating the property set, and all documents that reference that property set will automatically begin using the new values without having to update each document.
@@ -1433,6 +1461,7 @@ ${property:Product_${productId}.Price} and ${property:Product_${productId}.Descr
 I hope this is a useful tip for those who need a simple lookup database that is based on some other value.  The trick is that property set names and property names are limited to our standard field naming convention, so it must start with a letter, be composed of letters, numbers and underscores and be no longer than 50 characters each.
 
 <a name="Serial_generators"/>
+
 ## Serial generators ![](http://open.esignforms.com/images/HowToGuidesWiki/serialGeneratorsIcon.png)
 
 Serial generators are used to create unique, serial numbers. They are often used to automatically assign customer numbers, purchase order numbers, etc. It manages two numbers, one for test transactions and the other for production transactions.  Like other items in the library, you can override a serial generator via the branding library defined for a transaction template.
@@ -1454,6 +1483,7 @@ On the right side, the version-specific field is:
 Serial number generators can be referenced in your documents using `${serial:serialName}` notation. The `serialName` is the name of the serial generator. Once a serial number is issued, it will not be issued again. To reduce gaps, we recommend you set your serial number field (such as a purchase order number) to a value like '#PENDING' and use a custom logic rule to set that field to the serial number when the order is submitted (or at the very least on review).
 
 <a name="Fields"/>
+
 ## Fields ![](http://open.esignforms.com/images/HowToGuidesWiki/fieldsIcon.png)
 
 Click on **Fields** to show all field templates in the selected library.
@@ -1465,6 +1495,7 @@ Most fields, of course, are [defined in the document](#Fields_in_document), whic
 The main purpose for a field template defined in a library is to create "standardized" field names and configuration. When creating documents, you can create fields based on those defined in the library so that their values take on the standard definition. Of course, any value can be overridden in the specific document's definition.
 
 <a name="Parties"/>
+
 ## Parties ![](http://open.esignforms.com/images/HowToGuidesWiki/partiesIcon.png)
 
 Click on **Parties** to show all party templates in the selected library.
@@ -1485,6 +1516,7 @@ To use To Do, do the following:
   3. In the Package, select the party listed in the package that needs access to the To Do. Then set its "To Do Party EsfName" to be the party created in step 2.
 
 <a name="Packages"/>
+
 # Packages ![](http://open.esignforms.com/images/HowToGuidesWiki/packageIcon.png)
 
 Packages allow you to bundle one or more documents so that they are processed as a group. Each party will be able to process one or more of the documents in the package. It is possible to have some parties only see a subset of documents.
@@ -1526,6 +1558,7 @@ Click the **[Import version...](#Package_import_configuration)** button to impor
 Note that after any change to the package, including any changes made in other screens related to the package, you will have to click the **Save** button keep those changes.
 
 <a name="Package_document_configuaration"/>
+
 ## Package document configuration
 
 Note that you can drag to re-order the documents, or drag it back to the **Choose documents** list of libraries to remove it.
@@ -1541,6 +1574,7 @@ Click **Ok** to remember the changes. Click **Cancel** to discard any changes.
 _Tip: To save your changes, remember to click the **Save** button for the package._
 
 <a name="Package_party_configuration"/>
+
 ## Package party configuration
 
 Note that you can drag a party to re-order the processing flow. If after you are done you have parties defined that do not reference any documents, you can remove them using the **Remove X unused package parties** button ![](http://open.esignforms.com/images/HowToGuidesWiki/removeUnusedPackagePartiesButton.png) that appears below the list of parties.
@@ -1568,6 +1602,7 @@ Click **Ok** to keep any changes, otherwise click **Cancel**.
 _Tip: To save your changes, remember to click the **Save** button for the package._
 
 <a name="Customize_logic"/>
+
 ## Customize logic
 
 It is often necessary to add additional processing logic to fine tune the process flow. You can set up special custom rules based on when in the process flow you want it, whether it's limited to a given set of documents or parties, and then add various actions you'd like to take place then.
@@ -1623,6 +1658,7 @@ Click **Delete** to delete the selected custom logic rule.
 _Tip: To save your changes, remember to click the **Save** button for the package._
 
 <a name="Conditional_actions"/>
+
 ### Conditional actions
 
 When you configure an action, you can specify a condition that will be checked before running your action. Conditions can be arbitrarily complex, but in practice few are.  
@@ -1657,6 +1693,7 @@ Right-click on **(Right-click to add conditions to AND)** to add new conditions 
   * Click [**Add Update API Event check**](#update-api-event-name-condition) to add a condition that checks if a specific Update API event has occurred. Generally, this is only used when the custom logic action is for a **Transaction updated by API** event.
 
 <a name="All_blank_condition"/>
+
 #### All blank condition
 
 After you have added or changed a condition, just click on the condition to configure it further. 
@@ -1685,6 +1722,7 @@ Like always, click **Ok** to save your changes. Click **Cancel** to abandon the 
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package. Once you do, when  you click on the **IF condition** button, your conditions will be updated._
 
 <a name="Any_blank_condition"/>
+
 #### Any blank condition
 
 Like the [All blank condition](#All_blank_condition), **Any blank** works the same way except that it is true if any of the fields you specify is blank. At least one blank field must be present to be true.
@@ -1692,6 +1730,7 @@ Like the [All blank condition](#All_blank_condition), **Any blank** works the sa
 If you negate this condition (NOT ANY BLANK), it passes if all of the fields specified have a value (ALL NON-BLANK).
 
 <a name="Some_but_not_all_blank_condition"/>
+
 #### Some but not all fields blank condition
 
 Like the [All blank condition](#All_blank_condition), **Some but not all blank** works the same way except that it is true if at least one field is blank and at least one field is non-blank (has a value). This condition only makes sense if at least two fields have been specified.
@@ -1762,6 +1801,7 @@ Like always, click **Ok** to save your changes. Click **Cancel** to abandon the 
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package. Once you do, when  you click on the **IF condition** button, your conditions will be updated._
 
 <a name="Set_field_value_action"/>
+
 ### Set field value action
 
 When you need to change (or clear) a value, use the **Set field value** action. Click the **Add field to set** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addFieldToSetButton.png) to add a new field to set. Or you can click on a previously created rule to update it.
@@ -1798,6 +1838,7 @@ Note that you can set multiple fields at the same time using this view.
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
 <a name="Calculate_field_value_action"/>
+
 ### Calculate field value action
 
 When you need to calculate a value (add, subtract, multiple or divide), use the **Calculate field value** action. Click the **Add field to calculate** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addFieldToCalculateButton.png) to add a new field to calculate. Or you can click on a previously created rule to update it.
@@ -1828,6 +1869,7 @@ Note that you can calculate multiple fields at the same time using this view. Al
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
 <a name="Calculate_date_action"/>
+
 ### Calculate date action
 
 When you need to calculate a date in the future or past, use the **Calculate date value** action. Click the **Add date to calculate** button to add a new date to calculate. Or you can click on a previously created rule to update it.
@@ -1857,6 +1899,7 @@ Note that you can calculate multiple date fields at the same time using this vie
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package or document._
 
 <a name="Calculate_date__interval_action"/>
+
 ### Calculate date interval action
 
 When you need to calculate the interval between two dates, such as calculating a person's age, use the **Calculate date interval value** action. Click the **Add date interval to calculate** button to add a new date interval to calculate. Or you can click on a previously created rule to update it.
@@ -1916,6 +1959,7 @@ Note that you can calculate multiple monthly payments at the same time using thi
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
 <a name="Send_email_action"/>
+
 ### Send email action
 
 When you need to send an email other than the party activation email (which is set in the [package party view](#Package_party_configuration)), use the **Send email** action. Click the **Add email to send** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addEmailToSendButton.png) to add a new email to send. Or you can click on a previously created rule to update it.
@@ -1941,6 +1985,7 @@ Note that you can send multiple emails at the same time using this view.
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
 <a name="HTTP_send_data_action"/>
+
 ### HTTP send data action
 
 When you need to send data to another system (integration of applications), use the **HTTP send data** action. Click the **Add HTTP Send** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addHTTPSendButton.png) to add a new set of data to send to a specific URL. Or you can click on a previously created rule to update it.
@@ -2036,6 +2081,7 @@ For the HTTP Send Action, use the **Add party LINKs...** button to add one or mo
 Click the **Add** button to add the selected parties' pick up LINKs to be sent out.  Click **Cancel** to not add any party links.
 
 <a name="Change_tran_party_status_action"/>
+
 ### Change tran/party status action
 
 When you need to cancel a transaction (now or in the future), skip a document, skip a party step in your workflow, or activate a party step ahead of its normal workflow sequence, use the **Change tran/party status** action. Click the **Add status change** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addStatusChangeButton.png) to add a new status change. Or you can click on a previously created rule to update it.
@@ -2159,6 +2205,7 @@ Note that you can do multiple status change actions using this view.
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
 <a name="Show_error_message_action"/>
+
 ### Show error/message action
 
 When you need to display a message or report a custom data validation error, the show error/message action can be used. For data validations, you should use this action in a rule that specifies the **Party review document** event. 
@@ -2230,6 +2277,7 @@ Note that you can do multiple charges at the same time using this view.
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
 <a name="Change_File_field_access_action"/>
+
 ### Change File field access action
 
 The default behavior for all parties who do not have access to upload files is to view/download all previously uploaded files. Just as all subsequent parties see all data fields, they are also required to view all attached files. This action can be used to change that behavior when it's not desired.
@@ -2252,6 +2300,7 @@ Note that you can set multiple parties and file upload fields to skip at the sam
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
 <a name="Set_cancel_timer_action"/>
+
 ### Set/cancel timer action
 
 When you need to set a timer to trigger a future action, or to cancel an existing named timer, or to cancel all timers, use the **Set/cancel timer** action.  Click the **Add timer action** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addTimerActionButton.png) to add a new timer action. Or you can click on a previously created action to update it.
@@ -2304,6 +2353,7 @@ Assume a checkbox named 'cb'. If checked, then a general field named 'other' is 
   8. Select the 'cb' and 'other' fields to highlight them to call attention to why the "required error" is being displayed.
 
 <a name="Map_report_fields"/>
+
 ## Map report fields
 
 By default, all fields in your documents are fully encrypted and can only be accessed by a given package party in a transaction. However, often you may want some fields to be available for [reports](UserGuide#Reports) or shown in the [To Do queue](UserGuide#To_Do). For these reasons, you can map fields from the package to report fields. 
@@ -2340,6 +2390,7 @@ Note, too, that you can update the report field mappings and reload transactions
 _Tip: To save your changes, remember to click the **Save** button for the package._
 
 <a name="Reload_transaction_report_fields"/>
+
 ### Reload transaction report fields
 
 To manually reload report fields for existing transactions using the current field mappings, click the **Reload tran report fields** button from the [package's map report fields](#Map_report_fields) window.
@@ -2363,6 +2414,7 @@ Click the **Reload report fields for matching transactions** button to begin the
 _Note that this process can take a long time based on the number of transactions that will match your selection criteria. (This process includes first finding all matching transactions, then loading each one, decrypting all of its data, parsing its XML structure, and then running the field mapping specifications.) Whenever possible, define all report field mappings before you start transactions, and if you do create new mappings later, attempt to limit the number of transactions that must be reloaded. You only need to reload them if you have reports or To Do transactions that otherwise show a blank field because the mapping was not in place when those transactions were last updated._
 
 <a name="Package_import_configuration"/>
+
 ## Package import configuration
 
 When you import a package configuration, all previous documents, parties, etc. are removed from the package and replaced by the imported configuration. 
