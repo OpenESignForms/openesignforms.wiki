@@ -26,6 +26,7 @@ Report fields are first mapped in Packages before they are added to reports.  Th
 Packages must be linked to transaction templates before they can be run by users and parties.
 
 <a name="Transaction_Templates"/>
+
 # Transaction Templates ![](http://open.esignforms.com/images/HowToGuidesWiki/tranTemplateIcon.png)
 
 Transaction templates are used to define a runnable package of documents.
@@ -63,6 +64,7 @@ It also has special permissions related to the transactions that are specified u
 On the lower left side are URLs that can be used to start a transaction of this type. The **Production URL** is the base URL used to start a transaction.  The **Test URL** adds the `ESFTEST=Yes` parameter. And the **Test like Production URL** adds the `ESFLIKEPRODUCTION=Yes` parameter to the Test URL.
 
 <a name="Report_Templates"/>
+
 # Report Templates ![](http://open.esignforms.com/images/HowToGuidesWiki/reportTemplateIcon.png)
 
 Report templates are used to define a custom report that lists data elements about and from within the package of document specified in a transaction template. You must first [map data elements in the package to report fields](ProgrammingGuide#Map_report_fields) to list them in a custom report.
@@ -102,6 +104,7 @@ It also has special permissions related to the reports that are specified under 
 Click on the **[Fields in report](#Fields_in_report)** button ![](http://open.esignforms.com/images/HowToGuidesWiki/fieldsInReportButton.png) to configure the report fields that will appear in the custom report.
 
 <a name="Fields_in_report"/>
+
 ## Fields in report
 
 Click the **Fields in report** button on the report template to set up the report fields to include in the custom report.
@@ -157,6 +160,7 @@ Click the **Delete** button to remove the selected report field.
 _Tip: To save your changes, you will want to click the **Ok** button on the list of fields window as well as click the **Save** button for the report template._
 
 <a name="Report_field_templates"/>
+
 ## Report field templates
 
 Click the **Report field templates** button on the list of fields for a report template, or from the package's **Map report fields** page to modify the report field template name that is otherwise created using the same name as the document field when it is mapped to a new report field.
