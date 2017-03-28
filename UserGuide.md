@@ -83,6 +83,7 @@ In **TEST: Development** mode, the header and footer backgrounds will change to 
 This is the mode suitable to the programmer or tester of new documents and process flows before they are put into production. 
 
 <a name="To_Do"/>
+
 # To Do ![](https://open.esignforms.com/images/HowToGuidesWiki/toDoIcon.png)
 
 Click on **To Do** from the main navigation bar to shows all active transactions that are queued for you to work on.
@@ -139,6 +140,7 @@ If the transaction name is an active link, it means you can run a PRODUCTION ver
 You can also add additional start links for testing purposes by adding the param `ESFTEST=Yes` to the the URL above: `/start/?ESFTEST=Yes`.  The listing above shows the added links to start the transaction in TEST or TEST LIKE PRODUCTION modes.
 
 <a name="csvupload"></a>
+
 ## CSV Upload to Mass Start Transactions ![](https://open.esignforms.com/images/HowToGuidesWiki/CSVUploadButton.png)
 
 There are times when you need to mass start transactions using initial data stored elsewhere.  When [API integration](ProgrammingGuide_Integration_API) will not work, if you can create a CSV file (comma separated value), you can use it to upload the initial data for starting any type of transaction.
@@ -171,6 +173,7 @@ It will then show you the header line and number of data rows found.  If all loo
 Please take care to ensure your CSV files are valid and tested to avoid creating a large number of "bad/invalid" transactions.
 
 <a name="Reports"/>
+
 # Reports ![](https://open.esignforms.com/images/HowToGuidesWiki/reportsIcon.png)
 
 To list reports you are allowed to run, click on the Reports menu item. Click on one listed to run that report.
@@ -230,6 +233,7 @@ Use a '`!`' prefix (only allowed as first character) to negate the match: '`!=`'
 Generally, you can hover your mouse over such a field for a tips reminder. If it doesn't show these options, it is limited to only a default 'contains' search.
 
 <a name="Report_transaction_details"/>
+
 ## Report transaction details 
 
 Below is a typical detail screen for a transaction:
@@ -465,6 +469,7 @@ The general transaction search feature is very similar to [Reports](#Reports), e
 This view provide basic control and monitoring of transactions that a user has List permission to view.
 
 <a name="General_tran_search"/>
+
 ## Tran searching and filtering
 
 Below is a typical search and filtering control for general transaction search. 
@@ -535,6 +540,7 @@ Type in the answer to your question. Note that it will be displayed, so do this 
 Assuming you gave the correct answer, you will then be prompted to set a new password as well as a new forgotten question and answer. The previous question will be auto-filled, but you can change it or keep it, and you will have to provide the answer again regardless. This is the standard page to [Set my password](#Set_my_password).
 
 <a name="Set_my_password"/>
+
 # Set my password
 
 To set your password, as well as the forgotten password question and answer, you will be presented with this page:
