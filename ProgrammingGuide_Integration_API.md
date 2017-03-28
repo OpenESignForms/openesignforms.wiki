@@ -22,6 +22,7 @@ _**Because of the conversion from Google Code to GitHub, there are likely cross-
 There are various ways to integrate other applications and web sites with Open eSignForms. They all assume the ability to access HTTPS links to the web site.
 
 <a name="start"></a>
+
 # Start a transaction
 
 Each transaction template shows the "Start URL" which is used to start a new transaction of its type.  There are two standard options you can include on the URL (or as HTTPS POST parameters):
@@ -84,6 +85,7 @@ Note that the transaction template must allow for a group that the user belongs 
 We call this "inline process" because the user works on the document directly after clicking on the link.
 
 <a name="remotestart"></a>
+
 ## From another web site or web-accessible application, email process (API)
 
 Unlike the process above, this is suitable for full-API integration where your other application will start a new transaction without any user interactions. This API uses web-standard HTTPS POST of name-value pairs and will receive a simple text response for easy parsing of success or failure. Generally, the first party is fully processed and then the second party is notified by email for external users (or perhaps via the To Do queue for an internal user) to process the transaction.
@@ -105,6 +107,7 @@ We call this "email process" because the next user will only gain access to the 
 _Note that no document snapshots will exist for the first party since the documents were not, in fact, presented in Review mode. Data snapshots still are done._
 
 <a name="update"></a>
+
 # Update API
 You can use the Update API to update an existing transaction by doing an HTTPS POST to the Update API URL (via the /U/ path, i.e. https://example.com/WEBAPP/U/). `WEBAPP` is the name of your deployment. For those who run their own systems, this may not be present if you are using the ROOT webapp. For most hosted customers, this will be the same name you use when you login.
 
@@ -123,11 +126,13 @@ The following params should be sent along to the Update API URL, along with the 
   * **name=value pairs** are used to send over field names and their new values.  You may include as many as you'd like to update.  The names should be field names, and the values must [URL Encoded](URL-Encoding-Name-Value-Params-for-HTTP-GET-POST).
 
 <a name="httpsenddata"></a>
+
 # Sending data back to your system
 
 Please view the custom logic setup for the [HTTP Send Data Action](ProgrammingGuide#HTTP_send_data_action) for details on sending back data to your system.  This allows you to do an HTTP(S) GET/POST of name-value pairs including fields defined in your documents.
 
 <a name="csv"></a>
+
 # Retrieve CSV data back to your system
 
 Assuming you have built a Report to list the fields you want to retrieve, you can run a CSV Report by using a special link/URL (HTTPS POST of name-value pairs is best) that will run that report and return the data in CSV format.
@@ -180,6 +185,7 @@ When possible, we recommend using an HTTPS POST instead of a simple URL/link lik
 _Note: The name and value of all params must be [URL encoded](URL-Encoding-Name-Value-Params-for-HTTP-GET-POST) as per the standard for HTTP._
 
 <a name="tranadmin"></a>
+
 # Transaction Administration API
 
 The following API is used to interact with existing transactions. You can use the Transaction Administration API to get status information about a transaction by doing an HTTPS POST to the Tran Admin API URL (via the /tranadmin/ path). The identified user must belong to a group specified in the "Use Tran Admin API" permission on the transaction template that matches the specified transaction id. 
@@ -273,6 +279,7 @@ On success, a `GetStatusResponse` is returned with the primary `Transaction` ele
 
 
 <a name="statusCodes"></a>
+
 #### Status and Codes
 
 Transaction status (code) values:
