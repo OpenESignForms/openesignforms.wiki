@@ -24,6 +24,7 @@ The system administrator is responsible for various system-wide settings, creati
 See the [User Guide](UserGuide) for common user activities, or the [Point & Click Programming Guide](ProgrammingGuide) for programming documents, packages, transactions and reports.
 
 <a name="Users_and_Groups_Overview"/>
+
 # Users and Groups Overview
 
 A key concept in Open eSignForms is that permissions are assigned to Groups, and Users are assigned to Groups. Therefore, a User has the sum of permissions for all groups he or she belongs in.
@@ -39,6 +40,7 @@ All deployments will have the **System/Administrator** group. It has access to a
 Watch our [How-To Video on YouTube: HTV Users, Groups and Permissions](http://www.youtube.com/watch?v=4Y7TnY8NMZ4&hd=1).
 
 <a name="Permissions_Overview"/>
+
 # Permissions Overview 
 
 All records (also known as objects) in the system generally have four common permissions associated with them:
@@ -55,6 +57,7 @@ The Group object itself is special in that it also has a similar set of List, Vi
 Watch our [How-To Video on YouTube: HTV Users, Groups and Permissions](http://www.youtube.com/watch?v=4Y7TnY8NMZ4&hd=1).
 
 <a name="Configuring_Permissions"/>
+
 ## Configuring Permissions
 
 If you have View Details and Update permission for a given record, you can change the groups who have permission to manipulate that record, too. For example, for a given Group record's **List** permission:
@@ -66,6 +69,7 @@ Select one or more groups from the left column (available groups you can choose 
 Of course, you will have to click the **Save** button after your have made your changes.
 
 <a name="Users"/>
+
 # Users ![](http://open.esignforms.com/images/HowToGuidesWiki/usersIcon.png)
 
 Click on **Access control->Users** to list and update user records.
@@ -146,6 +150,7 @@ Click the **Property sets....** button to create or override a property for a gi
 [Setup is the same as when done in a library.](ProgrammingGuide#Property_sets)
 
 <a name="Create_a_new_user_account"/>
+
 ## Create a new user account
 
 Click on **Access control->Users**:
@@ -180,6 +185,7 @@ If the user does not receive the email in after a normal amount of time, you can
 Watch our [How-To Video on YouTube: HTV Password Reset & Add New Users](http://www.youtube.com/watch?v=VnJGjbEwIfI&hd=1).
 
 <a name="Groups"/>
+
 # Groups ![](http://open.esignforms.com/images/HowToGuidesWiki/groupsIcon.png)
 
 Click on **Access control->Groups** to list and update group records.
@@ -248,6 +254,7 @@ Click on **Access control->Who's on now** to display all active user sessions:
   * If you have permission (give 'delete' permission as configured in the [UI UserSessionView](#UI_Views)), an **End Session** button will appear.  Click on it to force that user's session to end.
 
 <a name="UI_Views"/>
+
 # UI Views ![](http://open.esignforms.com/images/HowToGuidesWiki/uiViewsIcon.png)
 
 Click on **Access control->UI Views** to list all of the views (main pages/screens) that are accessible from the left side panel menu navigation.  "UI" stands for "user interface."
@@ -302,6 +309,7 @@ Permissions work the same here as for other permissions, but it doesn't affect t
 _Note that having the permission here does not mean the button will always appear, since for records that have their own permissions, the user will need it on the specific object as well. If you remove **Delete** permissions for the UI, for example, that button will not appear even if the user's group allows them to otherwise delete that record._
 
 <a name="Deployment_configuration"/>
+
 # Deployment configuration ![](http://open.esignforms.com/images/HowToGuidesWiki/deploymentPropertiesIcon.png)
 
 Under **System config->Deployment** you can view and modify certain deployment properties. Please do so with care. Click the **Edit** button to change values, but be certain you know what you are doing.
@@ -350,6 +358,7 @@ Under **System config->Deployment** you can view and modify certain deployment p
 _Remember to click **Save** after changing any values._
 
 <a name="Deployment_Statistics"/>
+
 # Deployment Statistics ![](http://open.esignforms.com/images/HowToGuidesWiki/deploymentStatsIcon.png)
 
 Under **System config->Stats** you can view statistics related to your system activity and versions.
@@ -384,6 +393,7 @@ Under the **Database** column:
   * **Backups/logs size** this is the additional space used to store database backups and application log files.
 
 <a name="System_logs"/>
+
 # System logs ![](http://open.esignforms.com/images/HowToGuidesWiki/systemLogsIcon.png)
 
 Under **System config->System logs**, you can view activities that take place on the system that are logged. This allows for trouble shooting as well as assigning blame (yes, we know _you_ did it)! See the [Deployment configuration](#Deployment_configuration) for how long these log records are kept.
@@ -399,6 +409,7 @@ Record types:
   * **Config** records show when any user makes a configuration change to documents, packages, transactions, reports, etc.
 
 <a name="Template_library"/>
+
 # Template library
 
 Under **Programming->Libraries->ESF/Library/Template** are the system configurations for you deployment. We will discuss a few of the key elements that you may want to tweak for you deployment.
@@ -450,6 +461,7 @@ The **LoginWelcomeHeader** sets the main welcome message that appears on the log
 The **SendEmailFrom** contains the default FROM email address to be used when sending out emails from this deployment.
 
 <a name="XML_Digital_Signatures"/>
+
 # XML Digital Signatures
 
 Open eSignForms uses industry standard XML Digital Signatures to create reliable records of every step of a transaction. Our digital signatures use the most powerful digital signatures on the marketplace today with 4096-bit RSA keys over SHA-512 hashes.
@@ -483,6 +495,7 @@ The web page lists the deployment id, KeyName and the XML Digital Signature styl
 Furthermore, the self-sign X.509 Certificate, including the Subject Distinguished Name (DN) is shown to prove your deployment credentials. This is mostly used for PDF digital signature validations.
 
 <a name="Download_transaction_archives"/>
+
 # Download transaction archives
 
 ## Export transactions for long-term storage
