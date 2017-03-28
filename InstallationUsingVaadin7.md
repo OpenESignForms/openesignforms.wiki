@@ -342,6 +342,7 @@ Unfortunately, while we manage to resolve this suitable for a developer's person
 In general, we find we need to give "Full control" permission to seemingly too many group/user names using the Security tab on the folder's properties.  We seem to need to use the Advanced button, giving permissions to "This folder, subfolders and files" (sometimes with "Include inheritable permissions from this object's parent" and "Replace all child object permissions with inheritable permissions from this object" checked.  It generally seems to take 2-3 restarts with permission settings for us to get it working. Ugh!
 
 <a name="SMTP_and_IMAP"/>
+
 ## SMTP and IMAP
 
 Under the System config->Deployment link in the application, you must configure the SMTP Return Path hostname, SMTP server and IMAP server to use. These are Internet standard services external to Open eSignForms, but must be available. Open eSignForms sends out notifications and invitation emails using a scheme that will associate bounces and replies to the original email sent. 
@@ -376,6 +377,7 @@ We also like LibreOffice or OpenOffice to replace any need for Microsoft Office.
 For Windows, we use WinSCP and Putty for SSH/SCP access to our Linux servers.
 
 <a name="General_Linux_X64_server_setup_information"/>
+
 # Linux setup
 
 For Linux deployment servers, we use a layout like this in the home directory for the application. For scripts and such, you may want to run `dos2unix` on them. 
