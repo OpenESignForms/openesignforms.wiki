@@ -169,6 +169,7 @@ The application has various horizontal and vertical bars that allow for fields t
 Popup windows can be moved by clicking on the title bar and dragging it.  Popup windows also can be resized using the handle displayed in the lower right corner.
 
 <a name="EsfNames_and_PathNames"/>
+
 ## `EsfNames and PathNames` 
 **EsfName** and the related **PathName** are used throughout to name objects in Open eSignForms. An EsfName is 1-50 upper and lowercase letters, starting with a letter, having no spaces, but allowing an underbar. The names must be unique for each object type, and names are not case sensitive, so ESFNAME and EsfName and esfname would be considered duplicates. Examples of valid EsfNames are: ExampleName, example_name and Example_1.  
 
