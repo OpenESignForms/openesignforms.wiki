@@ -277,7 +277,7 @@ Click the **Close** button to close the page editor.
 
 Click the **Test**  button to test the page in the document-only tester, which shows you your document as it will appear for any of the defined parties.
 
-Click the **Customize logic** button to add document-specific actions and data validations. It is very similar to the [customize logic configuration for a package](#Customize_logic) except that it only operates on the specified document and thus should generally only contain rules that are always true when using the document regardless of how it's packaged.
+Click the **Customize logic** button to add document-specific actions and data validations. It is very similar to the [customize logic configuration for a package](#Customize_logic) except that it only operates on the specified document and thus should generally only contain rules that are always true when using the document regardless of how it's packaged.  For events that are specified both in the document and a package containing the document, the package's custom logic will run first.
 
 <a name="CKEditor_tips"/>
 
@@ -696,7 +696,7 @@ For General, use regular expression [Pattern](http://docs.oracle.com/javase/8/do
 
 ### Customize logic on a document
 
-Customizing logic for a given document is very similar to customizing logic in a package except that it only applies to the document. It also operates on a restricted set of events and actions, though it can operate on page-level events which are not available to the package.
+Customizing logic for a given document is very similar to customizing logic in a package except that it only applies to the document. It also operates on a restricted set of events and actions, though it can operate on page-level events which are not available to the package.  For events that are specified both in the document and a package containing the document, the package's custom logic will run first.
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/documentPageEditorCustomLogic.png)
 
@@ -1605,7 +1605,7 @@ _Tip: To save your changes, remember to click the **Save** button for the packag
 
 ## Customize logic
 
-It is often necessary to add additional processing logic to fine tune the process flow. You can set up special custom rules based on when in the process flow you want it, whether it's limited to a given set of documents or parties, and then add various actions you'd like to take place then.
+It is often necessary to add additional processing logic to fine tune the process flow. You can set up special custom rules based on when in the process flow you want it, whether it's limited to a given set of documents or parties, and then add various actions you'd like to take place then. For events that are specified both in a document and the package containing the document, the package's custom logic will run first.
 
 Click on the **Customize logic** button on the package version to configure additional logic.
 
