@@ -597,10 +597,10 @@ To insert the value of a configured property, you may use this notation:
   * `${document:version}` is replaced by the document's version number.
   * `${document:version.id}` is replaced by the document version's unique id.
   * `${document:page.esfname}` is replaced by the document version page's name.
-  * `${document:page.id}` is replaced by the document version page's unique id.
-  * `${document:page.number}` is replaced by the document versions page's number.
-  * `${document:party.esfname}` is replaced by the party's name.
-  * `${document:party.displayname}` is replaced by the party's display name.
+  * `${document:page.id}` is replaced by the document version page's unique id. (Only valid when used in a document, not in a field spec.)
+  * `${document:page.number}` is replaced by the document versions page's number. (Only valid when used in a document, not in a field spec.)
+  * `${document:party.esfname}` is replaced by the package party's name. (Only valid when used in a document, not in a field spec.)
+  * `${document:party.displayname}` is replaced by the package party's display name. (Only valid when used in a document, not in a field spec.)
   * `${document:package.pathname}` is replaced by the package's path name.
   * `${document:package.version}` is replaced by the package's version number.
   * `${document:package.id}` is replaced by the package's unique id.
