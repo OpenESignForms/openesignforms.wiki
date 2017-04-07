@@ -696,7 +696,7 @@ For General, use regular expression [Pattern](http://docs.oracle.com/javase/8/do
 
 ### Customize logic on a document
 
-Customizing logic for a given document is very similar to customizing logic in a package except that it only applies to the document. It also operates on a restricted set of events and actions, though it can operate on page-level events which are not available to the package.  By default, custom logic rules in the document run before custom logic rules in the package. Update the package rule if you need it to run before the document rules.
+Customizing logic for a given document is very similar to customizing logic in a package except that it only applies to the document. It also operates on a restricted set of events and actions, though it can operate on page-level events which are not available to the package.  By default, custom logic rules in the document run before [custom logic rules in the package](#Customize_logic). Update the package rule if you need it to run before the document rules.
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/documentPageEditorCustomLogic.png)
 
@@ -1634,6 +1634,7 @@ Click on the **Create new custom logic** button ![](http://open.esignforms.com/i
   * In **Limit only to parties (optional)** check any parties if the actions should only fire when the selected event(s) occur, but also only when the specified party is processing the transaction. If you do no select any, then it will not matter which party is involved.
   * In **Actions** you can drag to re-order existing actions or click the **Delete** button to remove it.
   * Click the **Add action** button to add the actions you'd like to occur when the specified event arises, possibly limited based on the documents and parties selected.  
+    * ![](http://open.esignforms.com/images/HowToGuidesWiki/packageAddActionButton.png)
     * Choose [**Set field value action**](#set-field-value-action) to change any field values in your documents. 
     * Choose [**Calculate field value**](#calculate-field-value-action) to calculate a value (add, subtract, multiply, divide). 
     * Choose [**Calculate date value**](#calculate-date-action) to calculate a date by adding a positive (future) or negative (past) number of days, weeks, months or years. 
@@ -1645,10 +1646,8 @@ Click on the **Create new custom logic** button ![](http://open.esignforms.com/i
     * Choose [**Show error/message**](#show-errormessage-action) to display a message or report an error to the user (mostly used during the **Party review document** and **Party completed page** events).
     * Choose [**PayPal direct charge**](#pay-pal-direct-charge-action) to specify credit card fields in your document that will be submitted to the PayPal NVP API for a credit card sale.
     * Choose [**Change File field access**](#change-file-field-access-action) to block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing. 
-    * Choose [**Set/cancel timer**](#setcancel-timer-action) to [set a new timer](#set-timer-action) that will fire a **Timer expired** event in the future, or to [cancel a previously set timer](#cancel-timer-action). You may also [cancel all timers](#cancel-all-timers-action).
+    * Choose [**Set/cancel timer**](#setcancel-timer-action) to [set a new timer](#set-timer-action) that will fire a **Timer expired** event in the future, or to [cancel a previously set timer](#cancel-timer-action). You may also [cancel all timers](#cancel-all-timers-action).  
   * Check **Run before document rules** to make this rule run before the same event triggers document custom logic. This may be necessary for document rules that operate on field values that you wish to prefill from another document first. By default, package custom logic rules run after the document's rules.
-
-![](http://open.esignforms.com/images/HowToGuidesWiki/packageAddActionButton.png)
 
 Click **Ok** to keep any changes, otherwise click **Cancel**.
 
