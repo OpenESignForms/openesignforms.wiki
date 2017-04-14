@@ -1804,7 +1804,7 @@ _Tip: To save your changes, you will want to click the **Ok** button on the cust
 
 ### Set field value action
 
-When you need to change (or clear) a value, use the **Set field value** action. Click the **Add field to set** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addFieldToSetButton.png) to add a new field to set. Or you can click on a previously created rule to update it.  To set a Date field from a DateTime field, use a [CALCULATE DATE](#Calculate_date_action) Action with an offset of 0 days instead of this SET FIELD VALUE Action.
+When you need to change (or clear) a value, use the **Set field value** action. Click the **Add field to set** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addFieldToSetButton.png) to add a new field to set. Or you can click on a previously created rule to update it.  To set a Date field from a DateTime field, use a [Calculate Date](#Calculate_date_action) Action with an offset of 0 days instead of this SET FIELD VALUE Action.
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/setFieldValueAction.png)
 
