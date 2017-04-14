@@ -1804,7 +1804,7 @@ _Tip: To save your changes, you will want to click the **Ok** button on the cust
 
 ### Set field value action
 
-When you need to change (or clear) a value, use the **Set field value** action. Click the **Add field to set** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addFieldToSetButton.png) to add a new field to set. Or you can click on a previously created rule to update it.
+When you need to change (or clear) a value, use the **Set field value** action. Click the **Add field to set** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addFieldToSetButton.png) to add a new field to set. Or you can click on a previously created rule to update it.  To set a Date field from a DateTime field, use a [CALCULATE DATE](#Calculate_date_action) Action with an offset of 0 days instead of this SET FIELD VALUE Action.
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/setFieldValueAction.png)
 
@@ -1874,7 +1874,7 @@ _Tip: To save your changes, you will want to click the **Ok** button on the cust
 
 When you need to calculate a date in the future or past, use the **Calculate date value** action. Click the **Add date to calculate** button to add a new date to calculate. Or you can click on a previously created rule to update it.
 
-This is only available for Date and Date+Time fields.
+This is only available for Date and Date+Time fields.  To set a Date field from a DateTime field, this is your only option, typically using an interval of 0 days, as a [Set Field Value](#Set_field_value_action) action cannot reliably parse the varying DateTime strings into a Date.
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/calculateDateAction.png)
 
