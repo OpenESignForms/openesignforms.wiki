@@ -228,7 +228,7 @@ Use a '`=`' prefix for exact email match. Searching for `=cat` would match `cat`
 
 Use a '`^`' prefix for a starts with match. Searching for `^cat` would match `cat` and `catamaran`, but not `scatter` or `fatcat`.
 
-Use a '`!`' prefix (only allowed as first character) to negate the match: '`!=`' means "not an exact match", just '`!cat`' means "not contains 'cat', and '`!^`' means "not starts with".
+Use a '`!`' prefix (only allowed as first character) to negate the match: '`!=`' means "not an exact match", just '`!cat`' means "not contains 'cat', and '`!^`' means "not starts with".  If it's just '`!=`' it will match only non-blank values.
 
 Generally, you can hover your mouse over such a field for a tips reminder. If it doesn't show these options, it is limited to only a default 'contains' search.
 
