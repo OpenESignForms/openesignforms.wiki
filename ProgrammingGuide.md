@@ -259,7 +259,7 @@ From the document version form, if you click on a page, the document page editor
 
 We use the [CKEditor](http://docs.ckeditor.com/) component for WYSIWYG document layout, which is shown on the left side.  The right side contains the list of Fields, Parties and Images defined within the document page.
 
-_We recommend that you layout only line-by-line, and run the **Test** button to see how it renders frequently when you are learning the system. This will help you understand just what is happening and make it easier to detect problems as you add the next line._
+_We recommend that you layout only line-by-line, and run the **Test** button to see how it renders frequently when you are learning the system. This will help you understand just what is happening and make it easier to detect problems as you add the next line. Also, when renaming fields, we recommend you only rename a single field between clicks of the **Save** button._
 
 On the left side editor:
   * The **Page [EsfName](HowToGuides#EsfNames_and_PathNames)** is the unique page name in this document.
@@ -271,7 +271,7 @@ On the left side editor:
 
 See below for [CKEditor tips](#CKEditor_tips).
 
-Click the **Save** button to save changes to the page, fields, parties or images. You can also use CTRL-S in the editor to save.
+Click the **Save** button to save changes to the page, fields, parties or images. You can also use CTRL-S in the editor to save.  We recommend clicking **Save** after any renamed field template to avoid issues with renaming a field to an existing field name that will result in an error and require that you discard the document changes and start over.
 
 Click the **Close** button to close the page editor.
 
