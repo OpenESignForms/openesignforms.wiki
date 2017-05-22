@@ -310,7 +310,7 @@ Click the arrows to undo or redo changes.
 
 Click the numbered/ordered list or unordered list to make the highlighted text into a list.
 
-Click the Outdent or Indent buttons to decrease or increase the paragraph indentation, and use the DIV button to add a <div> tag.
+Click the Outdent or Indent buttons to decrease or increase the paragraph indentation, and use the DIV button to add a `<div>` tag.
 
 Click the Table icon to add a table. This is a common tool for dealing with column data in your forms. If you drag the size of the table or its columns, the sizes will be fixed as you specify it in the editor.  But you can also set their sizes to percentage widths and the layout will expand and contract with the browser size.
 
