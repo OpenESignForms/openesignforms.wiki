@@ -273,6 +273,9 @@ See below for [CKEditor tips](#CKEditor_tips).
 
 Click the **Save** button to save changes to the page, fields, parties or images. You can also use CTRL-S in the editor to save.  We recommend clicking **Save** after any renamed field template to avoid issues with renaming a field to an existing field name that will result in an error and require that you discard the document changes and start over.
 
+_**Note that when in SOURCE mode,** the CKEditor does not inform the server of changes to the contents. Therefore, you must
+either click **Save** twice, or click outside of the editor (so the editor loses focus) and then click **Save**.  Alternatively, you can return to WYSIWYG mode and then click **Save**._
+
 Click the **Close** button to close the page editor.
 
 Click the **Test**  button to test the page in the document-only tester, which shows you your document as it will appear for any of the defined parties.
@@ -321,7 +324,8 @@ Click the Image button to insert an image defined in the document, the document'
 
 Click the Link button to make a hyperlink. Click on the Browse button to make a link to a file you have uploaded in the document's library. Click the Unlink button to remove a hyperlink from selected text.
 
-Click the Source button, for advanced users, who want to see the HTML generated. You may enter HTML directly in this mode and then click it again to return to the WYSIWYG mode. In Source mode, you can also add javascript or style sections as necessary.
+Click the Source button, for advanced users, who want to see the HTML generated. You may enter HTML directly in this mode and then click it again to return to the WYSIWYG mode. In Source mode, you can also add javascript or style sections as necessary.  When in SOURCE mode, the CKEditor does not inform the server of changes to the contents. Therefore, you must
+either click **Save** twice, or click outside of the editor (so the editor loses focus) and then click **Save**.  Alternatively, you can return to WYSIWYG mode and then click **Save**.
 
 Click the Show Blocks button to display the page in terms of blocks, indicating the type of tags used to create them.
 
