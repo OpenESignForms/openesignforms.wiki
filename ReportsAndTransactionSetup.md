@@ -97,6 +97,7 @@ It also has special permissions related to the reports that are specified under 
   * **See Production Transactions as well as Test** specifies who can also see production transactions. By default, only Test transactions can be seen.
   * **Override any search field filters** specifies who can override (change as desired) any of search field filters that have been specified.  This is designed for managers or administrators who need to use a report without a search filter limitation that's otherwise set for those who can run the report. 
   * **Download report data in Excel or CSV format** specifies who can download report data in Excel or CSV formats. 
+  * **View transaction activity log** specifies who can see transaction activity logs for a transaction. 
   * **View transaction email log** specifies who can see email details about a transaction. 
   * **View/download document snapshots** specifies who can see and download document snapshots.
   * **View/download data and uploaded files** specifies who can see and download data snapshots, which includes the data values stored in documents as well as files uploaded to a given field.
