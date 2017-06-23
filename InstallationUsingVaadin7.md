@@ -620,6 +620,79 @@ su: PAM unable to dlopen(/lib64/security/pam_fprintd.so): /lib64/security/pam_fp
 You may want to run the command to suppress them: 
 `authconfig --disablefingerprint --update`
 
+# CentOS 7 Differences
+
+These are just some tech notes for using CentOS 7 over CentOS 6.  We have much less experience on CentOS 7, but we know it works fine.
+
+To permanently set the hostname, use `/etc/hostname` instead of `/etc/sysconfig/network`.
+
+Most 'service' commands, like '`service iptables restart`', now use `systemctl`:
+```
+systemctl start ntpd
+systemctl stop ntpd
+systemctl status ntpd
+systemctl restart ntpd
+```
+
+To make a system service permanent, instead of `chkconfig`, use:
+```
+systemctl enable ntpd
+systemctl disable ntpd
+systemctl is-enabled ntpd  (check if so)
+```
+
+To list all services, use: `systemctl list-unit-files`
+
+----
+
+There's a conflict between iptables and firewalld.  To use iptables and not firewalld, use:
+
+```
+systemctl stop firewalld
+systemctl mask firewalld
+```
+
+There's a similar conflict between ntpd and chronyd. To use ntpd and not chronyd, use:
+
+```
+systemctl stop chronyd
+systemctl mask chronyd
+```
+
+----------
+
+Fonts configs moved locations from `/etc/fonts/conf.avail` to `/usr/share/fontconfig/conf.avail`
+
+and to install them create the softlink (ln -s) from the above conf.avail in `/etc/fonts/conf.d`
+
+----------------
+
+Timezone setting:
+```
+timedatectl set-timezone America/Chicago
+hwclock --systohc
+```
+
+No longer ifup/ifdown for network interface:
+```
+nmcli c up ifname $interface
+```
+
+List all network interfaces:
+```
+ip addr
+```
+
+List all IPv4:
+```
+ip -f inet addr
+```
+
+List all IPv6
+```
+ip -f inet6 addr
+```
+
 # Upgrading to new releases
 
 In general, all new release need the following pattern of updates from the release code to the corresponding deployment location.
