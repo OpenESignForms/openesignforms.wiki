@@ -40,7 +40,7 @@ Of course, those on Linux/Unix don't need to worry about this.
 
 Install the 'scripts' files in the cywgin/Linux-user account's 'bin' folder. You can also use a 'scripts' folder, but then be sure to add the scripts folder to your PATH. 
 
-For Windows, you'll need the .cygwin variants (we delete the file without the extension and then rename the .cygwin variants by removing that extension).  All cygwin files typically need to a `dos2unix *` done on them so they'll run correctly. (See below for Cywin details.)  Note that script files `bashrc` and `profile` should be in the home directory, not 'bin'. You can then update `.bash_profile` to include `. ~/profile` and `.bashrc` to include `. ~/bashrc`.
+For Windows, you'll need the .cygwin variants (we delete the file without the extension and then rename the .cygwin variants by removing that extension).  All cygwin files typically need to a `dos2unix *` done on them so they'll run correctly. (See below for Cywin details.)  Note that script files `bashrc` and `profile` should be in the home directory, not 'bin'. You can then update `.bash_profile` to include `. ~/profile` and `.bashrc` to include `. ~/bashrc` (or just put both dot commands in your `.bash_profile` like we do.
 
 If you find that scripts won't run on Linux or via Cygwin's shell, you may need to do a `dos2unix *` on the text files and scripts to ensure they are in encoded correctly. You may also want to do a `chmod +x ~/bin/*` if the scripts don't seem to have execute permission.
 
@@ -389,7 +389,13 @@ For Linux deployment servers, we use a layout like this in the home directory fo
   * `~/postgresql` contains the location where PostgreSQL is installed. It has folders like `bin`, `data92` (where the main db is stored, but each web app's tablespace puts those databases in the `deployments` folder), `ddl`, `logs`, `pg92` (where PostgreSQL installs to) and `postgresql-9.2.4` (were we unzipped PostgreSQL and compiled it).
   * `~/tomcat` where we unzipped Tomcat into a folder like apache-tomcat-8.0.15, and then we create a softlink from that version to `tomcat8.0` which is referenced in the `profile` script. (i.e. `ln -s apache-tomcat-8.0.15 tomcat8.0`)
   * `~/wkhtmltox-0.12.4` which contains the code to [wkhtmltopdf generate PDFs from HTML]. We then create a softlink of the executable to our `bin` with something like `ln -s ../wkhtmltox-0.12.4/bin/wkhtmltopdf wkhtmltopdf` (command run from the `bin` directory).
-  * After you update your profile and the rest, be sure to include `. profile` in your `.bash_profile` and `. bashrc` in your `.bash_rc` file, and if not already done, ensure that your '~/bin' is in your PATH.
+  * After you update your profile and the rest, be sure to include `. profile` in your `.bash_profile` and `. bashrc` in your `.bash_rc` file (or put both dot commands in your .bash_profile like we generally do), and if not already done, ensure that your '~/bin' is in your PATH, so `.bash_profile` looks something like:
+    ```
+    PATH=$PATH:$HOME/bin
+    export PATH
+    . ~/profile
+    . ~/bashrc
+    ```
 
 ## Mapping code from the Eclipse project to Linux paths 
 
