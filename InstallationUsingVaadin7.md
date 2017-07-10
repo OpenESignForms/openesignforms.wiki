@@ -382,13 +382,14 @@ For Windows, we use WinSCP and Putty for SSH/SCP access to our Linux servers.
 
 For Linux deployment servers, we use a layout like this in the home directory for the application. For scripts and such, you may want to run `dos2unix` on them. 
 
-  * `~/bashrc` and `profile` are here; tweak as necessary for your setup.
-  * `~/bin` contains our shell scripts
+  * `~/bashrc` and `profile` are here; tweak as necessary for your setup.  
+  * `~/bin` contains our shell scripts.  Add wherever you install these to your `.bash_profile` PATH.
   * `~/deployments` contains the `template` folder hierarchy and is used to store the PostgreSQL database per web app deployment (via PostgreSQL's tablespace directive).
   * `~/java` is where we install our Java 8 Runtime Environment, and we create a softlink of that to 'jdk1.8' which is referenced in the `profile`. This allows updates to Java by changing where the softlink points. (i.e. `ln -s jdk1.8.0_91 jdk1.8`)
   * `~/postgresql` contains the location where PostgreSQL is installed. It has folders like `bin`, `data92` (where the main db is stored, but each web app's tablespace puts those databases in the `deployments` folder), `ddl`, `logs`, `pg92` (where PostgreSQL installs to) and `postgresql-9.2.4` (were we unzipped PostgreSQL and compiled it).
   * `~/tomcat` where we unzipped Tomcat into a folder like apache-tomcat-8.0.15, and then we create a softlink from that version to `tomcat8.0` which is referenced in the `profile` script. (i.e. `ln -s apache-tomcat-8.0.15 tomcat8.0`)
-  * `~/wkhtmltox-0.12.3` which contains the code to [wkhtmltopdf generate PDFs from HTML]. We then create a softlink of the executable to our `bin` with something like `ln -s ../wkhtmltox-0.12.3/bin/wkhtmltopdf wkhtmltopdf` (command run from the `bin` directory).
+  * `~/wkhtmltox-0.12.4` which contains the code to [wkhtmltopdf generate PDFs from HTML]. We then create a softlink of the executable to our `bin` with something like `ln -s ../wkhtmltox-0.12.4/bin/wkhtmltopdf wkhtmltopdf` (command run from the `bin` directory).
+  * After you update your profile and the rest, be sure to include `. profile` in your `.bash_profile` and `. bashrc` in your `.bash_rc` file, and if not already done, ensure that your '~/bin' is in your PATH.
 
 ## Mapping code from the Eclipse project to Linux paths 
 
