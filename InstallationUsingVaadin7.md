@@ -193,14 +193,14 @@ In Linux, often the IP address 127.0.0.1 is mapped to `localhost.localdomain` as
 
 ## Database using PostgreSQL
 
-Install PostgreSQL 9 per its usual mechanisms. The version tested here was 9.2.4.
+Install PostgreSQL 9 per its usual mechanisms. The version tested here was 9.6.3.
 
-It's just a convention, but we use the DB user 'esignforms' for our admin account, and each 'deployment' (a customer system that has its own webapp and database on the server) uses a 5 character unique name that is used as that application's DB user.  The name is also the base name in the deployment folder for its database tables, log files, etc.
+It's just a convention, but we use the DB role 'esignforms' for our admin account, and each 'deployment' (a customer system that has its own webapp and database on the server) uses a 5 character unique name that is used as that application's DB role/user.  The name is also the base name in the deployment folder for its database tables, log files, etc.
 
-For Windows, the installer defaults to the user 'postgres' so you can add our DB user with commands like (for production, use good passwords, of course):
+For Windows, the installer defaults to the role 'postgres' so you can add our DB role with commands like (for production, use good passwords, of course):
 ```
 psql -U postgres
-CREATE USER esignforms WITH PASSWORD 'esignforms' SUPERUSER;
+CREATE ROLE esignforms WITH PASSWORD 'esignforms' SUPERUSER LOGIN;
 ```
 
 Create the deployment folder in the home directory (/home/esignforms/deployments) or C:\deployments.  On Windows, you will want to give all users full permissions to the C:\deployments folder and subfolders when testing. We are not sure the about the exact user permissions needed, but generally you want to access those files from Windows Explorer, your cygwin user, and the PostgreSQL user.
@@ -219,8 +219,8 @@ If you have a previous install and need to wipe it out first, use:
 
 To create a DB, use (if you deploy your webapp in ROOT, use ROOT as the WEBAPPNAME to rundbsetup):
   ./create_db
-  Please enter the LOWERCASE name for the OpenESF database and user: test          (for testing, we just use 'test' for our deployid and DB user)
-  Please enter the password to use for the OpenESF esfapp user test: test          (for testing, we just use the password 'test')
+  Please enter the LOWERCASE name for the OpenESF database and role: test          (for testing, we just use 'test' for our deployid and DB role)
+  Please enter the password to use for the OpenESF esfapp role test: test          (for testing, we just use the password 'test')
   Type 'y' to create the database.
   Type 'y' to create the tables.
   
@@ -231,7 +231,7 @@ To create a DB, use (if you deploy your webapp in ROOT, use ROOT as the WEBAPPNA
     Main class: com.esignforms.open.db.tools.DbSetup
     Program Arguments: open-eSignFormsVaadin
     VM Arguments: -Xmx512m -Desf.deploybase=C:\deployments
-    Working directory: C:\project\.metadata\.plugins\org.eclipse.wst.server.core\tmp2\wtpwebapps\open-eSignFormsVaadin\
+    Working directory: C:\project\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\open-eSignFormsVaadin\
 
     (Obviously, you'll need to tweak any of the specific locations/names to match your environment.)
     
