@@ -550,7 +550,7 @@ Click on a drop down to change its configuration:
   * **Comments** is any other information you want to maintain about the drop down.
   * Check **Allow Multi-Selections** if the drop down should allow the user to select more than one value from the list.
 
-A drop down can have one or more options specified, with the **label** being the value that is shown to the user in the drop down list, and the **value** is what is stored in the field that uses this list. Click the **Add option** button to add a new row. Click on a row and then the **Remove selected option** to delete a row. And finally you can drag each entry to change the order it will appear.
+A drop down can have one or more options specified, with the **label** being the value that is shown to the user in the drop down list, and the **value** is what is stored in the field that uses this list.  Submitted values are checked to ensure they match a defined value. Click the **Add option** button to add a new row. Click on a row and then the **Remove selected option** to delete a row. And finally you can drag each entry to change the order it will appear.
 
 Click the **Ok** button to save your changes to the drop down.
 
