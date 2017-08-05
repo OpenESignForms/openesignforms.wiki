@@ -18,15 +18,15 @@ These instructions are pretty high level right now, so we'll want to nail it dow
 
 _As of release 16.10.8, Java 8 or better is required._
 
-_*NOTE:* Reports suggest that only the Oracle Java VMs work reliably.  We suggest not using OpenJDK or IBM's Java as reports have not shown any successful deployments using it._
+_*NOTE:* Reports suggest that only the Oracle Java VMs work reliably.  We suggest not using OpenJDK or IBM's Java as reports have not shown any successful deployments using it. Please [let us know](https://groups.google.com/forum/#!forum/openesignformsdev) if you do succeed with other VMs._
 
-We start by installing the latest version of [Java 8 SE](http://www.oracle.com/technetwork/java/javase/downloads/) available. It appears that these days you just need the JRE, but you may find the JDK useful if you need to generate keystores, monitor the JVM and the like. The version tested here was 8.0.25. 
+We start by installing the latest version of [Java 8 SE](http://www.oracle.com/technetwork/java/javase/downloads/) available. It appears that these days you just need the JRE, but you may find the JDK useful if you need to generate keystores, monitor the JVM and the like. The version tested here was 8.5.16. 
 
 Because of the sophisticated encryption we use, you'll need the Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files installed in your `jre/lib/security` folder. Note that encryption entails issues with the U.S. government's misguided and impractical export rules. For Windows, be careful you may have 32-bit and 64-bit JREs installed and you'll want to update both as much depends on which Eclipse uses when it starts Tomcat, of if you run Tomcat directly yourself.  You can download these files from the Java download site (often at the bottom of the page).
 
 ## Browsers
 
-You can test as you see fit, but we're basically running the latest releases of Firefox, IE, Chrome, Safari and Opera. Earlier versions likely work, but with a Web 2.0 interface, a modern browser is best and fastest.
+You can test as you see fit, but we're basically running the latest releases of Firefox, IE, Chrome, Safari and Opera. Earlier versions likely work, but with a Web 2.0 interface, a modern browser is best and fastest. Note that mobile browsers work fine processing your documents.
 
 ## Cygwin
 
@@ -46,7 +46,7 @@ If you find that scripts won't run on Linux or via Cygwin's shell, you may need 
 
 ## Apache Tomcat
 
-For testing, we generally run Tomcat from Eclipse, so it's best to download and install Tomcat next. If you plan on running Tomcat as a Windows service, there's a special installer for it. But we just download the ZIP file and really only run it via Eclipse, extracting to C:\. The version tested here was 8.0.23.
+For testing, we generally run Tomcat from Eclipse, so it's best to download and install Tomcat next. If you plan on running Tomcat as a Windows service, there's a special installer for it. But we just download the ZIP file and really only run it via Eclipse, extracting to C:\. The version tested here was 8.5.16.
 
 On Tomcat version upgrades, we basically make the following changes on Linux:
   * `bin/startup.sh` - add the following before the last 'exec' line (only include the debug info if you remotely debug your Tomcat, and your memory values will need to match your server):
@@ -65,6 +65,7 @@ export JAVA_OPTS
           <transport-guarantee>CONFIDENTIAL</transport-guarantee>
     </user-data-constraint>
 ```
+  * `webapps/manager/META-INF/context.xml` - If you access the manager webapp across the Internet (normal), comment out or remove the `<Valve className="org.apache.catalina.valves.RemoteAddrValve">.../>` or update the `allow` attribute to include the IP address you'll access from.
   * `conf/tomcat-users.xml` - If you use the manager webapp, set up the username and password to use when remoting manager your webapps:
 ```xml
   <role rolename="manager-gui"/>
@@ -144,7 +145,7 @@ Install the latest version of [Eclipse IDE for Java EE](http://www.eclipse.org) 
 
 Install the [Apache IvyDE plugin and Vaadin Eclipse plugin](https://vaadin.com/book/vaadin7/-/page/getting-started.eclipse.html) as instructed on their book.
 
-We find that for debugging on your local computer, it's nice to be able to make changes without having the webapp reload, which you can often do because of the hotspot code changes Java allows.  Open the view "Servers" -- if the "tab" is not shown at the bottom of your edit area along with Problems, Console, Error, History, etc., you can use the Window->Show View->Other to pick Server->Servers.  If no servers appear, right-click New->Server; then choose Apache->Tomcat v8.0 Server, click Next and choose the location where you installed Tomcat (i.e. something like C:\apache-tomcat-8.0.15). Double-click your server (named Tomcat v8.0 Server at localhost or whatever version you are using) so you display the Overview and Modules "tabs". Click on Modules, then for your project (/open-eSignFormsVaadin for us -- see below for downloading the project code first) click the Edit button to uncheck the 'Auto reloading enabled'. 
+We find that for debugging on your local computer, it's nice to be able to make changes without having the webapp reload, which you can often do because of the hotspot code changes Java allows.  Open the view "Servers" -- if the "tab" is not shown at the bottom of your edit area along with Problems, Console, Error, History, etc., you can use the Window->Show View->Other to pick Server->Servers.  If no servers appear, right-click New->Server; then choose Apache->Tomcat v8.0 Server, click Next and choose the location where you installed Tomcat (i.e. something like C:\apache-tomcat-8.5.16). Double-click your server (named Tomcat v8.5 Server at localhost or whatever version you are using) so you display the Overview and Modules "tabs". Click on Modules, then for your project (/open-eSignFormsVaadin for us -- see below for downloading the project code first) click the Edit button to uncheck the 'Auto reloading enabled'. 
 
 Using the same Servers configuration, we make the following changes:
 
@@ -185,7 +186,7 @@ openesignforms.properties - Sets the two boot passwords to 'test1' and 'test2' r
 
 connectionpools.properties - Sets the database user and password for each deployment. The default user and password is the same for both: esignforms
 
-log4j.properties - Be sure to fix up the location where to store the log files for your deployment.
+log4j.properties - Be sure to fix up the location where to store the log files for your deployment, such as `log4j.appender.ROOTLOG.File=${esf.deploybase}/deployid/archive/logs/esf.log`
 
 _Remember, in production, you never want to use such passwords._
 
@@ -325,7 +326,7 @@ Enter setup command (initdb,addsuperuser,initsetup,setpassword,quit,convert1.5) 
 
 ## Running the Application in Eclipse
 
-Generally for testing in Eclipse, click Debug As->Debug On Server->Apache->Tomcat v8.0 Server. The first time you just need to point it to where you installed Tomcat above.
+Generally for testing in Eclipse, click Debug As->Debug On Server->Apache->Tomcat v8.5 Server. The first time you just need to point it to where you installed Tomcat above.
 
 ### Windows file and folder permissions concerns
 
@@ -360,7 +361,7 @@ inet_interfaces = all
 mynetworks_style = host
 virtual_alias_maps = regexp:/etc/postfix/virtual_alias
 ```
-  * In our deployments, we use dovecot for our IMAP server. With CentOS 6 (wasn't needed as late as CentOS 5.6) we seem to need to add the following to `/etc/dovecot/dovecot.conf` file:
+  * In our deployments, we use dovecot for our IMAP server. With CentOS 6, we seem to need to add the following to `/etc/dovecot/dovecot.conf` file:
 ```
 mail_location = maildir:~/Maildir
 mail_access_groups=mail
@@ -385,9 +386,9 @@ For Linux deployment servers, we use a layout like this in the home directory fo
   * `~/bashrc` and `profile` are here; tweak as necessary for your setup.  
   * `~/bin` contains our shell scripts.  Add wherever you install these to your `.bash_profile` PATH.
   * `~/deployments` contains the `template` folder hierarchy and is used to store the PostgreSQL database per web app deployment (via PostgreSQL's tablespace directive).
-  * `~/java` is where we install our Java 8 Runtime Environment, and we create a softlink of that to 'jdk1.8' which is referenced in the `profile`. This allows updates to Java by changing where the softlink points. (i.e. `ln -s jdk1.8.0_91 jdk1.8`)
-  * `~/postgresql` contains the location where PostgreSQL is installed. It has folders like `bin`, `data92` (where the main db is stored, but each web app's tablespace puts those databases in the `deployments` folder), `ddl`, `logs`, `pg92` (where PostgreSQL installs to) and `postgresql-9.2.4` (were we unzipped PostgreSQL and compiled it).
-  * `~/tomcat` where we unzipped Tomcat into a folder like apache-tomcat-8.0.15, and then we create a softlink from that version to `tomcat8.0` which is referenced in the `profile` script. (i.e. `ln -s apache-tomcat-8.0.15 tomcat8.0`)
+  * `~/java` is where we install our Java 8 Runtime Environment, and we create a softlink of that to 'jdk1.8' which is referenced in the `profile`. This allows updates to Java by changing where the softlink points. (i.e. `ln -s jdk1.8.0_92 jdk1.8`)
+  * `~/postgresql` contains the location where PostgreSQL is installed. It has folders like `bin`, `data96` (where the main db is stored, but each web app's tablespace puts those databases in the `deployments` folder), `ddl`, `logs`, `pg96` (where PostgreSQL installs to) and `postgresql-9.6.3` (were we unzipped PostgreSQL and compiled it).
+  * `~/tomcat` where we unzipped Tomcat into a folder like apache-tomcat-8.5.16, and then we create a softlink from that version to `tomcat8.5` which is referenced in the `profile` script. (i.e. `ln -s apache-tomcat-8.5.16 tomcat8.5`)
   * `~/wkhtmltox-0.12.4` which contains the code to [wkhtmltopdf generate PDFs from HTML]. We then create a softlink of the executable to our `bin` with something like `ln -s ../wkhtmltox-0.12.4/bin/wkhtmltopdf wkhtmltopdf` (command run from the `bin` directory).
   * After you update your profile and the rest, be sure to include `. profile` in your `.bash_profile` and `. bashrc` in your `.bash_rc` file (or put both dot commands in your .bash_profile like we generally do), and if not already done, ensure that your '~/bin' is in your PATH, so `.bash_profile` looks something like:
     ```
@@ -402,7 +403,7 @@ For Linux deployment servers, we use a layout like this in the home directory fo
   * From `ECLIPSEPROJECTNAME/database/postgresql`, we put 'ddl' in `~postgresql` and run `dos2unix` on them.
   * From `ECLIPSEPROJECTNAME/database`, we put 'deployments' in `~`.
   * From `ECLIPSEPROJECTNAME/scripts`, we put all files in `~/bin` and run `dos2unix` on them. You can put them in a 'scripts' folder, too, but just remember to add that directory to your PATH. You can delete the `*.cygwin` files. You may want to do a `chmod +x ~/bin/*` if the scripts don't seem to have execute permission.
-  * From `ECLIPSEPROJECTNAME/WebContent`, we put all files in `~/tomcat/tomcat8.0/webapps/WEBAPPNAME` where WEBAPPNAME is what you are calling your deployment.
+  * From `ECLIPSEPROJECTNAME/WebContent`, we put all files in `~/tomcat/tomcat8.5/webapps/WEBAPPNAME` where WEBAPPNAME is what you are calling your deployment.
 
 ## General Linux X64 server setup information
 
@@ -436,8 +437,8 @@ As `esignforms` do:
   * `chmod 600 authorized_keys`
   * For compiling PostgreSQL, we use this configure commands:
 ```
-    cd ~/postgresql/postgresql-9.2.4
-    ./configure --prefix=/home/esignforms/postgresql/pg92 --with-pam
+    cd ~/postgresql/postgresql-9.6.3
+    ./configure --prefix=/home/esignforms/postgresql/pg96 --with-pam
     gmake
     gmake install
     cd contrib/vacuumlo
@@ -453,16 +454,16 @@ As `esignforms` do:
        ALTER USER esignforms WITH PASSWORD 'DB-ADMIN-PASSWORD-HERE';
     yostop db    
 ```
-  * Allow for local access to all databases (for multiple deployments) by updating `data92/pg_hba.conf`:
+  * Allow for local access to all databases (for multiple deployments) by updating `data96/pg_hba.conf`:
 ```
     local all all md5
     host all all 127.0.0.1/32 md5
 ```
-  * A few tweaks to `data92/postgresql.conf` for basic operation:
+  * A few tweaks to `data96/postgresql.conf` for basic operation:
 ```
     logging_collector = on
     log_directory = '../logs'
-    log_line_prefix = '%m %d '
+    log_line_prefix = '%m %d [%p] '
     log_connections = on
     log_disconnections = on
 ```
