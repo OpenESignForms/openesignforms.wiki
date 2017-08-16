@@ -83,26 +83,25 @@ bcprov-jdk15on-*.jar,bcpkix-jdk15on-*.jar,libphonenumber-*.jar,postgresql-*.jar,
     <Connector port="8080" protocol="HTTP/1.1"
                connectionTimeout="20000" acceptorThreadCount="2" URIEncoding="UTF-8" redirectPort="443" />
 
-    <Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol"
-               connectionTimeout="20000" acceptorThreadCount="2" URIEncoding="UTF-8"
-               maxThreads="100" SSLEnabled="true" scheme="https" secure="true"
-               compression="on" compressableMimeType="text/html,text/xml,text/plain,application/xml,application/json,application/javascript,application/pdf"
-               keystoreFile="keys/mykeys" keystorePass="PUT-KEYSTORE-PASSWORD-HERE"
-               ciphers="TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,
-TLS_RSA_WITH_AES_256_GCM_SHA384,
-TLS_DHE_RSA_WITH_AES_256_GCM_SHA384,
-TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
-TLS_RSA_WITH_AES_128_GCM_SHA256,
-TLS_DHE_RSA_WITH_AES_128_GCM_SHA256,
-TLS_RSA_WITH_AES_256_CBC_SHA256,
-TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384,
+    <Connector port="8443" protocol="HTTP/1.1" SSLEnabled="true" scheme="https" secure="true" maxThreads="200"
+               connectionTimeout="20000" acceptorThreadCount="2" URIEncoding="UTF-8" maxPostSize="10485760"
+               compression="on" compressableMimeType="text/html,text/xml,text/plain,application/xml,application/json,application/javascript,application/pdf">
+        <SSLHostConfig certificateVerification="none" protocols="TLSv1, TLSv1.1, TLSv1.2" honorCipherOrder="true"
+                       ciphers="TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
+TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,
+TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA,
 TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA,
-TLS_RSA_WITH_AES_256_CBC_SHA,
-TLS_RSA_WITH_AES_128_CBC_SHA,
-SSL_RSA_WITH_3DES_EDE_CBC_SHA,
-SSL_RSA_WITH_RC4_128_SHA,
-SSL_RSA_WITH_RC4_128_MD5"
-               clientAuth="false" sslEnabledProtocols="TLSv1,TLSv1.1,TLSv1.2" />
+TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256,
+TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384,
+TLS_DHE_RSA_WITH_AES_128_GCM_SHA256,
+TLS_DHE_RSA_WITH_AES_256_GCM_SHA384,
+TLS_DHE_RSA_WITH_AES_128_CBC_SHA,
+TLS_DHE_RSA_WITH_AES_256_CBC_SHA,
+TLS_DHE_RSA_WITH_AES_128_CBC_SHA256,
+TLS_DHE_RSA_WITH_AES_256_CBC_SHA256">
+            <Certificate certificateKeystoreFile="keys/mytomcatkeystore" certificateKeystorePassword="PUT-KEYSTORE-PASSWORD-HERE" type="RSA" />
+        </SSLHostConfig>
+    </Connector>
 
 <!--
     <Connector port="8009" protocol="AJP/1.3" redirectPort="8443" />
@@ -124,7 +123,7 @@ The Tomcat default is 2MB, and this will increase it to 10MB. You generally only
             <param-value>true</param-value>
         </init-param>
 ```
-  * `keys` - We put our Tomcat SSL certificate and keys in this folder. When upgrading, be sure to copy over this folder that matches the location of specified in the SSL entry's Connector of server.xml attribute 'keystoreFile'.
+  * `keys` - We put our Tomcat SSL certificate and keys in this folder. When upgrading, be sure to copy over this folder that matches the location of specified in the SSL Connector's SSLHostConfig element's attribute 'certificateKeystoreFile' in server.xml.
 
 ### Tomcat's Java Keystore for HTTPS/SSL
 You are free to setup Tomcat's keystore for HTTPS/SSL using any standard scheme.  But here are a few key commands you that will get this going if you are not familiar with the procedure.
