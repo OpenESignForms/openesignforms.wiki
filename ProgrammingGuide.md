@@ -213,6 +213,8 @@ Creating documents is the focus of programming on Open eSignForms. Everything be
 In the left side list are all of the documents, showing the current Production and Test versions, when present.  To filter the list of documents:
   * Enter part of the **Document EsfName** to search by name. It defaults to a "contains" search, but you can prefix with "^" for a "starts with" search. You can also specify to see only **Enabled** or **Disabled** documents.  Click the **Filtered** button to get a filtered list, or click **Show all** to list all documents.
 
+Note that a document in a package can be skipped, but there's no mechanism to skip pages in a document.  If you have optional pages based on party or the like, you should instead develop those as separate documents.  Documents can be skipped, as well as parties, as well as parties to a document, but you not pages in a document.  You can also use Java advanced programming in your document page to optionally show sections of a document page based on party.
+
 Click on a document to view it along with all of its versions.
 
 On the right side list are all of the versions of the selected document. Document versions are either Test (most recent if present), Production (most recent if no test version), or Old (prior Production versions).  By default, when you select a document, the most recent version will be selected. Only a Test version is available to be changed.
