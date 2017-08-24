@@ -2239,6 +2239,8 @@ _Tip: To save your changes, you will want to click the **Ok** button on the cust
 
 When you need to charge a credit card using your PayPal Web Site Pro account, use the **PayPal direct charge** action. Click the **Add PayPal charge** button ![](http://open.esignforms.com/images/HowToGuidesWiki/paypalChargeButton.png) to add a new payment to be charged. Or you can click on a previously created rule to update it.
 
+Use the **Show on failure** option to display a payment error to the party (typically on the package event "Party completed document") so the party can try again rather than have the party be completed for the document.
+
 This action depends on you having previously configured a Property Set named **PayPal_NVP_API** with properties for LogNVP, PWD, SIGNATURE, USER and URL that are part of the PayPal NVP API service. There's a corresponding "_TEST" property that is used for test transactions and is generally pointed to the PayPal Sandbox where testing can take place without actually doing a credit card charge. _(When you order this service from PayPal so you can charge cards directly, you will be given a PWD, SIGNATURE and USER to authenticate the API calls and ensure the money is credited to your account.)_
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/PayPalChargeAction.png)
@@ -2265,7 +2267,7 @@ For all of the following fields, the user should enter the billing information, 
   * For **In document** and **Amount to charge** select the document and "money" field that contains the amount to be charged. PayPal has a default max of $10,000 that is allowed.
   * For **On success mask** we recommend you check both the **Card number** and **Security code** since they are not needed after the charge and PCI compliance generally requires it.
   * For **Show on success** enter a message (with field specs if desired) that will be displayed after a successful payment is made.
-  * For **Show on failure** enter an error message (with field specs if desired) that will be displayed if there's an error with the charge.
+  * For **Show on failure** enter an error message (with field specs if desired) that will be displayed if there's an error with the charge.  Showing an error message on failure when done under an event like "Party reviewed document" or "Party completed document", the party will see the error and be allowed to fix it and try again.
 
 On a successful payment, the PAYPAL_TRANSACTIONID field will be set with the transaction id (not to be confused with the Open eSignForms transaction id related to your completed form) returned. It will be blank on error.
 
