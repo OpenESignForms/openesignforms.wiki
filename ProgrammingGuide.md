@@ -582,12 +582,16 @@ The names are used as programming variables and thus have are limited to 50 char
 
 If a given field appears in multiple locations in a document, only one should be used for input with the standard field notation.  The other references to the field, where it's only displayed, should use:
   * `${out:fieldName}` will show the field 'fieldName' for display-only. It also can be used to make a field use the output format specification defined in its field template rather than use its default format.
+  * `${xmlout:fieldName}` will show just the field 'fieldName' for display-only in XML format (generally for field specs used to generate XML).
   * `${outv:fieldName}` will show the formatted value of the 'fieldName' for display-only. No HTML layout surrounds the value.
+  * `${xmloutv:fieldName}` will show the formatted value of the field 'fieldName' for display-only in XML format (generally for field specs used to generate XML).
   * `${val:fieldName}` will show the plain, unformatted value of the 'fieldName' for display-only. No HTML layout surrounds the value.
+  * `${xmlval:fieldName}` will show the plain, unformatted value of the 'fieldName' for display-only in XML format (generally for field specs used to generate XML).
 
 While fields are often shown together with a label, you can specify these be shown individually using the notation:
   * `${label:fieldName}` will show the label configured for the field 'fieldName'.
   * `${field:fieldName}` will show just the field 'fieldName' without any configured label.
+  * `${xmlfield:fieldName}` will show just the field 'fieldName' value in XML format (generally for field specs used to generate XML).
 
 If you select a file using the Editor's link feature, the file link will appear in the document while editing. However, you may also use this notation to specify a configured file:
   * `${file:FileName}` will insert a link to the file named 'FileName' in that location.
@@ -614,6 +618,8 @@ To insert the value of a configured property, you may use this notation:
   * `${document:package.version}` is replaced by the package's version number.
   * `${document:package.id}` is replaced by the package's unique id.
   * `${document:package.version.id}` is replaced by the package version's unique id.
+
+**NOTE:** Use prefix `xmldocument:` to have the values above shown in XML format, suitable for embedding in XML structures.
 
 #### Built-in fields to reference from the transaction and startup data
   * `${transaction:id}` is replaced by the transaction's unique id.
@@ -648,6 +654,9 @@ To insert the value of a configured property, you may use this notation:
   * `${transaction:user.location}` is replaced by the location of the logged in user who is acting as the current party if it's a logged in user and this optional field has been set.
   * `${transaction:user.department}` is replaced by the department of the logged in user who is acting as the current party if it's a logged in user and this optional field has been set.
   * `${transaction:user.phone_number}` is replaced by the phone number of the logged in user who is acting as the current party if it's a logged in user and this optional field has been set.
+
+**NOTE:** Use prefix `xmltransaction:` to have the values above shown in XML format, suitable for embedding in XML structures.
+
 
 #### Built-in fields used in Package documents
   * `${transaction:documents.todo}` specifies where the generated list of documents the specified party has access to are listed.
