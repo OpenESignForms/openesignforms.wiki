@@ -1517,6 +1517,8 @@ The main purposes for a party template defined in a library are 1) to create a "
 
 If the package party is defined for To Do purposes, specify the **Production To Do Group** and **Test To Do Group** that represents the users who will be able to play this role. Also, if you support multiple companies, each branding library is able to set their own group to play the given role. So if you have an "Approver" role, you can set it to be one group for one company, but another group for the other company. The production versus test settings allow different users to play the role based on whether doing a production or test transaction.
 
+The Group name to use supports a dynamic name using field spec notation in the **Production Dynamic To Do Group Spec** and **Test Dynamic To Do Group Spec**.  This allows the To Do group to be associated with a party to be dynamically defined rather than only a fixed group name.  Enter the field spec that should expand to a valid, enabled Group at runtime.  If the expanded group cannot be found, it will default to the **Production To Do Group** or **Test To Do Group** setting.
+
 ### To Do configuration
 To use To Do, do the following:
 
