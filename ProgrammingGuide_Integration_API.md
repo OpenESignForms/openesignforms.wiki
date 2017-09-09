@@ -76,7 +76,7 @@ Like above, this processing allows you to start the transaction as a specific us
 To do this, you must include the following two additional HTTPS POST params (we do not recommend you ever including username and passwords in the URL as those values will be recorded in web server logs as well as the user's browser cache):
 
   * `ESFLOGINUSER=useremail@example.com` specifies the user's login email address to authenticate the user who will start the transaction.
-  * `ESFLOGINPASSWORD=user+password` specifies the user's login password to authenticate the user who will start the transaction.
+  * `ESFLOGINPASSWORD=userPassword` specifies the user's login password to authenticate the user who will start the transaction.
 
 You must include both params as the system will not attempt authentication without both. That is, it will be treated just the same as an "external user" starting the transaction.
 
@@ -94,7 +94,7 @@ Unlike the previous "inline process" versions, no web page is returned because i
 
 Add the following additional HTTPS POST params for API-processing:
   * `ESFLOGINUSER=useremail@example.com` specifies the user's login email address to authenticate the user who will start the transaction in API mode.
-  * `ESFLOGINPASSWORD=user+password` specifies the user's login password to authenticate the user who will start the transaction in API mode.
+  * `ESFLOGINPASSWORD=userPassword` specifies the user's login password to authenticate the user who will start the transaction in API mode.
   * `ESFAUTOCOMPLETEFIRSTPARTY=Yes` means that the first party, as defined by the recommended `ESFLOGINUSER` and `ESFLOGINPASSWORD` params, will be completed as a result of this API request, with any second party then notified. It is possible to allow non-authenticated transactions to be started, but this would mean anybody could start such transactions by posting data to its Start URL.
 
 Since no user is actually present, a standard web page response is not returned. Instead of a `text/html` (content/mime type) response, a `text/plain` response is sent as follows:
