@@ -727,7 +727,7 @@ This is the best place to put document-specific extra data validations. Just sel
     * **Party completed document** occurs when a party completes a given document. The party cannot complete the document if any action produces an error or warning message.
     * **Party view completed document** occurs when a party views a document that has already been completed.
     * **Party saved document** occurs when a party clicks the 'Save' button, such as updating a document via the ESF_reports_access party when accessing the transaction from a report.
-    * **Party auto-post in document** occurs when a party changes the value of a dropdown box that is configured for auto-post so the values are updated based on the change.
+    * **Party auto-post in document** occurs when a party changes the value of a dropdown box that is configured for auto-post so the values are updated based on the change.  You can simulate an auto-post yourself using HTML+Javascript, such as for the following button example: `<button type="button" id="mybutton" onclick="esf.autoPost(this)">Calculate</button>`
   * In **Limit only to pages (optional)** check any pages where the actions should only fire when the selected event(s) occur, but also only when the specified page is being processed. If you do not select any, then it will not matter which page is involved.
   * In **Limit only to parties (optional)** check any parties if the actions should only fire when the selected event(s) occur, but also only when the specified party is processing the document. If you do no select any, then it will not matter which party is involved.
   * In **Actions** you can drag to re-order existing actions or click the *Delete* button to remove it.
