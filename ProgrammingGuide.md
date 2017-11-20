@@ -2309,7 +2309,7 @@ The default behavior for all parties who do not have access to upload files is t
 
   * In **In document** select the document where the file upload field is defined.
   * In **File field** select the File Upload field to change.
-  * In **Party** select the party whose access is being changed.
+  * In **Party** select the party whose access is being changed. Note that when configuring this action in the custom logic of a document, a given document party could be mapped to more than one package party, so it's possible this action will apply to more than one package party at runtime.
   * Select either **Make view/download optional** if the party will not be required to view/download the files, or **Block view/download** if the party should not be allowed to view/download the files.
 
 Click the **Ok** button to keep your changes, or click **Cancel**.
