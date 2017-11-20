@@ -738,7 +738,7 @@ This is the best place to put document-specific extra data validations. Just sel
     * Choose [**Calculate date interval**](#calculate-date-interval-action) to calculate an interval (days, months or years) between two dates. 
     * Choose [**Calculate monthly payment**](#calculate-monthly-payment-action) to calculate a monthly payment amount based on the loan amount, term in months, and interest rate (APR).
     * Choose [**Show error/message**](#show-errormessage-action) to display a message or report an error to the user (mostly used during the **Party review document** and **Party completed page** events).
-    * Choose [**Change File field access**](#change-file-field-access-action) to specify block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing.
+    * Choose [**Change File field access**](#change-file-field-access-action) to specify block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing.  Note that a document party could be mapped to more than one package party, so it's possible this will apply to more than one package party at runtime.
 
 See [conditional actions in a package](#Conditional_actions) for details on conditions which are the same for package-level and document-level custom logic.
 
