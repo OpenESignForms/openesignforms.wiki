@@ -27,7 +27,7 @@ See the [User Guide](UserGuide) for common user activities, or the [Point & Clic
 
 # Users and Groups Overview
 
-A key concept in Open eSignForms is that permissions are assigned to Groups, and Users are assigned to Groups. Therefore, a User has the sum of permissions for all groups he or she belongs in.
+A key concept in Open eSignForms is that permissions are assigned to Groups, and Users are assigned to Groups. Therefore, a User has the sum of permissions for all groups he or she belongs in.  The pseudo-group (no need to define) `ESF/Groups/AllUsers` will appear in group selection lists which effectively means "all users."
 
 All deployments will have the **System/Administrator** group. It has access to all regular`*` users and groups. We recommend at least the following additional groups be created:
   1. A group for your company or department, such as MyCompany. You can put all users who belong into this group.
@@ -199,6 +199,8 @@ Configuring a group involves giving it a name and specifying which users belong 
 We recommend using a simple **PathName** that describes your group. However, if you support multiple companies or departments, you can prefix them to keep them organized, such as Company1 (for all users who work at Company1), Company1/Admin (for the users who can do the user administration functions for Company1), Company1/Manager (for the managers in Company1 that can see across all users), and Company1/Programming (for those who program the forms for Company1). 
 
 You are free to name as you see fit, of course, but since you will use them for assigning permissions, it's best if they make clear sense to you. If you have multiple companies with multiple departments in each, and you want each department to have control or limited access to just that department, consider using a scheme like Company1/Department1, Company1/Department1/Admin, Company1/Department1/Manager, etc., so you can then have Company1/Department2, Company1/Department2/Admin, Company1/Department2/Manager, etc.
+
+The pseudo-group (no need to define) `ESF/Groups/AllUsers` will appear in group selection lists which effectively means "all users."  This group is not real, but allows you to easily give all users permission to a given feature without listing all groups that have distinct users in them.  This special group is also used for granting "sub-permissions" on things like report templaets and transaction templates.  That is, if you already have permissions on who can run a report, for example, you can use `ESF/Groups/AllUsers` (rather than specifying a specific set of groups again) on a permission like "can view activity log."  Since users can't even view the activity log without being able to run the report, only users who can run the report effectively can then view the activity log.
 
 ## Permissions to access this group
 
