@@ -140,11 +140,11 @@ You are free to setup Tomcat's keystore for HTTPS/SSL using any standard scheme.
 
 ## Eclipse
 
-Install the latest version of [Eclipse IDE for Java EE](http://www.eclipse.org) developers.  The version tested here is Kepler (4.3) Windows x64. We extract all to c:\Program Files.  We set our workspace to c:\project.
+Install the latest version of [Eclipse IDE for Java EE](http://www.eclipse.org) developers.  The version tested here is Oxygen (4.7.2) Windows x64. We extract all to c:\Program Files.  We set our workspace to c:\project.
 
 Install the [Apache IvyDE plugin and Vaadin Eclipse plugin](https://vaadin.com/book/vaadin7/-/page/getting-started.eclipse.html) as instructed on their book.
 
-We find that for debugging on your local computer, it's nice to be able to make changes without having the webapp reload, which you can often do because of the hotspot code changes Java allows.  Open the view "Servers" -- if the "tab" is not shown at the bottom of your edit area along with Problems, Console, Error, History, etc., you can use the Window->Show View->Other to pick Server->Servers.  If no servers appear, right-click New->Server; then choose Apache->Tomcat v8.0 Server, click Next and choose the location where you installed Tomcat (i.e. something like C:\apache-tomcat-8.5.16). Double-click your server (named Tomcat v8.5 Server at localhost or whatever version you are using) so you display the Overview and Modules "tabs". Click on Modules, then for your project (/open-eSignFormsVaadin for us -- see below for downloading the project code first) click the Edit button to uncheck the 'Auto reloading enabled'. 
+We find that for debugging on your local computer, it's nice to be able to make changes without having the webapp reload, which you can often do because of the hotspot code changes Java allows.  Open the view "Servers" -- if the "tab" is not shown at the bottom of your edit area along with Problems, Console, Error, History, etc., you can use the Window->Show View->Other to pick Server->Servers.  If no servers appear, right-click New->Server; then choose Apache->Tomcat v8.5 Server, click Next and choose the location where you installed Tomcat (i.e. something like C:\apache-tomcat-8.5.16). Double-click your server (named Tomcat v8.5 Server at localhost or whatever version you are using) so you display the Overview and Modules "tabs". Click on Modules, then for your project (/open-eSignFormsVaadin for us -- see below for downloading the project code first) click the Edit button to uncheck the 'Auto reloading enabled'. 
 
 Using the same Servers configuration, we make the following changes:
 
