@@ -1907,7 +1907,7 @@ You can think of this as doing the following in code:
   * For **Set field** select the field in the selected "in document" that will be set by the calculation. This is the field that is changed.
   * For **From document** select the document where the date field can be found. 
   * For **Field** select the date field in the selected "from document" that will be used in the calculation. This field is not changed.
-  * For **#** specifies the number of units to use as the offset to be applied to the 'from document date field'.
+  * For **# spec** specifies the integer number of units to use as the offset to be applied to the 'from document date field'. You may alternatively use a field spec that expands to such an integer value.
   * For **Units** choose from Minutes, Hours, Days, Weekdays, Weeks, Months or Years.
 
 Click the **Ok** button to keep your changes, or click **Cancel**.
