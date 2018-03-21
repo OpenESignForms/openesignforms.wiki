@@ -609,6 +609,7 @@ To insert the value of a configured property, you may use this notation:
   * `${document:id}` is replaced by the document's unique id.
   * `${document:version}` is replaced by the document's version number.
   * `${document:version.id}` is replaced by the document version's unique id.
+  * `${document:version.lastupdateddate}` is replaced by the document version's last updated date using the system default date format. For other date forms, set a Date field to this value.
   * `${document:page.esfname}` is replaced by the document version page's name. (Only valid when used in a document, not in a field spec.)
   * `${document:page.id}` is replaced by the document version page's unique id. (Only valid when used in a document, not in a field spec.)
   * `${document:page.number}` is replaced by the document versions page's number. (Only valid when used in a document, not in a field spec.)
