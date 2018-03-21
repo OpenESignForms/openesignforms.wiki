@@ -3,7 +3,7 @@
 Contributing Author: Daniel Alfaro  
 Original post in the forum: <https://groups.google.com/forum/#!topic/openesignformsdev/GaLOmcDX7nk>
 
-** **NOTE: This wiki was not written by Yozons / Open eSignForms.  It is a contribution that we do not support, but we will update if corrections are provided.** **
+** **NOTE: This wiki was not written by Yozons / Open eSignForms.  It is a contribution that we do not support, but we will update if corrections are provided.** This is an add-on document that was not created or maintained by Yozons. Please visit https://github.com/OpenESignForms/openesignforms/wiki/InstallationUsingVaadin7 for generic install instructions. **
 
 **NOTE WELL: Do not use any example passwords in production.**
 
