@@ -456,19 +456,19 @@ The file **Logo** is the default logo used for your deployment, such as on the l
 
 ## Property sets
 
-The **ESF** property set has a few properties you may want to tweak.
+### ESF property set
 
-The **AppTitleInHtml** is the HTML used to render the application title seen at the top/middle once logged in.
+* **AppTitleInHtml** is the HTML used to render the application title seen at the top/middle once logged in.
 
-The **LoginPageAllowEmbedded** can be set to **true** if you plan to embed the login page in another web page. We do not recommend this for security reasons (the domain name, SSL cert, etc. are hidden and enable phishing attacks and hacks that occur on the web page where it is embedded. This basically removes the javascript that forces the login page to be to the top level page.
+* **LoginPageAllowEmbedded** can be set to **true** if you plan to embed the login page in another web page. We do not recommend this for security reasons (the domain name, SSL cert, etc. are hidden and enable phishing attacks and hacks that occur on the web page where it is embedded. This basically removes the javascript that forces the login page to be to the top level page.
 
-The **LoginPageTitle** sets the web page title for the login page.
+* **LoginPageTitle** sets the web page title for the login page.
 
-The **LoginWelcomeHeader** sets the main welcome message that appears on the login page.
+* **LoginWelcomeHeader** sets the main welcome message that appears on the login page.
 
-The **NotifyEmailIssuesTo** sets the email address(es) -- separate multiple email addresses with a semicolon (;) -- who will receive notifications for incoming and outgoing email issues.  By default, it's blank.  Note that each email template can be configured to use a different property (or other field spec or literal email address), so setting this only applies to email templates that are configured with the default 'notify issues to' set to `${property:ESF.NotifyEmailIssuesTo}`.
+* **NotifyEmailIssuesTo** sets the email address(es) -- separate multiple email addresses with a semicolon (;) -- who will receive notifications for incoming and outgoing email issues.  By default, it's blank.  Note that each email template can be configured to use a different property (or other field spec or literal email address), so setting this only applies to email templates that are configured with the default 'notify issues to' set to `${property:ESF.NotifyEmailIssuesTo}`.
 
-The **SendEmailFrom** contains the default FROM email address to be used when sending out emails from this deployment.
+* **SendEmailFrom** contains the default FROM email address to be used when sending out emails from this deployment.
 
 <a name="XML_Digital_Signatures"/>
 
