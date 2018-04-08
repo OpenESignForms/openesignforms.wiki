@@ -456,19 +456,28 @@ The file **Logo** is the default logo used for your deployment, such as on the l
 
 ## Property sets
 
-### ESF property set
+### `ESF` property set
+
+The **ESF** property set contains a few configurable elements to personalize your deployment.
 
 * **AppTitleInHtml** is the HTML used to render the application title seen at the top/middle once logged in.
-
 * **LoginPageAllowEmbedded** can be set to **true** if you plan to embed the login page in another web page. We do not recommend this for security reasons (the domain name, SSL cert, etc. are hidden and enable phishing attacks and hacks that occur on the web page where it is embedded. This basically removes the javascript that forces the login page to be to the top level page.
-
 * **LoginPageTitle** sets the web page title for the login page.
-
 * **LoginWelcomeHeader** sets the main welcome message that appears on the login page.
-
 * **NotifyEmailIssuesTo** sets the email address(es) -- separate multiple email addresses with a semicolon (;) -- who will receive notifications for incoming and outgoing email issues.  By default, it's blank.  Note that each email template can be configured to use a different property (or other field spec or literal email address), so setting this only applies to email templates that are configured with the default 'notify issues to' set to `${property:ESF.NotifyEmailIssuesTo}`.
-
 * **SendEmailFrom** contains the default FROM email address to be used when sending out emails from this deployment.
+
+### `HtmlToPdf` property set (optional)
+
+The optional **HtmlToPdf** property set may be used to override some aspects of the HTML to PDF conversion (via the [wkhtmltopdf tool](https://wkhtmltopdf.org/usage/wkhtmltopdf.txt)).  Since this mostly applies to PDFs created from documents in a transaction, you may override these values in your brand library or even a user's specific property set.  
+
+* **CommandName** sets the command name run the 'wkhtmltopdf' tool.  This is mostly used when testing different versions of the tool. By default, it uses 'wkhtmltopdf' or 'wkhtmltopdf.exe' on Window.
+* **PageSize** sets page size.  By default, it uses 'Letter'
+* **DisableSmartShrinking** sets whether the --disable-smart-shrinking option is included.  By default, it is set to 'true'. 
+ Unless needed because of wkhtmltopdf version issues, we do not recommend configuring this property set.
+* **HeaderText** and/or **FooterText* can be used to add generated headers/footers to each PDF page.  Typical settings for this include '[title] - Page [page] of [topage]' to show the document title, the page number and the total number of pages. By default, no header or footer is generated.
+* **HeaderAlign** and/or **FooterAlign** sets the alignment for HeaderText/FooterText.  It defaults to 'center' but can be set to 'left' or 'right'.
+* **MergeMultipleDocumentsSeparately** defaults to false, but if true, will convert multiple HTML documents into multiple PDF files, so header/footer text settings can apply to each document versus the combined PDF, which are then merged and then digitally signed. Merging them separately does have a performance cost as it takes longer to convert documents one at a time and merge them.
 
 <a name="XML_Digital_Signatures"/>
 
