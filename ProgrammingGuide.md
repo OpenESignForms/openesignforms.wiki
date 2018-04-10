@@ -336,7 +336,7 @@ Click the Show Blocks button to display the page in terms of blocks, indicating 
 
 <a name="Fields_in_document"/>
 
-### Fields
+### Fields and Labels
 
 On the right side is the **Fields** tab and list of fields:
 
@@ -389,6 +389,8 @@ By default, new fields are given the **General** type, meaning they are standard
   * The **Input prompt** allows you to set a short tip (${} field specs allowed) that will appear inside the field when it's in input mode. Once any data is entered into the field, the input prompt will disappear. It is often used for a simple tip (and it is not recommended to be used in place of a label), such as put 'mm/dd/yyyy' in a date selection field, for example, or '(999) 555-5555' for a phone field, etc. Note that field has no value set until something is entered into the field and the input prompt disappears.
   * The **Input format** specifies the expected format for input into the field.
   * The **Display format** specifies the format to use when displaying the field (not in input/edit mode).
+
+#### Labels for fields
 
 Each field can also be displayed with its label, automatically. By defining the label that goes with the field, when there is a data validation error, the field and label can be highlighted to help the party know what is wrong, and this name will be used in reporting any automatic field validations.  We recommend laying out your forms with the label in the "Above left" position to create a professional, consistent look that is clear to your users (although for checkbox and radio buttons, we recommend "Right").
 
