@@ -394,7 +394,7 @@ Each field can also be displayed with its label, automatically. By defining the 
 
   * Select the **Label position** to use when allowing the label to be automatically shown with the field.  Select "None" to prevent the label from automatically appearing with the field. We recommend you do put the label somewhere nearby, though, using the syntax `${label:fieldName}`.
   * Check **Show input only** if the label should only be shown when the field is open for input (edit mode). This is mostly useful for a field inside a paragraph of text where the label is useful as a field prompt, but once populated the label no longer is necessary.
-  * For **Label to show** enter the value to show as the field's label (${} field specs allowed).
+  * For **Label to show** enter the value to show as the field's label (${} field specs allowed). This name is also used in automatic field validation messages.
   * Choose the **Separator** drop down to define the separation of the label and the field as "None" (no separator), "Colon :" (put a colon and space between), or "Space" (put a space between).
   * Choose the **Size** of the label as "Small" (use a smaller font, which is typical when using a label position of "Above Left") or "Normal" (use the same font size for the label).
 
