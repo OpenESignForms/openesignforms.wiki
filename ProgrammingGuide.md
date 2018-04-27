@@ -2120,11 +2120,11 @@ Change the **Status change type** to 'Cancel transaction':
   * For **#** specify the number of **Cancel time** units before the transaction is canceled. This has no meaning for Now or Forever cancel times.
   * For **Cancel time** choose when the transaction should be canceled. If you select Now, the transaction will be canceled when this action takes place. You can specify a future date so it will cancel automatically in the future if it's not completed or the cancel transaction is turned off later.
   * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the transaction is being canceled. The reason appears in the transaction activity log.
-  * If you'd like to change the default retention for such auto-canceled transactions (from the value set in the transaction template for production/test modes), check **Retention after cancel** and choose a new retention value. This is generally used to remove new transactions that do not get past the first step.
+  * If you'd like to change the default retention (as set in the transaction template for production/test modes) for a canceled transaction, check **Retention after cancel** and choose a new retention value that will be applied if the transaction is canceled. This is generally used to remove new transactions that do not get past the first party or otherwise never reach a state where the transaction cannot be completed in a timely manner.  This retention value will apply if the transaction is canceled or until another 'Cancel transaction' action or 'Clear cancel transaction' action is done.
 
 #### Clear cancel transaction action
 
-If you set a future date for a transaction to auto-cancel if it has not yet completed, you can clear the auto-cancel requested earlier. This is often done when you want a transaction to auto-cancel if the first party does not complete the documents in a specified amount of time, but if they do complete it, then you want it to go forward normally and no longer need to complete within the original timeframe.
+If you set a future date for a transaction to auto-cancel if it has not yet completed, you can clear the auto-cancel requested earlier.  This also clears any changed retention setting for canceled transactions. This is often done when you want a transaction to auto-cancel if the first party does not complete the documents in a specified amount of time, but if they do complete it, then you want it to go forward normally and no longer need to complete within the original timeframe.
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/clearCancelTransactionAction.png)
 
