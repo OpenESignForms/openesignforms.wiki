@@ -278,6 +278,7 @@ We do not recommend changing permissions here much as it is generally best to se
   * SystemLogView controls **System config->System logs**
   * ToDoListingView controls **To Do**
   * TransactionCsvStartView controls **Start transaction->CVS Upload**
+  * TransactionUpdateAPIView controls **Start transaction->Update data in a transaction**
   * TransactionListingView controls **General tran search**
   * TransactionTemplateView controls **Programming->Tran templates**
   * UIView controls **Access control->UI Views**
