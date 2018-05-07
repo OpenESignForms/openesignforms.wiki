@@ -411,6 +411,27 @@ Record types:
   * **User** records show when any user logs in or out, or has an invalid password.
   * **Config** records show when any user makes a configuration change to documents, packages, transactions, reports, etc.
 
+# Update data in a transaction
+Under **Start transaction->Update data in a transaction** is a utility tool that makes use of the [Update API](ProgrammingGuide_Integration_API#update-api).  It can be used in an emergency to update data values in an existing transaction, or by developers who want a simple way to test the Update API event handling in their package custom logic.  You will need Update API permission on the transaction template for the transaction you wish to update.
+
+### Step 1: Specify the transaction id to be updated
+![](http://open.esignforms.com/images/HowToGuidesWiki/TranUpdateAPI1.png)
+  * Enter the transaction id to update in the **Id of transaction to update** field.
+  * Click **Select Update API options...**
+
+### Step 2: Provide Update API options
+![](http://open.esignforms.com/images/HowToGuidesWiki/TranUpdateAPI2.png)
+  * Select from **Document to update** which document to update, or let the system update all documents that have the respective fields specified.
+  * Enter the **Event Name** to be sent for the Update API call.  By default, 'UpdateAPI' is used, but any value that is tied to your package custom logic event handler will work to match the actions to do for this UpdateAPI call. You do not need to have custom logic for the Update API to work, but if you'd like to trigger additional actions when the Update API is done, then you would.
+  * Enter **Your password** as it will be sent along with the **Your user name** to authenticate the Update API request.
+  * Enter up to 10 **Field EsfName to update** field names with the corresponding **Set field to value** values.  At least one row is required.
+  * Click **Cancel** to select another transaction id.
+  * Click **Submit Update API request** to submit the above data via the Update API.
+
+### Step 3: Review the results from the Update API call
+![](http://open.esignforms.com/images/HowToGuidesWiki/TranUpdateAPI3.png)
+  * In the **Response from Update API request** will show the Update API response received.  Typically, this will be "OK:" followed by your transaction id to indicate it was successfully done.
+
 <a name="Template_library"/>
 
 # Template library
