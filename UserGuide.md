@@ -149,7 +149,7 @@ First, be sure you have set the correct mode for test or production transactions
 
 The first line (header line) of the CSV file must be the list of field names to set.  These fields must be valid [EsfNames](HowToGuides#EsfNames_and_PathNames) (generally, 1-50 letters and numbers and '_').
 
-Each subsequent data line of the CSV file represents the initial data to start a transaction.  The header line specifies the field names to set, while the data line has the values to set those fields to.  Blank lines are ignored, as are those that start with `//##` (a way to comment out a line if you don't want to use it).  Finally, any line starting with `,,` will be treated as "end of file" and no subsequent lines will be processed.
+Each subsequent data line of the CSV file represents the initial data to start a transaction.  The header line specifies the field names to set, while the data line has the values to set those fields to.  Blank lines are ignored, as are those that start with `//##` (a way to comment out a line if you don't want to use it).  Finally, any line starting with `,,` will be treated as "end of file" and no subsequent lines will be processed.  Whitespace before and after a value is trimmed.
 
 Example CSV file contents:
 ```
