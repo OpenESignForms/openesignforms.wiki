@@ -51,7 +51,7 @@ Our users have streamlined their processes with sales agreements, HR and employe
 As **open source** software under the [GNU Affero GPL (AGPL)](http://open.esignforms.com/agpl.txt), you are free to download and install and use as you see fit so long as the forms you program are made available along with our source code to your users. _A **commercial license** is also available for those who prefer it._
 
 # Hosting services
-Hosting services are available on a shared server, or a private web server using your domain name, or we can install it on your own Linux server in your data center. These all come with a traditional commercial license, technical support services, priority enhancements, and are _only available from Yozons_ with [pricing shown on the Yozons electronic signature web site](http://www.yozons.com/Open-eSignForms/pricing.jsp).
+Hosting services are available on a shared server, or a private web server using your domain name, or we can install it on your own Linux server in your data center. These all come with a traditional commercial license, technical support services, priority enhancements, and are _only available from Yozons_ with [pricing shown on the Yozons electronic signature web site](https://www.yozons.com/#pricing).
 
 # Production versus Test
 The concept of Production versus Test is used throughout Open eSignForms. This is a simple, but powerful, mechanism that allows you to keep Production transactions (those your business relies upon) separate from Test transactions (those you create while testing new documents, making changes, etc.).  Reports and To Do allow you to view one type or the other, but they are never mixed together.
