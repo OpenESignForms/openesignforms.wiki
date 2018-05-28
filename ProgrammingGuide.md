@@ -685,7 +685,7 @@ Various configuration fields allow for the specification of field specifications
 
 For example, these are valid field specifications:
   * `this literal string` - This literal-only field specification simply is "expanded" to the same literal string: *this literal string*
-  * `${transaction.id}` - This field-only specification expands to the ID of the current transaction, such as: *6ae1f380-8184-4a0a-ad0a-e3597d968462*
+  * `${transaction:id}` - This field-only specification expands to the ID of the current transaction, such as: *6ae1f380-8184-4a0a-ad0a-e3597d968462*
   * `StoresIn${state}` - This combines a literal *StoresIn* with the current document field *state*, assuming the state of Washington would result in something like: **StoresInWA**
   * `${firstName} ${lastName}` - This combines the field **firstName** with a space literal and another field **lastName** to create a full name, resulting in something like: **Steven Gates**
 
