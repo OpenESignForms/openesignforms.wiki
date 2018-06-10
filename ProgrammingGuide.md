@@ -482,7 +482,7 @@ Click on an image to change its configuration:
 ![](http://open.esignforms.com/images/HowToGuidesWiki/imageEditor.png)
 
   * **[EsfName](HowToGuides#EsfNames_and_PathNames)** is the unique name of an image in this document.
-  * Check **Embed image in HTML** to include the image data directly in the HTML web page using a 'data URI'.  If not checked, the image will be served using a separate link/URL and request. Normally, this should not be checked, but it may be desirable when using image field overlays so the base document image is included in digitally signed HTML.
+  * Check **Embed image in HTML** to include the image data directly in the HTML web page using a 'data URI'.  If not checked, the image will be served using a separate link/URL and request. Normally, this should not be checked, but it may be desirable when using image field overlays so the base document image is included in digitally signed HTML. Note that this option for images in Email templates (HTML format) will convert the 'data URI' into a 'cid URI' with the image provided via a multi-party attachment.
   * **Description** is a short description of the image.
   * **Comments** is any other information you want to maintain about the image.
   
@@ -510,7 +510,7 @@ Note that only fields can overlay the image. If you need to position property va
 
 We recommend setting a label for field templates that overlay an image even if you don't show the label because it will be used in error messages for missing/invalid input.
 
-The top left corner of the image is considered to be a top position 0, left position 0.  The bottom right corner of the image essentially has a top position of the image's height, and the left position of the image's width.
+The top left corner of the image is considered to be a top position 0, left position 0.  The bottom right corner of the image essentially has a top position of the image's height, and the left position of the image's width.  
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/imageOverlayFieldPosition.png)
 
@@ -526,6 +526,12 @@ Note that the width and height create a "box" where the field will be placed.  I
 
 Click **Ok** to save your change, **Cancel** to abandon the change, and **Close** to dismiss the field overlay positioning window.
 
+<a name="Image_overlay_tool"/>
+
+#### Image overlay tool
+
+For those who use image overlays, [a new image overlay tool](https://open.esignforms.com/demo/test/imageOverlay.html) has been added to make it easy to determine the top, left, width and height of one or more fields. It's not currently integrated, but you can specify an image, drag and drop as many fields areas (similar to selecting regions on the image), provide a handy name reference, and then have it calculate the all of the specified field overlay positions.
+
 <a name="Microsoft_Paint_tip"/>
 
 #### Microsoft Paint tip
@@ -537,6 +543,8 @@ Using Paint's "Select" tool, draw a box on the image where a field should be pos
 ![](http://open.esignforms.com/images/HowToGuidesWiki/MSPaintFieldPositionTip.png)
 
 Above, we have used the "Select" tool to draw an area in the "Signature of U.S. person" field. At the bottom of Paint, it shows the left position offset of 151 and the top offset of 748.  Next to it is the width of 380 and the height of 25.
+
+For Linux users, 'gimp' offers a similar ability when using a rectangular selection tool, with the size and position information shown in the status bar.
 
 <a name="Drop_downs_in_document"/>
 
