@@ -672,18 +672,18 @@ To insert the value of a configured property, you may use this notation:
 #### Built-in fields used in Package documents
   * `${transaction:documents.todo}` specifies where the generated list of documents the specified party has access to are listed.
 
-#### Built-in fields used in Email notifications configuration
+#### Built-in fields used in Email notifications configuration (must be fully capitalized)
   * `${LINK}` specifies where the generated HTTP Link or URL will be placed in the email notification.
   * `${EMAIL}` specifies where the party's address will be placed in the email notification, TO/CC/BCC, and/or subject.
   * Tip: Use `${out:DocumentName.FieldName}` instead of just `${DocumentName.FieldName}` in email text if you need the output formatting specification for the field as defined in that document.
 
-#### Built-in fields used in password-related e-mail configuration for users 
+#### Built-in fields used in password-related e-mail configuration for users (must be fully capitalized)
   * `${LINK}` specifies where the generated HTTP Link or URL will be placed in the email notification.
   * `${NAME}` specifies where the user's display name will be placed in the email notification and/or subject.
   * `${EMAIL}` specifies where the user's address will be placed in the email notification, TO/CC/BCC, and/or subject.
 
-#### Built-in fields used when a transaction party is active 
-_We recommend not using the following field names in your documents to avoid confusion with the built-in fields._  Use of the document name or a specification like 'out:' will also ensure the system uses your document field rather than these built-in field names.
+#### Built-in fields used when a transaction party is active (must be fully capitalized)
+_We recommend not using the following capitalized field names in your documents to avoid confusion with the built-in fields._
   * `${LINK}` specifies the current party's generated HTTP Link or URL.
   * `${URLENCODEDLINK}` is the same as ${LINK} but is URL encoded for use as parameter in other URLs.
   * `${EMAIL}` specifies where the party's email address
