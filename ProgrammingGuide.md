@@ -683,7 +683,7 @@ To insert the value of a configured property, you may use this notation:
   * `${EMAIL}` specifies where the user's address will be placed in the email notification, TO/CC/BCC, and/or subject.
 
 #### Built-in fields used when a transaction party is active (must be fully capitalized)
-_We recommend not using the following capitalized field names in your documents to avoid confusion with the built-in fields._
+_We recommend not using the following field names, regardless of capitalization, in your documents to avoid confusion with the built-in fields which are expanded prior to document fields.  If you have such fields in your document, you must use syntax like ${DocumentName.email} or ${out:email} to reference your document field rather than the built-in._
   * `${LINK}` specifies the current party's generated HTTP Link or URL.
   * `${URLENCODEDLINK}` is the same as ${LINK} but is URL encoded for use as parameter in other URLs.
   * `${EMAIL}` specifies where the party's email address
