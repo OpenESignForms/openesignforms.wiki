@@ -195,7 +195,7 @@ In Linux, often the IP address 127.0.0.1 is mapped to `localhost.localdomain` as
 
 Install PostgreSQL 9 per its usual mechanisms. The version tested here was 9.6.3.
 
-It's just a convention, but we use the DB role 'esignforms' for our admin account, and each 'deployment' (a customer system that has its own webapp and database on the server) uses a 5 character unique name that is used as that application's DB role/user.  The name is also the base name in the deployment folder for its database tables, log files, etc.
+It's just a convention, but we use the DB role 'esignforms' for our admin account, and each 'deployment' (a customer system that has its own webapp and database on the server) uses a 5 character unique name that is used as that application's DB role/user.  The name is also the base name in the deployment folder for its database tables, log files, etc.  It's base directory is set in 'profile' environment variable `ESF_DEPLOYMENT_BASE`.
 
 For Windows, the installer defaults to the role 'postgres' so you can add our DB role with commands like (for production, use good passwords, of course):
 ```
@@ -203,7 +203,7 @@ psql -U postgres
 CREATE ROLE esignforms WITH PASSWORD 'esignforms' SUPERUSER LOGIN;
 ```
 
-Create the deployment folder in the home directory (/home/esignforms/deployments) or C:\deployments.  On Windows, you will want to give all users full permissions to the C:\deployments folder and subfolders when testing. We are not sure the about the exact user permissions needed, but generally you want to access those files from Windows Explorer, your cygwin user, and the PostgreSQL user.
+Create the deployment folder in the home directory (/home/esignforms/deployments) or C:\deployments.  On Windows, you will want to give all users full permissions to the C:\deployments folder and subfolders when testing. We are not sure the about the exact user permissions needed, but generally you want to access those files from Windows Explorer, your cygwin user, and the PostgreSQL user.  Typical permissions on Linux are 750 for this deployment folder (and all subfolders: `chmod -R 750 $ESF_DEPLOYMENT_BASE` when you create the deployments folder and subfolders before you have files in them).
 
 Update the `~/profile` to point to the locations where all your stuff is. The next time you run cygwin, it should have the new good values. You can test with `java -version` and `psql template1` to see that Java and Postgresql are setup for cygwin access.
 
@@ -384,7 +384,7 @@ For Linux deployment servers, we use a layout like this in the home directory fo
 
   * `~/bashrc` and `profile` are here; tweak as necessary for your setup.  
   * `~/bin` contains our shell scripts.  Add wherever you install these to your `.bash_profile` PATH.
-  * `~/deployments` contains the `template` folder hierarchy and is used to store the PostgreSQL database per web app deployment (via PostgreSQL's tablespace directive).
+  * `~/deployments` contains the `template` folder hierarchy and is used to store the PostgreSQL database per web app deployment (via PostgreSQL's tablespace directive).  This folder is set as the ESF_DEPLOYMENT_BASE environment variable setup in the 'profile' file.  Permissions on this folder and all subfolders is typically 075.
   * `~/java` is where we install our Java 8 Runtime Environment, and we create a softlink of that to 'jdk1.8' which is referenced in the `profile`. This allows updates to Java by changing where the softlink points. (i.e. `ln -s jdk1.8.0_92 jdk1.8`)
   * `~/postgresql` contains the location where PostgreSQL is installed. It has folders like `bin`, `data96` (where the main db is stored, but each web app's tablespace puts those databases in the `deployments` folder), `ddl`, `logs`, `pg96` (where PostgreSQL installs to) and `postgresql-9.6.3` (were we unzipped PostgreSQL and compiled it).
   * `~/tomcat` where we unzipped Tomcat into a folder like apache-tomcat-8.5.16, and then we create a softlink from that version to `tomcat8.5` which is referenced in the `profile` script. (i.e. `ln -s apache-tomcat-8.5.16 tomcat8.5`)
