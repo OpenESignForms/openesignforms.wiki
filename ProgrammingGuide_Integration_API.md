@@ -184,6 +184,56 @@ When possible, we recommend using an HTTPS POST instead of a simple URL/link lik
 
 _Note: The name and value of all params must be [URL encoded](URL-Encoding-Name-Value-Params-for-HTTP-GET-POST) as per the standard for HTTP._
 
+<a name="archive"></a>
+
+# Download Transaction Archive ZIP file back to your system
+
+Assuming you have built a Report to list the transactions and fields you want to export, you can run a Download Archive Report by using a special link/URL (HTTPS POST of name-value pairs is best) that will run that report and return the transaction archive data as a ZIP file.
+
+The base URL to download the transaction archive is:
+
+`https://esign.example.com/WEBAPP/archive/YourReportPathNameHere`
+
+`YourReportPathNameHere` must be the EsfPathName of the report you created and have permission to run, as well as permission to 'download complete transaction archives'.
+
+`WEBAPP` is the name of your deployment. For those who run their own systems, this may not be present if you are using the ROOT webapp. For most hosted customers, this will be the same name you use when you login.
+
+Next, you can add various named-value parameters to control the archive process:
+
+  * **rtid** - Optional report template id; if present, this is the report template ID to use to find the report if `YourReportPathNameHere` could not be found.
+  * **ESFLOGINUSER** - Required user name; the email address of the user account used to authenticate the request to run the report.
+  * **ESFLOGINPASSWORD** - Required user password; the password to authenticate the request.
+  * **ESFTEST** - Optional type of transactions to retrieve; if not present, assumes Production transactions should be retrieved. If present, assumes Test transactions unless the value is set to N or F or 0 to turn it off.
+  * **dateType** - Optional meaning of the startDate/endDate; assumes **started** unless set to **lastUpdated**.
+  * **startDate** - Optional start date (oldest to retrieve); assumes **now** (today at 00:00:00 in the user's default time zone). Use -1 for yesterday or -N for N days ago. Use YYYY-MM-DD format to specify a particular date.
+  * **endDate** - Optional end date (most recent to retrieve); assumes **now** (today at 23:59:59 in the user's default time zone). Use -1 for yesterday or -N for N days ago. Use YYYY-MM-DD format to specify a particular date.
+  * **startedByMe** - Optional; assumes **Y**. If **N**, you must allow one of the two other 'started by' options or this will still assume **Y**.
+  * **startedByAnyUser** - Optional; assumes **Y** if the user has such permissions specified in the report, otherwise **N**.
+  * **startedByExternalParties** - Optional; assumes **Y** if the user has such permissions specified in the report, otherwise **N**.
+  * **includeInProgress** - Optional; assumes **N** to not include in progress transactions. If **Y** transactions that are still in progress will be included.
+  * **includeCompleted** - Optional; assumes **Y** to include completed transactions. If **N** transactions that are completed will not be included.
+  * **includeCanceled** - Optional; assumes **N** to not include canceled transactions. If **Y** transactions that are canceled will be included.
+  * **includeSuspended** - Optional; assumes **N** to not include suspended transactions. If **Y** transactions that are suspended will be included.
+
+Optional extra params for non-date search field filtering (if used, both are required and must have the same number of params each)
+
+  *   **searchFieldName** - Specify the (non-date) searchable report field template name to search against
+  *   **searchFieldValue** - Specify the search field value pattern to match. [This is the same filter patterns used when running the report online](https://github.com/OpenESignForms/openesignforms/wiki/UserGuide#text-field-searching-tip).
+
+Optional extra params for date search field filtering (if used, all three are required and must have the same number of params each)
+
+  *   **searchDateFieldName** - Specify the (date) searchable report field template name to search against
+  *   **searchDateFieldFrom** - Specify the search date field FROM date. Assumes 'now' if blank. Use -1 for yesterday or number of days previously or YYYY-MM-DD format.
+  *   **searchDateFieldTo** - Specify the search date field TO date. Assumes 'now' if blank. Use -1 for yesterday or number of days previously or YYYY-MM-DD format.
+
+For example, assuming a report named `API/ContactReport` in a customer webapp named `demo`, to retrieve the archive of the production transactions completed yesterday, the URL would be:
+
+    https://esign.example.com/demo/archive/API/ContactReport?ESFLOGINUSER=demo@example.com&ESFLOGINPASSWORD=demopass&dateType=lastUpdated&startDate=-1&endDate=-1
+
+When possible, we recommend using an HTTPS POST instead of a simple URL/link like above to ensure none of the parameters are recorded in server logs. With an HTTPS POST, you use the same name-value pairs, just sent as the body of the request instead of on the URL/link.
+
+_Note: The name and value of all params must be [URL encoded](URL-Encoding-Name-Value-Params-for-HTTP-GET-POST) as per the standard for HTTP._
+
 <a name="tranadmin"></a>
 
 # Transaction Administration API
