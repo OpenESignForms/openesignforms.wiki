@@ -387,7 +387,7 @@ sudo cp /tmp/open-eSignForms-14.3.15/lib/*.jar /usr/share/tomcat7/webapps/ROOT/W
 
 ```
 sudo su
-sudo - esignforms
+su - esignforms
 mkdir ~/bin
 mkdir ~/deployments
 cp -r /tmp/open-eSignForms-14.3.15/scripts/* ~/bin
@@ -476,9 +476,9 @@ esf.dbURL=jdbc:postgresql://localhost.localdomain/**esignforms**
 ## Install the Open eSignForms Database
 
 ```
-source /opt/esignforms/profile
+source /home/esignforms/profile
 
-cd /opt/esignforms/database/postgresql/ddl/
+cd /home/esignforms/database/postgresql/ddl/
 
 ./create_db
 ```
