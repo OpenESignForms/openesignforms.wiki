@@ -12,6 +12,8 @@ These instructions are pretty high level right now, so we'll want to nail it dow
 
 [Yozons offers low-cost hosted commercial solutions](http://www.yozons.com/Open-eSignForms/pricing.jsp) for those who prefer to just get up-and-running. Yozons also offers private web servers for those who want their own domain name (and SSL cert).
 
+__**Amazon EC2 Installation Help?**__ While Yozons does not provide operations or ongoing support for open source deployments, we can installed the latest release of Open eSignForms on your **NEWLY DEPLOYED Amazon EC2 Linux instance** for a one-time, fixed fee of $400. [Contact us for details](mailto:open-esign@yozon.com).
+
 # Details
 
 ## Java 8
