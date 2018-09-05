@@ -22,9 +22,9 @@ _As of release 16.10.8, Java 8 or better is required._
 
 _*NOTE:* Reports suggest that only the Oracle Java VMs work reliably.  We suggest not using OpenJDK or IBM's Java as reports have not shown any successful deployments using it. Please [let us know](https://groups.google.com/forum/#!forum/openesignformsdev) if you do succeed with other VMs._
 
-We start by installing the latest version of [Java 8 SE](http://www.oracle.com/technetwork/java/javase/downloads/) available. It appears that these days you just need the JRE, but you may find the JDK useful if you need to generate keystores, monitor the JVM and the like. The version tested here was 8.5.16. 
+We start by installing the latest version of [Java 8 SE](http://www.oracle.com/technetwork/java/javase/downloads/) available. It appears that these days you just need the JRE, but you may find the JDK useful if you need to generate keystores, monitor the JVM and the like. The version tested here was 8.5.16. Java 10 is now supported as well.
 
-Because of the sophisticated encryption we use, you'll need the Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files installed in your `jre/lib/security` folder. Note that encryption entails issues with the U.S. government's misguided and impractical export rules. For Windows, be careful you may have 32-bit and 64-bit JREs installed and you'll want to update both as much depends on which Eclipse uses when it starts Tomcat, of if you run Tomcat directly yourself.  You can download these files from the Java download site (often at the bottom of the page).
+If using Java 8, because of the sophisticated encryption we use, you'll need the Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files installed in your `jre/lib/security` folder. Note that encryption entails issues with the U.S. government's misguided and impractical export rules. For Windows, be careful you may have 32-bit and 64-bit JREs installed and you'll want to update both as much depends on which Eclipse uses when it starts Tomcat, of if you run Tomcat directly yourself.  You can download these files from the Java download site (often at the bottom of the page).  The JCE policy files are no longer used if running on Java 9 or Java 10.
 
 ## Browsers
 
@@ -51,10 +51,10 @@ If you find that scripts won't run on Linux or via Cygwin's shell, you may need 
 For testing, we generally run Tomcat from Eclipse, so it's best to download and install Tomcat next. If you plan on running Tomcat as a Windows service, there's a special installer for it. But we just download the ZIP file and really only run it via Eclipse, extracting to C:\. The version tested here was 8.5.16.
 
 On Tomcat version upgrades, we basically make the following changes on Linux:
-  * `bin/startup.sh` - add the following before the last 'exec' line (only include the debug info if you remotely debug your Tomcat, and your memory values will need to match your server):
+  * `profile` - configure the following (only include the debug info if you remotely debug your Tomcat, and your memory values will need to match your server):
 ```
-JAVA_OPTS="-server -Xms500m -Xmx500m -Desf.deploybase=$ESF_DEPLOYMENT_BASE"
-export JAVA_OPTS
+CATALINA_OPTS="-server -Xms500m -Xmx500m -Desf.deploybase=$ESF_DEPLOYMENT_BASE"
+export CATALINA_OPTS
 ```
   * `webapps` - Move all webapps except perhaps 'manager' up a subdirectory so that they are no longer deployed. Obviously, we put the Open eSignForms webapp here. You can just move them from the prior Tomcat webapps location.
 ```
@@ -324,6 +324,7 @@ Created programming user: Open eSignForms Programming <myprogrammer@openesfdemo.
 
 Enter setup command (initdb,addsuperuser,initsetup,setpassword,quit,convert1.5) [quit] : quit
 ```
+*NOTE:* Be sure to update the MyCompany property set to have more appropriate values.  These are configured in libraries ESF/Template/Library as well as the library setup for your branded transaction workflows.
 
 ## Running the Application in Eclipse
 
@@ -389,7 +390,7 @@ For Linux deployment servers, we use a layout like this in the home directory fo
   * `~/deployments` contains the `template` folder hierarchy and is used to store the PostgreSQL database per web app deployment (via PostgreSQL's tablespace directive).  This folder is set as the ESF_DEPLOYMENT_BASE environment variable setup in the 'profile' file.  Permissions on this folder and all subfolders is typically 075.
   * `~/java` is where we install our Java 8 Runtime Environment, and we create a softlink of that to 'jdk1.8' which is referenced in the `profile`. This allows updates to Java by changing where the softlink points. (i.e. `ln -s jdk1.8.0_92 jdk1.8`)
   * `~/postgresql` contains the location where PostgreSQL is installed. It has folders like `bin`, `data96` (where the main db is stored, but each web app's tablespace puts those databases in the `deployments` folder), `ddl`, `logs`, `pg96` (where PostgreSQL installs to) and `postgresql-9.6.3` (were we unzipped PostgreSQL and compiled it).
-  * `~/tomcat` where we unzipped Tomcat into a folder like apache-tomcat-8.5.16, and then we create a softlink from that version to `tomcat8.5` which is referenced in the `profile` script. (i.e. `ln -s apache-tomcat-8.5.16 tomcat8.5`)
+  * `~/tomcat` where we unzipped Tomcat into a folder like apache-tomcat-8.5.33, and then we create a softlink from that version to `tomcat8.5` which is referenced in the `profile` script. (i.e. `ln -s apache-tomcat-8.5.33 tomcat8.5`). The 'profile' script also sets Tomcat's CATALINA_OPTS variable used when starting Java for Tomcat.
   * `~/wkhtmltox-0.12.4` which contains the code to [wkhtmltopdf generate PDFs from HTML]. We then create a softlink of the executable to our `bin` with something like `ln -s ../wkhtmltox-0.12.4/bin/wkhtmltopdf wkhtmltopdf` (command run from the `bin` directory).
   * After you update your profile and the rest, be sure to include `. profile` in your `.bash_profile` and `. bashrc` in your `.bash_rc` file (or put both dot commands in your .bash_profile like we generally do), and if not already done, ensure that your '~/bin' is in your PATH, so `.bash_profile` looks something like:
     ```
