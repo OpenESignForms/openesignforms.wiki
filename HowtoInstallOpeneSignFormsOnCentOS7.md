@@ -1,3 +1,5 @@
+# OUT OF DATE COMMUNITY CONTRIBUTION - Contributed earlier but not updated by the author and kept for historical reasons only.
+
 # How To Install Open eSignForms on CentOS 7
 
 Contributing Author: Daniel Alfaro  
