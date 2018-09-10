@@ -53,8 +53,9 @@ For testing, we generally run Tomcat from Eclipse, so it's best to download and 
 On Tomcat version upgrades, we basically make the following changes on Linux:
   * `profile` - configure the following (only include the debug info if you remotely debug your Tomcat, and your memory values will need to match your server):
 ```
+CATALINA_HOME=~/tomcat/tomcat8.5
 CATALINA_OPTS="-server -Xms500m -Xmx500m -Desf.deploybase=$ESF_DEPLOYMENT_BASE"
-export CATALINA_OPTS
+export CATALINA_HOME CATALINA_OPTS
 ```
   * `webapps` - Move all webapps except perhaps 'manager' up a subdirectory so that they are no longer deployed. Obviously, we put the Open eSignForms webapp here. You can just move them from the prior Tomcat webapps location.
 ```
