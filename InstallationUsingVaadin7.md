@@ -16,13 +16,13 @@ __**Amazon EC2 Installation Help?**__ While Yozons does not provide operations o
 
 # Details
 
-## Java 8
+## Java 8 development and Java 10 runtime
 
-_As of release 16.10.8, Java 8 or better is required._
+_As of release 16.10.8, Java 8 or better is required._  Currently, the software is developed on Java 8, but we use the Java 10 runtime for deployments.
 
 _*NOTE:* Reports suggest that only the Oracle Java VMs work reliably.  We suggest not using OpenJDK or IBM's Java as reports have not shown any successful deployments using it. Please [let us know](https://groups.google.com/forum/#!forum/openesignformsdev) if you do succeed with other VMs._
 
-We start by installing the latest version of [Java 8 SE](http://www.oracle.com/technetwork/java/javase/downloads/) available. It appears that these days you just need the JRE, but you may find the JDK useful if you need to generate keystores, monitor the JVM and the like. The version tested here was 8.5.16. Java 10 is now supported as well.
+We start by installing the latest version of [Java 8 SE or Java 10 SE](http://www.oracle.com/technetwork/java/javase/downloads/) available. It appears that these days you just need the JRE, but you may find the JDK useful if you need to generate keystores, monitor the JVM and the like. The version tested here was 8.5.16. Java 10 is now supported for runtime as well, but is not yet used for development.
 
 If using Java 8, because of the sophisticated encryption we use, you'll need the Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files installed in your `jre/lib/security` folder. Note that encryption entails issues with the U.S. government's misguided and impractical export rules. For Windows, be careful you may have 32-bit and 64-bit JREs installed and you'll want to update both as much depends on which Eclipse uses when it starts Tomcat, of if you run Tomcat directly yourself.  You can download these files from the Java download site (often at the bottom of the page).  The JCE policy files are no longer used if running on Java 9 or Java 10.
 
@@ -48,7 +48,7 @@ If you find that scripts won't run on Linux or via Cygwin's shell, you may need 
 
 ## Apache Tomcat
 
-For testing, we generally run Tomcat from Eclipse, so it's best to download and install Tomcat next. If you plan on running Tomcat as a Windows service, there's a special installer for it. But we just download the ZIP file and really only run it via Eclipse, extracting to C:\. The version tested here was 8.5.16.
+For testing, we generally run Tomcat from Eclipse, so it's best to download and install Tomcat next. If you plan on running Tomcat as a Windows service, there's a special installer for it. But we just download the ZIP file and really only run it via Eclipse, extracting to C:\. The version tested here was 8.5.33.
 
 On Tomcat version upgrades, we basically make the following changes on Linux:
   * `profile` - configure the following (only include the debug info if you remotely debug your Tomcat, and your memory values will need to match your server):
@@ -89,17 +89,13 @@ bcprov-jdk15on-*.jar,bcpkix-jdk15on-*.jar,libphonenumber-*.jar,postgresql-*.jar,
     <Connector port="8443" protocol="HTTP/1.1" SSLEnabled="true" scheme="https" secure="true" maxThreads="200"
                connectionTimeout="20000" acceptorThreadCount="2" URIEncoding="UTF-8" maxPostSize="10485760"
                compression="on" compressableMimeType="text/html,text/xml,text/plain,application/xml,application/json,application/javascript,application/pdf">
-        <SSLHostConfig certificateVerification="none" protocols="TLSv1, TLSv1.1, TLSv1.2" honorCipherOrder="true"
+        <SSLHostConfig certificateVerification="none" protocols="TLSv1.2" honorCipherOrder="true"
                        ciphers="TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
 TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,
-TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA,
-TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA,
 TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256,
 TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384,
 TLS_DHE_RSA_WITH_AES_128_GCM_SHA256,
 TLS_DHE_RSA_WITH_AES_256_GCM_SHA384,
-TLS_DHE_RSA_WITH_AES_128_CBC_SHA,
-TLS_DHE_RSA_WITH_AES_256_CBC_SHA,
 TLS_DHE_RSA_WITH_AES_128_CBC_SHA256,
 TLS_DHE_RSA_WITH_AES_256_CBC_SHA256">
             <Certificate certificateKeystoreFile="keys/mytomcatkeystore" certificateKeystorePassword="PUT-KEYSTORE-PASSWORD-HERE" type="RSA" />
@@ -118,13 +114,6 @@ The Tomcat default is 2MB, and this will increase it to 10MB. You generally only
 ```xml
       <Host name="localhost"  appBase="webapps"
             unpackWARs="true" autoDeploy="false">
-```
-  * `conf/web.xml` - Add the following to the `<servlet>` for 'jsp' since we want our JSPs to always be checked to be compiled:
-```xml
-        <init-param>
-            <param-name>development</param-name>
-            <param-value>true</param-value>
-        </init-param>
 ```
   * `keys` - We put our Tomcat SSL certificate and keys in this folder. When upgrading, be sure to copy over this folder that matches the location of specified in the SSL Connector's SSLHostConfig element's attribute 'certificateKeystoreFile' in server.xml.
 
@@ -147,7 +136,7 @@ Install the latest version of [Eclipse IDE for Java EE](http://www.eclipse.org) 
 
 Install the [Apache IvyDE plugin and Vaadin Eclipse plugin](https://vaadin.com/book/vaadin7/-/page/getting-started.eclipse.html) as instructed on their book.
 
-We find that for debugging on your local computer, it's nice to be able to make changes without having the webapp reload, which you can often do because of the hotspot code changes Java allows.  Open the view "Servers" -- if the "tab" is not shown at the bottom of your edit area along with Problems, Console, Error, History, etc., you can use the Window->Show View->Other to pick Server->Servers.  If no servers appear, right-click New->Server; then choose Apache->Tomcat v8.5 Server, click Next and choose the location where you installed Tomcat (i.e. something like C:\apache-tomcat-8.5.16). Double-click your server (named Tomcat v8.5 Server at localhost or whatever version you are using) so you display the Overview and Modules "tabs". Click on Modules, then for your project (/open-eSignFormsVaadin for us -- see below for downloading the project code first) click the Edit button to uncheck the 'Auto reloading enabled'. 
+We find that for debugging on your local computer, it's nice to be able to make changes without having the webapp reload, which you can often do because of the hotspot code changes Java allows.  Open the view "Servers" -- if the "tab" is not shown at the bottom of your edit area along with Problems, Console, Error, History, etc., you can use the Window->Show View->Other to pick Server->Servers.  If no servers appear, right-click New->Server; then choose Apache->Tomcat v8.5 Server, click Next and choose the location where you installed Tomcat (i.e. something like C:\apache-tomcat-8.5.33). Double-click your server (named Tomcat v8.5 Server at localhost or whatever version you are using) so you display the Overview and Modules "tabs". Click on Modules, then for your project (/open-eSignFormsVaadin for us -- see below for downloading the project code first) click the Edit button to uncheck the 'Auto reloading enabled'. 
 
 Using the same Servers configuration, we make the following changes:
 
@@ -240,8 +229,8 @@ To create a DB, use (if you deploy your webapp in ROOT, use ROOT as the WEBAPPNA
     
     When you run DbSetup you'll see something like:
 
-Copyright (c) 2009-2011 Yozons, Inc.
-DbSetup - Sets up the database for Open eSignForms v1.7.0
+Copyright (c) 2009-2018 Yozons, Inc.
+DbSetup - Sets up the database for Open eSignForms vX.X.X
 
 Enter setup command (initdb,addsuperuser,initsetup,setpassword,quit) [quit] : initdb
 2011-07-22 00:31:49.353 UTC-PublicKeyGenerator provider = BC version 1.46; keysize: 4096
@@ -264,7 +253,7 @@ Initial super user password: Test
 insertSuperUser - Added new super user: super@openesfdemo.com
 insertUserIntoSuperGroup - Added new super user: Super Openesf <super@openesfdemo.com>; to super group: ESF/Group/Deployment/SuperAdmin
 
-Enter setup command (initdb,addsuperuser,initsetup,setpassword,quit,convert1.5) [quit] : initsetup
+Enter setup command (initdb,addsuperuser,initsetup,setpassword,quit,convertX.X) [quit] : initsetup
 Enter Commercial DB license size in MB (enter 0 for AGPL deployment) [0] :
 Enter company name: Demo Company
 Enter company street address: 123 Main St.
@@ -323,7 +312,7 @@ Added ESF template transaction template: ESF/TransactionTemplate/Template
 Added company template transaction template: TransactionTemplate/Template
 Created programming user: Open eSignForms Programming <myprogrammer@openesfdemo.com>
 
-Enter setup command (initdb,addsuperuser,initsetup,setpassword,quit,convert1.5) [quit] : quit
+Enter setup command (initdb,addsuperuser,initsetup,setpassword,quit,convertX.X) [quit] : quit
 ```
 *NOTE:* Be sure to update the MyCompany property set to have more appropriate values.  These are configured in libraries ESF/Template/Library as well as the library setup for your branded transaction workflows.
 
@@ -603,7 +592,7 @@ exit $RETVAL
 
 ### IPv6 use 
 
-We have no IPv6 expertise yet, but you may consider the following changes if you do not want IPv6 connections on your server if IPv6 is otherwise configured. The application has no specific knowledge of IPv6.
+We have no IPv6 expertise yet, but you may consider the following changes if you do not want IPv6 connections on your server if IPv6 is otherwise configured. The application has no specific knowledge of IPv6, but our testing on Mac OSX suggests it works fine.
 
   * Add to `/etc/sysctl.conf`:
 ```
