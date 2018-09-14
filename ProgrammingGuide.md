@@ -406,7 +406,7 @@ Click the **Cancel** button to discard the changes made to the field template.
 
 Click the **Create new like** button to create a new field like this one. Note that you will want to update your document to reference the new field using `${ }` notation.
 
-Click the **Delete** button to delete the field. Note that you must also remove the associated `${ }` specification in the document because when you save the document page, all undefined fields will be re-created as a General type field.
+Click the **Delete** button to delete the field. Note that you must also remove the associated `${ }` specification in the document because when you save the document page, all undefined fields will be re-created as a General type field. Unlike other buttons, this one will also Save the document version to avoid issues of creating new fields using the deleted field's name, or renaming an existing field to the deleted field's name. This does mean you cannot 'cancel out' the document version updates if you delete a field template.
 
 <a name="Parties_to_document"/>
 
