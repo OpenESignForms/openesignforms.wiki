@@ -104,7 +104,7 @@ If a transaction in the To Do has been locked to you, and there is a To Do Group
 
 Click the **Refresh** button to update the list, such as after processing some work or to check for new work.
 
-For users who belong to a group that has **Manage To Do** permission for the member users of a group, a drop down box will appear next to the **Refresh** button that will allow you to see the To Do queue of other users. This is generally used to handle transactions for a user who is no longer active or perhaps is on vacation.
+For users who belong to a group that has **Manage To Do** permission for the member users of a group, a drop down box will appear next to the **Refresh** button that will allow you to see the To Do queue of other users. This is generally used to handle transactions for a user who is no longer active or perhaps is on vacation.  The user list will by default include all users, including disabled user accounts.  If you only care about active users, check the box 'Suppress disabled users'.
 
 ## To Do configuration
 To use To Do, do the following:
