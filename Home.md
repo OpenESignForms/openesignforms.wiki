@@ -4,9 +4,7 @@
 <td><a href="http://www.yozons.com" alt="Yozons logo"><img src="http://www.yozons.com/images/logoSmall.gif"/></a></td>
 </tr></table>
 
-Use the Pages links on the right side for the various wikis we have ready on GitHub.
-
-_**Because of the conversion from Google Code to GitHub, there are likely cross-wiki links that may be broken.  Please report to support@yozons.com any errors you find in the documentation and we'll get it fixed ASAP.  Thank you!**_
+Use the Pages links on the right side for a complete list of wikis.
 
 # Table of Contents
  
@@ -31,7 +29,4 @@ _**Because of the conversion from Google Code to GitHub, there are likely cross-
 	  
   * [Open eSignForms user interface changed with the Vaadin 7 port in release 13.6.8](OpenESF_UI_Changes_v13_6_8)
 	 
-	  
-	  
-	 	 
-	 
+_**Because of the conversion from Google Code to GitHub, there may be cross-wiki links that are broken.  Please report to support@yozons.com any errors you find in the documentation and we'll get it fixed ASAP.  Thank you!**_
