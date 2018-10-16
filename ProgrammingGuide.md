@@ -1833,7 +1833,7 @@ Click the **Add Update API Event check** button to specify a new Update API even
 
   * Specify the name of the Update API event to check if it occurred. The event name is not case sensitive. The corresponding event is named in the Update API request sent by the integrated system via the ESFEVENTNAME param. By default, the name is "UpdateAPI".
  
-If your condition should be true if any one of several Update API calls have occurred, simply add additional event names. The condition will be true if any one of the listed Update API event names occurred.  You can think of this as a list of event names checked with an OR condition. For example, you could list "UpdateAPI" and "UpdateAPI-Canceled" if you wanted your action to fire when the Update API occurs normally or even if the transaction is canceled.
+If your condition should be true if any one of several Update API calls have occurred, simply add additional event names. The condition will be true if any one of the listed Update API event names occurred.  You can think of this as a list of event names checked with an OR condition. For example, you could list "UpdateAPI" and "UpdateAPI-Canceled" if you wanted your action to fire when the Update API occurs normally or even if the transaction is canceled.  Of course "UpdateAPI-Suspended" can be checked, assuming the event name of "UpdateAPI", if you need to handle this event taking place while the transaction is suspended.
 
 Like always, click **Ok** to save your changes. Click **Cancel** to abandon the change. Click **Close** to close the popup window. Click **Delete** to delete a selected field check.
 
