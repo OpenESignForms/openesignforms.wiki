@@ -803,22 +803,39 @@ You can add your own styles just by including a standard HTML style tag at the t
     </style>
 
 #### `JavaScript`
-You can add your own javascript just by including a standard HTML script tag at the top of your document:
+You can add your own javascript just by including a standard HTML `script` tag in your document while in SOURCE mode:
 
     <script type="text/javascript">
     _put your custom JavaScript here_
     </script>
 
-Such scripts run entirely in the user's browser and are only in effect if their browser is set to support JavaScript. We do not recommend using JavaScript to generate the document layout so that the captured HTML document on signing can be rendered correctly and consistently in the future. JavaScript generally should not be required for the document to work or render correctly.
+Such scripts run entirely in the user's browser and are only in effect if their browser is set to support JavaScript. We do not recommend using JavaScript to generate the document layout so that the captured HTML document on signing can be rendered correctly and consistently in the future. JavaScript generally should not be required for the document to work or render correctly, but can be useful to make it more usable, auto-fill after calculations, etc.
 
-Note that the HTML input field element name is the same the document field template name, except all in lowercase letters.  So a field template named `firstName` will use the HTML input attribute name="firstname".
+Note that the HTML input field element name is the same the document field template name, **except all in lowercase letters.**  So a field template named `firstName` will use the HTML input attribute name="firstname".
 
-You generally can access such an input field's element using: `document.getElementsByName('firstname')[0]`  With a handle to the element, you can add javascript function handlers for events like onchange or dynamically change styles or its value.
+You generally can access such an input field's element using: `document.getElementsByName('firstname')[0]`  With a handle to the element, you can add javascript function handlers for events like onchange or dynamically change styles or its value. The examples are below are just to show usage, not to accomplish any specific tasks:
 
     <script type="text/javascript">
+       // Get a handle to the element (in this case an 'input' element) named 'firstname'. 
+       // This assumes your field 'firstName' is not used more than once on the page (which is typical)
        var firstNameElement = document.getElementsByName('firstname')[0];
+       // Get the value of the input field
        var firstNameValue = firstNameElement.value;
+       // Set the value of input field to some other value
+       firstNameElement.value = 'Bob';
+       // Make the input element present for 'edit input mode' but readonly so the user can't change it
+       firstNameElement.readAOnly = true;
+       // Add an 'onkeyup' event handler
+       firstNameElement.onkeyup = function() { /* your javascript to run onkeyup */ };
     </script>
+
+Note that most javascript that operates on input fields can be protected by ensuring it's only included/run when in edit mode, as the input fields won't be present in review or view only modes (using both Java/JSP code and JavaScript):
+
+    <% if ( esf.isEditMode() ) { %>
+    <script>
+       doThisJSFunctionOnlyInEditMode();
+    </script>
+    <% } %>
 
 #### Java code snippets
 You can add your custom Java programming to your document using JSP code syntax such as:
