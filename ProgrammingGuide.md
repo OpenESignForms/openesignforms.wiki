@@ -824,7 +824,7 @@ You generally can access such an input field's element using: `document.getEleme
        // Set the value of input field to some other value
        firstNameElement.value = 'Bob';
        // Make the input element present for 'edit input mode' but readonly so the user can't change it
-       firstNameElement.readAOnly = true;
+       firstNameElement.readOnly = true;
        // Add an 'onkeyup' event handler
        firstNameElement.onkeyup = function() { /* your javascript to run onkeyup */ };
     </script>
