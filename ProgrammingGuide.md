@@ -813,29 +813,78 @@ Such scripts run entirely in the user's browser and are only in effect if their 
 
 Note that the HTML input field element name is the same the document field template name, **except all in lowercase letters.**  So a field template named `firstName` will use the HTML input attribute name="firstname".
 
-You generally can access such an input field's element using: `document.getElementsByName('firstname')[0]`  With a handle to the element, you can add javascript function handlers for events like onchange or dynamically change styles or its value. The examples are below are just to show usage, not to accomplish any specific tasks:
+You generally can access such an input field's element using: `document.getElementsByName('firstname')[0]` or `esf.getElementByFieldName('firstName')` (note that our function will downshift the field name itself) to get a simple document field, or `esf.getElementsByFieldName('rb')` to get multi-element fields like radio buttons.  With a handle to the element, you can add JavaScript function handlers for events like `onchange` or dynamically change styles or its value. The examples below are just to show usage, not to accomplish any specific tasks:
 
     <script type="text/javascript">
        // Get a handle to the element (in this case an 'input' element) named 'firstname'. 
        // This assumes your field 'firstName' is not used more than once on the page (which is typical)
-       var firstNameElement = document.getElementsByName('firstname')[0];
+       var firstNameElementStd = document.getElementsByName('firstname')[0];
+       var firstNameElement = esf.getElementByName('firstName');
        // Get the value of the input field
        var firstNameValue = firstNameElement.value;
        // Set the value of input field to some other value
        firstNameElement.value = 'Bob';
        // Make the input element present for 'edit input mode' but readonly so the user can't change it
        firstNameElement.readOnly = true;
-       // Add an 'onkeyup' event handler
-       firstNameElement.onkeyup = function() { /* your javascript to run onkeyup */ };
+       // Add an 'onchange' event handler
+       firstNameElement.onchange = function() { /* your javascript to run when the input element value changes */ };
     </script>
 
-Note that most javascript that operates on input fields can be protected by ensuring it's only included/run when in edit mode, as the input fields won't be present in review or view only modes (using both Java/JSP code and JavaScript):
+Note that most JavaScript that operates on input fields can be protected by ensuring it's only included/run when in edit mode, as the input fields won't be present in review or view only modes, or if the party cannot fill them (this example uses Java/JSP code to protect the JavaScript):
 
     <% if ( esf.isEditMode() ) { %>
     <script>
        doThisJSFunctionOnlyInEditMode();
     </script>
     <% } %>
+
+Or if you protect your JavaScript to deal with an element not being present for input, just check that the field exists before using it:
+
+    <script>
+       var fn = esf.getElementByFieldName('firstName);
+       if (fn)
+           fn.readOnly = true;
+    </script>
+
+#### JavaScript example that calculates and fills a field
+This example assumes you have defined fields 'numItems' as an Integer, 'unitCost' as a Decimal or Money, and 'totalCost' as a Decimal or Money, all three fields are allowed to be updated by a given party, and your document source is something like:
+
+    <div>${numItems} X ${unitCost} = ${totalCost}</div>
+
+The following scripts will wait for you to enter a value in `numItems` and `unitCost` and then it will do the math and set your `totalCost` field to the computed value.
+
+Here's the generic code that does the math and sets the total cost value (typically placed at the top of your document in SOURCE mode):
+
+    <script type="text/javascript">
+        function calcTotal(unitCostElem, numItemElem, totalCostElem) {
+            var unitCostValue = parseFloat(unitCostElem.value);
+            var numItemValue = parseFloat(numItemElem.value);
+            if (!isNaN(unitCostValue) && !isNaN(numItemValue)) { 
+                var total = unitCostValue * numItemValue;
+                totalCostElem.value = total.toFixed(2);
+            }
+        };
+    </script>
+
+And this following JavaScript operates on fields that will only in the HTML DOM after rendering the document so the user can input these values, so we put this at the bottom of the document (via SOURCE mode) to ensure the elements exist:
+
+    <script type="text/javascript">
+        function setupCalcRowElems(unitCostElem, numItemsElem, totalCostElem) {
+          unitCostElem.onkeyup = function() { calcTotal(unitCostElem, numItemsElem, totalCostElem); };
+          numItemsElem.onkeyup = function() { calcTotal(unitCostElem, numItemsElem, totalCostElem); };
+          totalCostElem.readOnly = true; // we make the total field not changeable even in edit mode
+        }
+        function setupCalcRow(unitCostFieldName, numItemsFieldName, totalCostFieldName) {
+          unitCostElem = esf.getElementByFieldName(unitCostFieldName);
+          numItemElem = esf.getElementByFieldName(numItemsFieldName);
+          totalCostElem = esf.getElementByFieldName(totalCostFieldName);
+          if ( unitCostElem && numItemElem && totalCostElem ) { // if we have all 3, set it up
+            setupCalcRowElems(unitCostElem,numItemElem,totalCostElem);
+          }
+        }
+
+        setupCalcRow('unitCost', 'numItems', 'totalCost');
+    </script>
 
 #### Java code snippets
 You can add your custom Java programming to your document using JSP code syntax such as:
