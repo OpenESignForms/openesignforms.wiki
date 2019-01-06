@@ -494,6 +494,10 @@ _Note that the thumbnail image may appear to have a black background when the or
 
 For images that have fields defined on top of them, select from the **Field in document** left-side list and move to the **Fields that overlay this image** right-side list.  If fields are defined to overlay the image, a **[Position overlay fields...](#Position_overlay_fields)** button will appear to allow you to set the top, left, width and height values relative to the image where the fields will be positioned.
 
+You can typically reference your image in CSS using the image's ESF name, like: `img[alt="YourImageEsfName"]`
+
+A typical use for CSS selection is for image overlays when you use a higher resolution image and let the browser resize it to fit a page using CSS like: `<style> div.imageOverlay img[alt="W9Image"] { width: 770px; } </style>`
+
 Click the **Ok** button to save your changes to the image.
 
 Click the **Cancel** button to discard the changes made to the image.
