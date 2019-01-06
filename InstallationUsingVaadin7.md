@@ -406,7 +406,7 @@ As `root` do the following on your new Linux instance:
   * `passwd root`  (be sure to set good passwords)
   * `passwd esignforms`  (be sure to set good passwords)
   * `yum update`  (to ensure you are up-to-date with everything)
-  * `yum install iptables ntp logwatch dos2unix gpg bind-utils jwhois telnet traceroute make gcc libgcc gcc-c++ glibc-devel readline readline-devel ncurses ncurses-devel zlib zlib-devel zip unzip bzip2 pam pam-devel postfix screen lynx dovecot rsync`
+  * `yum install iptables chrony logwatch dos2unix gpg bind-utils jwhois telnet traceroute make gcc libgcc gcc-c++ glibc-devel readline readline-devel ncurses ncurses-devel zlib zlib-devel zip unzip bzip2 pam pam-devel postfix screen lynx dovecot rsync`
   * See the [wkhtmltopdf wiki](wkhtmltopdf) for other components you need, including using the 32-bit versions of some libraries.
   * Put `ALL: ALL` in `/etc/hosts.deny`
   * Put `sshd: ALL` in `/etc/hosts.allow`
@@ -465,8 +465,8 @@ As `esignforms` do:
 
 As `root` again do:
   * `service sshd restart`
-  * `service ntpd start`
-  * `chkconfig ntpd on`
+  * `service chronyd start`
+  * `chkconfig chronyd on`
   * Setup `/etc/sysconfig/iptables` something like:
 ```
 # We do simple NAT here to map HTTP/HTTPS to the safer unprivileged ports Tomcat listens on.
@@ -562,8 +562,9 @@ case "$1" in
                 start
                 ;;
         status)
-                        echo Status of ntpd:
-                /usr/local/bin/sp ntpd
+                        echo Status of chronyd:
+                /usr/local/bin/sp chronyd
+                chronyc sources -v
                         echo Status of sshd:
                 /usr/local/bin/sp sshd
                         echo Status of postfix SMTP:
@@ -630,17 +631,17 @@ To permanently set the hostname, use `/etc/hostname` instead of `/etc/sysconfig/
 
 Most 'service' commands, like '`service iptables restart`', now use `systemctl`:
 ```
-systemctl start ntpd
-systemctl stop ntpd
-systemctl status ntpd
-systemctl restart ntpd
+systemctl start chronyd
+systemctl stop chronyd
+systemctl status chronyd
+systemctl restart chronyd
 ```
 
 To make a system service permanent, instead of `chkconfig`, use:
 ```
-systemctl enable ntpd
-systemctl disable ntpd
-systemctl is-enabled ntpd  (check if so)
+systemctl enable chronyd
+systemctl disable chronyd
+systemctl is-enabled chronyd  (check if so)
 ```
 
 To list all services, use: `systemctl list-unit-files`
@@ -652,13 +653,6 @@ There's a conflict between iptables and firewalld.  To use iptables and not fire
 ```
 systemctl stop firewalld
 systemctl mask firewalld
-```
-
-There's a similar conflict between ntpd and chronyd. To use ntpd and not chronyd, use:
-
-```
-systemctl stop chronyd
-systemctl mask chronyd
 ```
 
 ----------
