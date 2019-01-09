@@ -902,10 +902,10 @@ Per standard JSP code syntax, you can include the display value of the Java code
 The above syntax is generally used to setting JavaScript code in your page to a value of a field, such as:
 
     <script type="text/javascript">
-       var firstName = <%=esf.getFieldSpecValue("${firstName}")%>;
+       var firstName = '<%=esf.getFieldSpecValue("${firstName}")%>';
     </script>
 
-Unlike JavaScript, this code runs on the server before the page is rendered to the user's browser.  Note that it is important to get the syntax right, especially with respect to open and close brackets for conditions and loops.
+Unlike JavaScript, this code runs on the server before the page is rendered to the user's browser.  Note that it is important to get the syntax right, especially with respect to open and close brackets for conditions and loops, and the field value will need to be quoted for JavaScript, hence the single quotes around it.
 
 Also, this syntax is only supported on a single line. The starting '<%' and ending '%>' must not span lines.
 
