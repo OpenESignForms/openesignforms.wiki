@@ -659,6 +659,8 @@ To insert the value of a configured property, you may use this notation:
   * `${transaction:ESF_Request_RequestURL}` is replaced by HTTP request's original URL.
   * `${transaction:ESF_Request_QueryString}` is replaced by HTTP request's query string portion of the URL.
   * `${transaction:ESF_Request_RemoteAddr}` is replaced by HTTP request's remote address (typically an IP address).
+  * `${transaction:party.isredo}` is replaced by "true" if the current party is marked for redo (correcting and resubmitting a document); "false" otherwise.
+  * `${transaction:party.redodatetime}` is replaced by the date-time this party was marked for redo (correcting and resubmitting a document); when the party is processing normally (not a redo), this will be blank.
   * `${transaction:user.id}` is replaced by the user id of the logged in user who is acting as the current party if it's a logged in user.
   * `${transaction:user.email}` is replaced by the email address of the logged in user who is acting as the current party if it's a logged in user.
   * `${transaction:user.email_address}` is replaced by the full email display name and email address of the logged in user who is acting as the current party if it's a logged in user.
@@ -920,19 +922,19 @@ public interface EsfDocumentPageInterface
 	 * @return true if the page is currently in EDIT mode, meaning the party is authorized to fill out fields on the form, the 
 	 * stage before going into REVIEW mode.
 	 */
-    public boolean isEditMode();
+        public boolean isEditMode();
 
 	/**
 	 * @return true if the page is currently in REVIEW mode, meaning the party is authorized to fill out fields on the form while in EDIT
 	 * mode but now is reviewing the page before submitting it.
 	 */
-    public boolean isReviewMode();
+        public boolean isReviewMode();
     
 	/**
 	 * @return true if the page is currently in VIEW-ONLY mode, meaning the party is not authorized to fill out any fields, or is
 	 * returning after completing the document so no further changes can be made.
 	 */
-    public boolean isViewMode();
+        public boolean isViewMode();
 
 	/**
 	 * @return true if the current party can only view the document and has no fields that can be updated/filled out on any
@@ -962,6 +964,16 @@ public interface EsfDocumentPageInterface
 	 */
 	public boolean isPartyLoggedIn();
 	
+	/**
+	 * @return true if the current party is marked for redo (previously completed, then re-queued to redo work)
+	 */
+	public boolean isPartyMarkedForRedo();
+
+	/**
+	 * @return the date+time the current party was marked for redo (previously completed, then re-queued to redo work)
+	 */
+	public EsfDateTime getPartyMarkedForRedoDateTime();
+
 	/**
 	 * @return true if the transaction is completed (all parties done)
 	 */
@@ -1702,7 +1714,7 @@ Click on a party in the **Parties involved with this package of documents** to c
   * In **Renotify** select the various intervals that you'd like an email re-notification to be sent to the party until the party step is completed (and the transaction is in progress). It is good to be able to remind a user to complete a document, but you don't want to pester them either.
   * Check **Email All To Do Parties** if you've also set a **To Do Party EsfName** if you would like all users who belong to the group associated with the party to receive an email notification.
   * In **Notify email address spec (${EMAIL})** enter an email address or a document and field specification that contains the email address of the person to notify when this party is activated. The value will replace the `${EMAIL}` specification used in the Email template.
-  * In **Notify Email EsfName** specify the Email template to use to notify this party.
+  * In **Notify Email EsfName** specify the Email template to use to notify this party. Leave blank to not send an email to this party when activated.
   * In **Redo Notify Email EsfName** specify the Email template to use to notify this party when the workflow has queued it back to this party for "redo."  Most typically this occurs if a subsequent party can return a form for correction to be resubmitted.  The default is ESF_Redo_Notify_Same_Email which just uses the email setting from **Notify Email EsfName**.  You can set it to blank for no such email being sent out automatically, or set it to a distinct email template name that makes it clear that forms have been returned and need to be redone (corrected and resubmitted).
   * In **On completed redirect link/URL spec** you can put in a literal URL or any combination of field and property specifications. If specified, when the party completes all documents in the package, the party will be redirected this URL rather than be shown the completed package page.
   * In **Not completed redirect link/URL spec** you can put in a literal URL or any combination of field and property specifications. If specified, when the party has not yet completed the package of documents, the package will show a "Go back (not completing now)" button that will redirect the user back to this URL to indicate that they have chosen not to complete the package at this time.
