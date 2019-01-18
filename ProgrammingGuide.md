@@ -1,7 +1,7 @@
 <table><tr>
-<td><a href="http://open.esignforms.com" alt="OpenESF logo"><img src="http://open.esignforms.com/images/OpenESignFormsLogo.gif"/></a></td>
+<td><a href="https://open.esignforms.com" alt="OpenESF logo"><img src="https://open.esignforms.com/images/OpenESignFormsLogo.gif"/></a></td>
 <td>&nbsp; &nbsp; &nbsp; &nbsp; is brought to you by &nbsp; &nbsp; &nbsp; &nbsp;</td>
-<td><a href="http://www.yozons.com" alt="Yozons logo"><img src="http://www.yozons.com/images/logoSmall.gif"/></a></td>
+<td><a href="https://www.yozons.com" alt="Yozons logo"><img src="https://www.yozons.com/images/logoSmall.gif"/></a></td>
 </tr></table>
 
 # Point & Click Programming Guide for Open eSignForms
@@ -51,7 +51,7 @@
       * [Calculate monthly payment action](#calculate-monthly-payment-action)
       * [Send email action](#Send_email_action)
       * [HTTP Send action](#http-send-data-action )
-      * [Change tran/party status action](#Change_tran_party_status_action) - Cancel transaction, clear cancel transaction, suspend transaction, resume suspended transaction, skip document, skip document party, skip party, activate party
+      * [Change tran/party status action](#Change_tran_party_status_action) - Cancel transaction, clear cancel transaction, suspend transaction, resume suspended transaction, skip document, skip document party, skip party, activate party, redo document party, redo party
       * [Show error/message action](#Show_error_message_action)
       * [Pay Pal direct charge action](#pay-pal-direct-charge-action)
       * [Change File field access action](#change-file-field-access-action)
@@ -2209,7 +2209,7 @@ Click the **Add** button to add the selected parties' pick up LINKs to be sent o
 
 ### Change tran/party status action
 
-When you need to cancel a transaction (now or in the future), skip a document, skip a party step in your workflow, or activate a party step ahead of its normal workflow sequence, use the **Change tran/party status** action. Click the **Add status change** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addStatusChangeButton.png) to add a new status change. Or you can click on a previously created rule to update it.
+When you need to cancel a transaction (now or in the future), skip a document, skip a document for a party, skip a party step in your workflow, redo a previously completed party, redo a document for a previously completed party, or activate a party step ahead of its normal workflow sequence, use the **Change tran/party status** action. Click the **Add status change** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addStatusChangeButton.png) to add a new status change. Or you can click on a previously created rule to update it.
 
 #### Cancel transaction action
 
@@ -2318,6 +2318,49 @@ Change the **Status change type** to 'Activate party':
   * For **Status change type** choose 'Activate party'.
   * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the party is being activated (out of the normal party order). The reason appears in the transaction activity log.
   * For **Parties to skip** select one or more parties to skip.
+
+Click the **Ok** button to keep your changes, or click **Cancel**.
+
+Click the **Close** button to close the transaction/party status change window.
+
+Click the **Delete** button to delete the selected action.
+
+Note that you can do multiple status change actions using this view.
+
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
+
+#### Redo document party action
+
+Change the **Status change type** to 'Redo document party':
+
+![](https://open.esignforms.com/images/HowToGuidesWiki/redoDocumentPartyAction.png)
+
+  * For **Status change type** choose 'Redo document party'.  You use this to request that a prior completed party redo a document to correct or otherwise make a change before resubmitting it.
+  * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the document is being redone for the specified party. The reason appears in the transaction activity log.
+  * For **In Documents** select one or more documents.
+  * For **Parties to redo** select one or more parties to be redone for the specified document(s).  Normally, the "rejecting" party is also specified to be redone along with the party who originally completed the document.  This allows the prior completed party to redo the document, and then the party who rejected it to confirm the redone work is acceptable.
+
+Typically, this action is only done for the "party completed" event in custom logic.
+
+Click the **Ok** button to keep your changes, or click **Cancel**.
+
+Click the **Close** button to close the transaction/party status change window.
+
+Click the **Delete** button to delete the selected action.
+
+Note that you can do multiple status change actions using this view.
+
+#### Redo party action
+
+Change the **Status change type** to 'Redo party':
+
+![](https://open.esignforms.com/images/HowToGuidesWiki/redoPartyAction.png)
+
+  * For **Status change type** choose 'Redo party'.  You use this to request that a prior completed party redo all documents to correct or otherwise make a change before resubmitting them.
+  * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the party is being redone. The reason appears in the transaction activity log.
+  * For **Parties to redo** select one or more parties to redo.  Normally, the "rejecting" party is also specified to be redone along with the party who originally completed its step.  This allows the prior completed party to redo all documents, and then the party who rejected it can confirm the redone work is acceptable.
+
+Typically, this action is only done for the "party completed" event in custom logic.
 
 Click the **Ok** button to keep your changes, or click **Cancel**.
 
