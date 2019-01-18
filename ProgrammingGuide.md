@@ -2340,7 +2340,7 @@ Change the **Status change type** to 'Redo document party':
   * For **In Documents** select one or more documents.
   * For **Parties to redo** select one or more parties to be redone for the specified document(s).  Normally, the "rejecting" party is also specified to be redone along with the party who originally completed the document.  This allows the prior completed party to redo the document, and then the party who rejected it to confirm the redone work is acceptable.
 
-Typically, this action is only done for the "party completed" event in custom logic.
+Typically, this action is only done on the "party completed" event for the "rejecting" party who has requested that a prior party redo one or more documents.
 
 Click the **Ok** button to keep your changes, or click **Cancel**.
 
@@ -2360,7 +2360,7 @@ Change the **Status change type** to 'Redo party':
   * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the party is being redone. The reason appears in the transaction activity log.
   * For **Parties to redo** select one or more parties to redo.  Normally, the "rejecting" party is also specified to be redone along with the party who originally completed its step.  This allows the prior completed party to redo all documents, and then the party who rejected it can confirm the redone work is acceptable.
 
-Typically, this action is only done for the "party completed" event in custom logic.
+Typically, this action is only done on the "party completed" event for the "rejecting" party who has requested that a prior party redo one or more documents.
 
 Click the **Ok** button to keep your changes, or click **Cancel**.
 
