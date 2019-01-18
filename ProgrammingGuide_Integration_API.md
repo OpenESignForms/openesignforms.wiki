@@ -342,8 +342,8 @@ Party status (code) values:
   * Not yet activated (U)
   * Activated (A)
   * Retrieved (R)
-  * Rejected (X)
   * Completed (C)
+  * Completed; transferred for redo (t)
   * Transferred (T)
   * Skipped (S)
 
@@ -352,8 +352,8 @@ PartyDocument status (code) values:
   * View optional (V)
   * View optional viewed (v)
   * Retrieved (R)
+  * Redo/fix requested (F)
   * Completed (C)
-  * Rejected (X)
   * Skipped (S)
 
 Error XML is returned for no such document or no such party when specified.  For example, this indicates a requested document name is not part of the requested transaction. The `<reason>` element describes the error.
