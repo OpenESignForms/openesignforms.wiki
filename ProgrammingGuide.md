@@ -659,7 +659,7 @@ To insert the value of a configured property, you may use this notation:
   * `${transaction:ESF_Request_RequestURL}` is replaced by HTTP request's original URL.
   * `${transaction:ESF_Request_QueryString}` is replaced by HTTP request's query string portion of the URL.
   * `${transaction:ESF_Request_RemoteAddr}` is replaced by HTTP request's remote address (typically an IP address).
-  * `${transaction:party.isredo}` is replaced by "true" if the current party is marked for redo (correcting and resubmitting a document); "false" otherwise.
+  * `${transaction:party.isredo}` is replaced by "true" if the current party is marked for redo (previously completed; correcting and resubmitting a document); "false" otherwise.
   * `${transaction:party.redodatetime}` is replaced by the date-time this party was marked for redo (correcting and resubmitting a document); when the party is processing normally (not a redo), this will be blank.
   * `${transaction:user.id}` is replaced by the user id of the logged in user who is acting as the current party if it's a logged in user.
   * `${transaction:user.email}` is replaced by the email address of the logged in user who is acting as the current party if it's a logged in user.
@@ -2340,7 +2340,7 @@ Change the **Status change type** to 'Redo document party':
   * For **In Documents** select one or more documents.
   * For **Parties to redo** select one or more parties to be redone for the specified document(s).  Normally, the "rejecting" party is also specified to be redone along with the party who originally completed the document.  This allows the prior completed party to redo the document, and then the party who rejected it to confirm the redone work is acceptable.
 
-Typically, this action is only done on the "party completed" event for the "rejecting" party who has requested that a prior party redo one or more documents.
+Typically, this action is only done on the "party completed" event for the "rejecting" party who has requested that a prior party redo one or more documents.  You may only mark a completed party for redo.  The original completed party pickup code/${LINK} will change status to "Transferred for redo" and a new party link will be created to control the redo effort.
 
 Click the **Ok** button to keep your changes, or click **Cancel**.
 
@@ -2360,7 +2360,7 @@ Change the **Status change type** to 'Redo party':
   * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the party is being redone. The reason appears in the transaction activity log.
   * For **Parties to redo** select one or more parties to redo.  Normally, the "rejecting" party is also specified to be redone along with the party who originally completed its step.  This allows the prior completed party to redo all documents, and then the party who rejected it can confirm the redone work is acceptable.
 
-Typically, this action is only done on the "party completed" event for the "rejecting" party who has requested that a prior party redo one or more documents.
+Typically, this action is only done on the "party completed" event for the "rejecting" party who has requested that a prior party redo one or more documents.  You may only mark a completed party for redo.  The original completed party pickup code/${LINK} will change status to "Transferred for redo" and a new party link will be created to control the redo effort.
 
 Click the **Ok** button to keep your changes, or click **Cancel**.
 
