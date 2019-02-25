@@ -1766,7 +1766,7 @@ Click on the **Create new custom logic** button ![](http://open.esignforms.com/i
     * Choose [**HTTP send data**](#http-send-data-action) to send data to another system via HTTP(S) GET/POST.
     * Choose [**Change tran/party status**](#change-tranparty-status-action) to [cancel the transaction](#cancel-transaction-action) now or in the future, [clear a future auto-cancel](#clear-cancel-transaction-action), [suspend a transaction](#suspend-transaction-action), [resume a suspended transaction](#resume-suspended-transaction-action), [skip a party](#skip-party-action) step, [skip a document party](#skip-document-party-action), [skip an entire document](#skip-document-action), or [activate a party](#activate-party-action) out of normal sequence. 
     * Choose [**Show error/message**](#show-errormessage-action) to display a message or report an error to the user (mostly used during the **Party review document** and **Party completed page** events).
-    * Choose [**PayPal direct charge**](#pay-pal-direct-charge-action) to specify credit card fields in your document that will be submitted to the PayPal NVP API for a credit card sale.
+    * Choose [**PayPal credit card charge**](#pay-pal-credit-card-charge-action) to specify credit card fields in your document that will be submitted to the PayPal DoDirectPayment NVP or PayPal Payflow Pro API for a credit card sale.
     * Choose [**Change File field access**](#change-file-field-access-action) to block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing. 
     * Choose [**Set/cancel timer**](#setcancel-timer-action) to [set a new timer](#set-timer-action) that will fire a **Timer expired** event in the future, or to [cancel a previously set timer](#cancel-timer-action). You may also [cancel all timers](#cancel-all-timers-action).  
   * Check **Run before document rules** to make this rule run before the same event triggers document custom logic. This may be necessary for document rules that operate on field values that you wish to prefill from another document first. By default, package custom logic rules run after the document's rules.
@@ -2396,20 +2396,20 @@ Note that you can show multiple messages at the same time using this view.
 
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
-### Pay Pal direct charge action
+### Pay Pal credit card charge action
 
-When you need to charge a credit card using your PayPal Web Site Pro account, use the **PayPal direct charge** action. Click the **Add PayPal charge** button ![](http://open.esignforms.com/images/HowToGuidesWiki/paypalChargeButton.png) to add a new payment to be charged. Or you can click on a previously created rule to update it.
+When you need to charge a credit card using your PayPal Web Site Pro or Payflow Pro account, use the **PayPal credit card charge** action. Click the **Add PayPal charge** button ![](http://open.esignforms.com/images/HowToGuidesWiki/paypalChargeButton.png) to add a new payment to be charged. Or you can click on a previously created rule to update it.
 
 Use the **Show on failure** option to display a payment error to the party (typically on the package event "Party completed document") so the party can try again rather than have the party be completed for the document.
 
-This action depends on you having previously configured a Property Set named **PayPal_NVP_API** with properties for LogNVP, PWD, SIGNATURE, USER and URL that are part of the PayPal NVP API service. There's a corresponding "_TEST" property that is used for test transactions and is generally pointed to the PayPal Sandbox where testing can take place without actually doing a credit card charge. _(When you order this service from PayPal so you can charge cards directly, you will be given a PWD, SIGNATURE and USER to authenticate the API calls and ensure the money is credited to your account.)_
+This action depends on which PayPal API you are using.  For PayPal Web Site Pro (DoDirectPayment NVP API), you must configured the Property Set named **PayPal_NVP_API** with properties for LogNVP, PWD, SIGNATURE, USER and URL that are part of the PayPal NVP API service. For the PayPal PayFlow Pro API, you must configure the Property Set named ** PayPal_Payflow_Pro_API** with properties for LogNVP, PWD, USER, VENDOR, PARTNER and URL. There's a corresponding "_TEST" property that is used for test transactions and is generally pointed to the PayPal Sandbox where testing can take place without actually doing a credit card charge. _(When you order either service from PayPal so you can charge cards directly, you will be given a PWD, SIGNATURE and USER to authenticate the DoDirectPayment API calls or will use PayPal Manager to setup your Payflow API and ensure the money is credited to your account.)_
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/PayPalChargeAction.png)
 
-  * For **Customer name spec** enter a fixed value or a field specification of the customer name (like the company name, not the billing name, though it can be the same). This sets the CUSTOM field in the PayPal NVP API. It is optional.
-  * For **Purchase description spec** enter a fixed value or a field specification of the item that has been purchased. This sets the DESC field in the PayPal NVP API. It is optional and will default to "Online sale" if not specified.
-  * For **Buyer email address spec** enter a fixed value or a field specification of the buyer's email address This sets the EMAIL field in the PayPal NVP API. It is optional.
-  * For **Invoice number spec** enter a fixed value or a field specification of your invoice/order number that goes with this sale. This sets the INVNUM field in the PayPal NVP API. It is optional and will default to the transaction id.
+  * For **Customer name spec** enter a fixed value or a field specification of the customer name (like the company name, not the billing name, though it can be the same). This sets the CUSTOM param in the API. It is optional.
+  * For **Purchase description spec** enter a fixed value or a field specification of the item that has been purchased. This sets the DESC param in the PayPal DoDirectPayment NVP API or the COMMENT1 and ORDERDESC param in the Payflow API. It is optional and will default to "Online sale" if not specified.
+  * For **Buyer email address spec** enter a fixed value or a field specification of the buyer's email address This sets the EMAIL param API. It is optional.
+  * For **Invoice number spec** enter a fixed value or a field specification of your invoice/order number that goes with this sale. This sets the INVNUM param in the API. It is optional and will default to the transaction id.
 
 For all of the following fields, the user should enter the billing information, not their personal information, so that it matches the names and addresses associated with their credit card. They are required unless noted otherwise.
 
@@ -2420,8 +2420,8 @@ For all of the following fields, the user should enter the billing information, 
   * For **In document** and **City** select the document and field that contains the billing city.
   * For **In document** and **State/province** select the document and field that contains the billing state or province.
   * For **In document** and **Zip/postal code** select the document and "Zip code" field that contains the billing zip code or postal code.
-  * For **In document** and **Country** select the document and field that contains the billing country (2-letter code). It is optional and defaults to "US". You may want to use the standard drop down **ESF_Countries** or a modified version of this list.
-  * For **In document** and **Card type** select the document and field that contains the credit card type (Visa, MasterCard, Amex, Discover). It is optional and defaults to a calculated value based on the the card number. A standard drop down named **ESF_PayPal_CardTypes** has these for easy use. Note that American Express requires a separate agreement with PayPal and American Express to offer it.
+  * For **In document** and **Country** select the document and field that contains the billing country (2-letter code). It is optional and defaults to "US". You may want to use the standard drop down **ESF_Countries** or a modified version of this list.  These fields are not used in Payflow.
+  * For **In document** and **Card type** select the document and field that contains the credit card type (Visa, MasterCard, Amex, Discover). It is optional and defaults to a calculated value based on the the card number. A standard drop down named **ESF_PayPal_CardTypes** has these for easy use. Note that American Express requires a separate agreement with PayPal and American Express to offer it.  These fields are not used in Payflow.
   * For **In document** and **Card number** select the document and "credit card number" field that contains the credit card number. For PCI compliance, it is recommend that this value be masked on review as well as overwritten on successful payment so that it is not stored.
   * For **In document** and **Expiration date** select the document and "date" field that contains the credit card expiration date in MM/YYYY format. The date formats allow for this type of entry. A party can select any day of the month if using date selector.  Normally for this field, you'll want the MM/YYYY that assumes that last day of the month.
   * For **In document** and **Security code** select the document and field that contains the credit card security id (aka CCV or CVV), a 3-4 digit number printed on the card itself (on the front for American Express, and on the back otherwise). It is optional, but may be required to successfully do a charge to prove that the card was present for the online purchase. This field should also be masked on review and must be masked out on successful payment because PCI compliance requires that it not be stored once the payment is done.
@@ -2429,12 +2429,15 @@ For all of the following fields, the user should enter the billing information, 
   * For **On success mask** we recommend you check both the **Card number** and **Security code** since they are not needed after the charge and PCI compliance generally requires it.
   * For **Show on success** enter a message (with field specs if desired) that will be displayed after a successful payment is made.
   * For **Show on failure** enter an error message (with field specs if desired) that will be displayed if there's an error with the charge.  Showing an error message on failure when done under an event like "Party reviewed document" or "Party completed document", the party will see the error and be allowed to fix it and try again.
+  * For **PayPal API** choose either Payflow Pro API or DoDirectPayment API as you have signed up for with PayPal.
 
 On a successful payment, the PAYPAL_TRANSACTIONID field will be set with the transaction id (not to be confused with the Open eSignForms transaction id related to your completed form) returned. It will be blank on error.
 
 On error (no charge takes place), the PAYPAL_EXCEPTION field will be set with the error returned by PayPal. It will be blank on success.
 
-Additional fields set from the PayPal response include PAYPAL_ACK, PAYPAL_AMT, PAYPAL_AVSCODE and PAYPAL_CVV2MATCH. In addition, two related fields are set with more meaningful values using PAYPAL_AVSCODE_MEANING and PAPAL_CVV2MATCH_MEANING.
+For the DoDirectPayment API: additional fields set from the PayPal response include PAYPAL_ACK, PAYPAL_AMT, PAYPAL_AVSCODE and PAYPAL_CVV2MATCH. In addition, two related fields are set with more meaningful values using PAYPAL_AVSCODE_MEANING and PAPAL_CVV2MATCH_MEANING.
+
+For the Payflow API: additional fields set from the PayPal response include PAYPAL_RESULT, PAYPAL_RESPMSG, PAYPAL_AMT, PAYPALPNREF, PAYPAL_RESPTEXT, PAYPAL_AUTHCODE, PAYPAL_AVSADDR, AVSZIP, and PAYPAL_CVV2MATCH. In addition, three related fields are set with more meaningful values using PAYPAL_AVSADDR_MEANING, PAYPAL_AVSZIP_MEANING and PAPAL_CVV2MATCH_MEANING.
 
 Click the **Ok** button to keep your changes, or click **Cancel**.
 
