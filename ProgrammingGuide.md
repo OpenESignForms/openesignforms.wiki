@@ -53,7 +53,7 @@
       * [HTTP Send action](#http-send-data-action )
       * [Change tran/party status action](#Change_tran_party_status_action) - Cancel transaction, clear cancel transaction, suspend transaction, resume suspended transaction, skip document, skip document party, skip party, activate party, redo document party, redo party
       * [Show error/message action](#Show_error_message_action)
-      * [Pay Pal direct charge action](#pay-pal-direct-charge-action)
+      * [PayPal credit card charge action](#paypal-credit-card-charge-action)
       * [Change File field access action](#change-file-field-access-action)
       * [Set/cancel timer action](#Set_cancel_timer_action) - Set timer, cancel timer, cancel all timers
     * [Map report fields](#Map_report_fields)
@@ -1766,7 +1766,7 @@ Click on the **Create new custom logic** button ![](http://open.esignforms.com/i
     * Choose [**HTTP send data**](#http-send-data-action) to send data to another system via HTTP(S) GET/POST.
     * Choose [**Change tran/party status**](#change-tranparty-status-action) to [cancel the transaction](#cancel-transaction-action) now or in the future, [clear a future auto-cancel](#clear-cancel-transaction-action), [suspend a transaction](#suspend-transaction-action), [resume a suspended transaction](#resume-suspended-transaction-action), [skip a party](#skip-party-action) step, [skip a document party](#skip-document-party-action), [skip an entire document](#skip-document-action), or [activate a party](#activate-party-action) out of normal sequence. 
     * Choose [**Show error/message**](#show-errormessage-action) to display a message or report an error to the user (mostly used during the **Party review document** and **Party completed page** events).
-    * Choose [**PayPal credit card charge**](#pay-pal-credit-card-charge-action) to specify credit card fields in your document that will be submitted to the PayPal DoDirectPayment NVP or PayPal Payflow Pro API for a credit card sale.
+    * Choose [**PayPal credit card charge**](#paypal-credit-card-charge-action) to specify credit card fields in your document that will be submitted to the PayPal DoDirectPayment NVP or PayPal Payflow Pro API for a credit card sale.
     * Choose [**Change File field access**](#change-file-field-access-action) to block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing. 
     * Choose [**Set/cancel timer**](#setcancel-timer-action) to [set a new timer](#set-timer-action) that will fire a **Timer expired** event in the future, or to [cancel a previously set timer](#cancel-timer-action). You may also [cancel all timers](#cancel-all-timers-action).  
   * Check **Run before document rules** to make this rule run before the same event triggers document custom logic. This may be necessary for document rules that operate on field values that you wish to prefill from another document first. By default, package custom logic rules run after the document's rules.
@@ -2396,7 +2396,7 @@ Note that you can show multiple messages at the same time using this view.
 
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
-### Pay Pal credit card charge action
+### PayPal credit card charge action
 
 When you need to charge a credit card using your PayPal Web Site Pro or Payflow Pro account, use the **PayPal credit card charge** action. Click the **Add PayPal charge** button ![](http://open.esignforms.com/images/HowToGuidesWiki/paypalChargeButton.png) to add a new payment to be charged. Or you can click on a previously created rule to update it.
 
