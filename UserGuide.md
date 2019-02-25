@@ -143,7 +143,7 @@ You can also add additional start links for testing purposes by adding the param
 
 ## CSV Upload to Mass Start Transactions ![](https://open.esignforms.com/images/HowToGuidesWiki/CSVUploadButton.png)
 
-There are times when you need to mass start transactions using initial data stored elsewhere.  When [API integration](ProgrammingGuide_Integration_API) will not work, if you can create a CSV file (comma separated value), you can use it to upload the initial data for starting any type of transaction.
+There are times when you need to mass start transactions using initial data stored elsewhere.  When [API integration](ProgrammingGuide_Integration_API) will not work, if you can create a CSV file (comma separated value), you can use it to upload the initial data for starting any type of transaction.  Whenever possible, use standard UTF-8 character set encoded CSV files.
 
 First, be sure you have set the correct mode for test or production transactions, and then click Start transaction->CSV Upload. You can select any transaction type you are allowed to start.
 
