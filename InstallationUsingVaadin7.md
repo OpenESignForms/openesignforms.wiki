@@ -24,9 +24,9 @@ _As of release 16.10.8, Java 8 or better is required._  Currently, the software 
 
 _*NOTE:* Reports suggest that only the Oracle Java VMs work reliably.  We suggest not using OpenJDK or IBM's Java as reports have not shown any successful deployments using it. Please [let us know](https://groups.google.com/forum/#!forum/openesignformsdev) if you do succeed with other VMs._
 
-We start by installing the latest version of [Java 8 SE or Java 10 SE](http://www.oracle.com/technetwork/java/javase/downloads/) available. It appears that these days you just need the JRE, but you may find the JDK useful if you need to generate keystores, monitor the JVM and the like. The version tested here was 8.5.16. Java 10 is now supported for runtime as well, but is not yet used for development.
+We start by installing the latest version of [Java 8 SE](http://www.oracle.com/technetwork/java/javase/downloads/) or  or [OpenJDK 11](https://jdk.java.net) available. OpenJDK 11 is now supported for runtime as well, but is not yet used for development.
 
-If using Java 8, because of the sophisticated encryption we use, you'll need the Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files installed in your `jre/lib/security` folder. Note that encryption entails issues with the U.S. government's misguided and impractical export rules. For Windows, be careful you may have 32-bit and 64-bit JREs installed and you'll want to update both as much depends on which Eclipse uses when it starts Tomcat, of if you run Tomcat directly yourself.  You can download these files from the Java download site (often at the bottom of the page).  The JCE policy files are no longer used if running on Java 9 or Java 10.
+If using Java 8, because of the sophisticated encryption we use, you'll need the Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files installed in your `jre/lib/security` folder. Note that encryption entails issues with the U.S. government's misguided and impractical export rules. For Windows, be careful you may have 32-bit and 64-bit JREs installed and you'll want to update both as much depends on which Eclipse uses when it starts Tomcat, of if you run Tomcat directly yourself.  You can download these files from the Java download site (often at the bottom of the page).  The JCE policy files are no longer used if running on Java 9 or later.
 
 ## Browsers
 
@@ -50,12 +50,12 @@ If you find that scripts won't run on Linux or via Cygwin's shell, you may need 
 
 ## Apache Tomcat
 
-For testing, we generally run Tomcat from Eclipse, so it's best to download and install Tomcat next. If you plan on running Tomcat as a Windows service, there's a special installer for it. But we just download the ZIP file and really only run it via Eclipse, extracting to C:\. The version tested here was 8.5.33.
+For testing, we generally run Tomcat from Eclipse, so it's best to download and install Tomcat next. If you plan on running Tomcat as a Windows service, there's a special installer for it. But we just download the ZIP file and really only run it via Eclipse, extracting to C:\. The version tested here was 9.0.16.
 
 On Tomcat version upgrades, we basically make the following changes on Linux:
   * `profile` - configure the following (only include the debug info if you remotely debug your Tomcat, and your memory values will need to match your server):
 ```
-CATALINA_HOME=~/tomcat/tomcat8.5
+CATALINA_HOME=~/tomcat/tomcat9.0
 CATALINA_OPTS="-server -Xms500m -Xmx500m -Desf.deploybase=$ESF_DEPLOYMENT_BASE"
 export CATALINA_HOME CATALINA_OPTS
 ```
@@ -71,7 +71,7 @@ export CATALINA_HOME CATALINA_OPTS
     </user-data-constraint>
 ```
   * `webapps/manager/META-INF/context.xml` - If you access the manager webapp across the Internet (normal), comment out or remove the `<Valve className="org.apache.catalina.valves.RemoteAddrValve">.../>` or update the `allow` attribute to include the IP address you'll access from.
-  * `conf/tomcat-users.xml` - If you use the manager webapp, set up the username and password to use when remoting manager your webapps:
+  * `conf/tomcat-users.xml` - If you use the Tomcat manager webapp, set up the username and password to use when accessing the manager of your webapps:
 ```xml
   <role rolename="manager-gui"/>
   <user username="admin" password="PUT-SECURE-PASSWORD-HERE" roles="manager-gui"/>
@@ -134,11 +134,11 @@ You are free to setup Tomcat's keystore for HTTPS/SSL using any standard scheme.
 
 ## Eclipse
 
-Install the latest version of [Eclipse IDE for Java EE](http://www.eclipse.org) developers.  The version tested here is Oxygen (4.7.2) Windows x64. We extract all to c:\Program Files.  We set our workspace to c:\project.
+Install the latest version of [Eclipse IDE for Java EE](http://www.eclipse.org) developers.  The version tested here is 20180-12 (4.10.0) Windows x64. We extract all to c:\Program Files.  We set our workspace to c:\project.
 
 Install the [Apache IvyDE plugin and Vaadin Eclipse plugin](https://vaadin.com/book/vaadin7/-/page/getting-started.eclipse.html) as instructed on their book.
 
-We find that for debugging on your local computer, it's nice to be able to make changes without having the webapp reload, which you can often do because of the hotspot code changes Java allows.  Open the view "Servers" -- if the "tab" is not shown at the bottom of your edit area along with Problems, Console, Error, History, etc., you can use the Window->Show View->Other to pick Server->Servers.  If no servers appear, right-click New->Server; then choose Apache->Tomcat v8.5 Server, click Next and choose the location where you installed Tomcat (i.e. something like C:\apache-tomcat-8.5.33). Double-click your server (named Tomcat v8.5 Server at localhost or whatever version you are using) so you display the Overview and Modules "tabs". Click on Modules, then for your project (/open-eSignFormsVaadin for us -- see below for downloading the project code first) click the Edit button to uncheck the 'Auto reloading enabled'. 
+We find that for debugging on your local computer, it's nice to be able to make changes without having the webapp reload, which you can often do because of the hotspot code changes Java allows.  Open the view "Servers" -- if the "tab" is not shown at the bottom of your edit area along with Problems, Console, Error, History, etc., you can use the Window->Show View->Other to pick Server->Servers.  If no servers appear, right-click New->Server; then choose Apache->Tomcat v9.0 Server, click Next and choose the location where you installed Tomcat (i.e. something like C:\apache-tomcat-9.0.16). Double-click your server (named Tomcat v9.0 Server at localhost or whatever version you are using) so you display the Overview and Modules "tabs". Click on Modules, then for your project (/open-eSignFormsVaadin for us -- see below for downloading the project code first) click the Edit button to uncheck the 'Auto reloading enabled'. 
 
 Using the same Servers configuration, we make the following changes:
 
@@ -320,7 +320,7 @@ Enter setup command (initdb,addsuperuser,initsetup,setpassword,quit,convertX.X) 
 
 ## Running the Application in Eclipse
 
-Generally for testing in Eclipse, click Debug As->Debug On Server->Apache->Tomcat v8.5 Server. The first time you just need to point it to where you installed Tomcat above.
+Generally for testing in Eclipse, click Debug As->Debug On Server->Apache->Tomcat v9.0 Server. The first time you just need to point it to where you installed Tomcat above.
 
 ### Windows file and folder permissions concerns
 
@@ -380,10 +380,10 @@ For Linux deployment servers, we use a layout like this in the home directory fo
   * `~/bashrc` and `profile` are here; tweak as necessary for your setup.  
   * `~/bin` contains our shell scripts.  Add wherever you install these to your `.bash_profile` PATH.
   * `~/deployments` contains the `template` folder hierarchy and is used to store the PostgreSQL database per web app deployment (via PostgreSQL's tablespace directive).  This folder is set as the ESF_DEPLOYMENT_BASE environment variable setup in the 'profile' file.  Permissions on this folder and all subfolders is typically 075.
-  * `~/java` is where we install our Java 8 Runtime Environment, and we create a softlink of that to 'jdk1.8' which is referenced in the `profile`. This allows updates to Java by changing where the softlink points. (i.e. `ln -s jdk1.8.0_92 jdk1.8`)
+  * `~/java` is where we install our OpenJDK 11 (still runs on Java 8 Runtime Environment), and we create a softlink of that to 'jdk11' which is referenced in the `profile`. This allows updates to Java by changing where the softlink points. (i.e. `ln -s jdk-11.0.2 jdk11`)
   * `~/postgresql` contains the location where PostgreSQL is installed. It has folders like `bin`, `data96` (where the main db is stored, but each web app's tablespace puts those databases in the `deployments` folder), `ddl`, `logs`, `pg96` (where PostgreSQL installs to) and `postgresql-9.6.3` (were we unzipped PostgreSQL and compiled it).
-  * `~/tomcat` where we unzipped Tomcat into a folder like apache-tomcat-8.5.33, and then we create a softlink from that version to `tomcat8.5` which is referenced in the `profile` script. (i.e. `ln -s apache-tomcat-8.5.33 tomcat8.5`). The 'profile' script also sets Tomcat's CATALINA_OPTS variable used when starting Java for Tomcat.
-  * `~/wkhtmltox-0.12.4` which contains the code to [wkhtmltopdf generate PDFs from HTML]. We then create a softlink of the executable to our `bin` with something like `ln -s ../wkhtmltox-0.12.4/bin/wkhtmltopdf wkhtmltopdf` (command run from the `bin` directory).
+  * `~/tomcat` where we unzipped Tomcat into a folder like apache-tomcat-9.0.16, and then we create a softlink from that version to `tomcat9.0` which is referenced in the `profile` script. (i.e. `ln -s apache-tomcat-9.0.16 tomcat9.0`). The 'profile' script also sets Tomcat's CATALINA_OPTS variable used when starting Java for Tomcat.
+  * `~/wkhtmltox-0.12.5` which contains the code to [wkhtmltopdf generate PDFs from HTML]. We then create a softlink of the executable to our `bin` with something like `ln -s ../wkhtmltox-0.12.5/bin/wkhtmltopdf wkhtmltopdf` (command run from the `bin` directory).  If you use the RPM installs, you should be good to go as long as /usr/local/bin is in your PATH.
   * After you update your profile and the rest, be sure to include `. profile` in your `.bash_profile` and `. bashrc` in your `.bash_rc` file (or put both dot commands in your .bash_profile like we generally do), and if not already done, ensure that your '~/bin' is in your PATH, so `.bash_profile` looks something like:
     ```
     PATH=$PATH:$HOME/bin
@@ -397,7 +397,7 @@ For Linux deployment servers, we use a layout like this in the home directory fo
   * From `ECLIPSEPROJECTNAME/database/postgresql`, we put 'ddl' in `~postgresql` and run `dos2unix` on them.
   * From `ECLIPSEPROJECTNAME/database`, we put 'deployments' in `~`.
   * From `ECLIPSEPROJECTNAME/scripts`, we put all files in `~/bin` and run `dos2unix` on them. You can put them in a 'scripts' folder, too, but just remember to add that directory to your PATH. You can delete the `*.cygwin` files. You may want to do a `chmod +x ~/bin/*` if the scripts don't seem to have execute permission.
-  * From `ECLIPSEPROJECTNAME/WebContent`, we put all files in `~/tomcat/tomcat8.5/webapps/WEBAPPNAME` where WEBAPPNAME is what you are calling your deployment.
+  * From `ECLIPSEPROJECTNAME/WebContent`, we put all files in `~/tomcat/tomcat9.0/webapps/WEBAPPNAME` where WEBAPPNAME is what you are calling your deployment.
 
 ## General Linux X64 server setup information
 
