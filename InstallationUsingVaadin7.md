@@ -18,9 +18,9 @@ __**Low Cost Monthly AGPL Shared Hosting?**__ If you just want to use the open s
 
 # Details
 
-## Java 8 development and Java 10 runtime
+## Java 8 development and OpenJDK 11 runtime
 
-_As of release 16.10.8, Java 8 or better is required._  Currently, the software is developed on Java 8, but we use the Java 10 runtime for deployments.
+_As of release 16.10.8, Java 8 or better is required._  Currently, the software is compiled targeting Java 8, but we use the OpenJDK 11 runtime for deployments.
 
 _*NOTE:* Reports suggest that only the Oracle Java VMs work reliably.  We suggest not using OpenJDK or IBM's Java as reports have not shown any successful deployments using it. Please [let us know](https://groups.google.com/forum/#!forum/openesignformsdev) if you do succeed with other VMs._
 
