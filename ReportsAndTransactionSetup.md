@@ -141,6 +141,7 @@ You can drag to re-order existing fields to control the order they will appear i
     * **esf_start_timestamp** is the date/time the transaction was started.
     * **esf_status** is the transaction status: In progress, Canceled, Completed, or Suspended.
     * **esf_status_text** is the transaction status description, which is typically the current document and party in the process flow.
+    * **esf_status_reason** is the last 'reason' a transaction status change took place.  The reason is typically provided via the transaction details view when canceling, suspending, reactivating or resuming a transaction, as well as the CHANGE TRAN/PARTY STATUS Action in package custom logic.
     * **esf_transaction_id** is the unique transaction id.
     * **esf_transaction_template_name** is the PathName of the transaction template.
   * In **Column header** specify the label to show in the column header for this field in the report.
