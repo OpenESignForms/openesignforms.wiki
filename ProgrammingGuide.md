@@ -640,6 +640,9 @@ To insert the value of a configured property, you may use this notation:
   * `${transaction:id}` is replaced by the transaction's unique id.
   * `${transaction:pathname}` is replaced by the transaction template's path name.
   * `${transaction:displayname}` is replaced by the transaction template's display name.
+  * `${transaction:esf_status}` is replaced by the transaction's current status.
+  * `${transaction:esf_status_text}` is replaced by the transaction's current status text.
+  * `${transaction:esf_status_reason}` is replaced by the transaction's current status reason set when forcing a status change (cancel/reactivate, suspend/resume).
   * `${transaction:ESF_Start_Timestamp}` is replaced by the date-time it was created.
   * `${transaction:ESF_Started_API_Mode}` is true if the transaction was started using the API mode (from an automated start rather than a user). It is false otherwise.
   * `${transaction:ESF_Started_By_User_Id}` is replaced by the user id of the person who started this transaction if it was started by a logged in user.
@@ -671,6 +674,15 @@ To insert the value of a configured property, you may use this notation:
   * `${transaction:user.location}` is replaced by the location of the logged in user who is acting as the current party if it's a logged in user and this optional field has been set.
   * `${transaction:user.department}` is replaced by the department of the logged in user who is acting as the current party if it's a logged in user and this optional field has been set.
   * `${transaction:user.phone_number}` is replaced by the phone number of the logged in user who is acting as the current party if it's a logged in user and this optional field has been set.
+  * `${transaction:ESF_Canceled_Timestamp}` is set to the current date-time when the transaction is canceled.
+  * `${transaction:ESF_Canceled_Reason}` is set to the reason text specified when the transaction is canceled.
+  * `${transaction:ESF_Auto_Cancel_Reason}` is set to the reason text specified when the transaction is set to be automatically canceled in the future. It is removed if the transaction''s auto-cancel date is subsequently cleared.
+  * `${transaction:ESF_Suspended_Timestamp}` is set to the current date-time when the transaction is suspended.
+  * `${transaction:ESF_Suspended_Reason}` is set to the reason text specified when the transaction is suspended.
+  * `${transaction:ESF_Resumed_Timestamp}` is set to the current date-time when the transaction is resumed.
+  * `${transaction:ESF_Resumed_Reason}` is set to the reason text specified when the transaction is resumed.
+  * `${transaction:ESF_Completed_Timestamp}` is set to the current date-time when the transaction is completed.
+  * `${transaction:ESF_Completed_Party}` is set to the transaction party EsfName who completes the transaction.
 
 **NOTE:** Use prefix `xmltransaction:` to have the values above shown in XML format, suitable for embedding in XML structures.
 
