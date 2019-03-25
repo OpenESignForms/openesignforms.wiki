@@ -90,7 +90,9 @@ bcprov-jdk15on-*.jar,bcpkix-jdk15on-*.jar,libphonenumber-*.jar,postgresql-*.jar,
                connectionTimeout="20000" acceptorThreadCount="2" URIEncoding="UTF-8" maxPostSize="10485760"
                compression="on" compressibleMimeType="text/html,text/xml,text/plain,application/xml,application/json,application/javascript,application/pdf">
         <SSLHostConfig certificateVerification="none" protocols="TLSv1.2,TLSv1.3" honorCipherOrder="true"
-                       ciphers="TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
+                       ciphers="TLS_AES_128_GCM_SHA256,
+TLS_AES_256_GCM_SHA384,
+TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
 TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,
 TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256,
 TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384,
