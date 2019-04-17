@@ -10,9 +10,7 @@
 
 These instructions are pretty high level right now, so we'll want to nail it down to a more easily repeatable set of instructions, but we had to start somewhere! 
 
-[Yozons offers low-cost hosted commercial solutions](http://www.yozons.com/Open-eSignForms/pricing.jsp) for those who prefer to just get up-and-running. Yozons also offers private web servers for those who want their own domain name (and SSL cert).
-
-__**Amazon EC2 Installation Help?**__ While Yozons does not provide operations or ongoing support for open source deployments, Yozons can install the latest release of Open eSignForms on your **NEWLY DEPLOYED Amazon EC2 Linux instance** for a one-time, fixed fee of $400.  We recommend nothing smaller than a 2GB RAM server (t2.small). [Contact us for details](mailto:mailto:open-esign@yozons.com?subject=Purchase%20Amazon%20EC2%20Linux%20installation&body=I%20would%20like%20to%20pay%20%24400%20for%20an%20AGPL%20%28open%20source%20deployment%29%20installation%20of%20Open%20eSignForms%20on%20my%20newly%20deployed%20Amazon%20EC2%20Linux%20instance.%20%20I%20understand%20that%20the%20Linux%20instance%20should%20be%20a%20fresh%20load%20without%20any%20other%20applications%20running%20on%20it%20to%20avoid%20component%20version%20and%20configuration%20mismatches.).  Just provision your Linux server, do not install any additional software, give it a host name (DNS server name that points to your instance's IP address), open up SSH for us to do remote logins to install, and we'll take care of the installation (root shell access is required via 'su' or 'sudo' -- you can remove this access afterwards).
+[Yozons offers low-cost hosted commercially licensed and supported solutions](https://www.yozons.com/#pricing) for those who prefer to just get up-and-running. Yozons also offers private web servers for those who want their own domain name (and SSL cert).
 
 # Details
 
@@ -88,7 +86,7 @@ bcprov-jdk15on-*.jar,bcpkix-jdk15on-*.jar,libphonenumber-*.jar,postgresql-*.jar,
 
     <Connector port="8443" protocol="HTTP/1.1" SSLEnabled="true" scheme="https" secure="true" maxThreads="200"
                connectionTimeout="20000" acceptorThreadCount="2" URIEncoding="UTF-8" maxPostSize="10485760"
-               compression="on" compressibleMimeType="text/html,text/xml,text/plain,application/xml,application/json,application/javascript,application/pdf">
+               compression="on" compressibleMimeType="text/html,text/css,text/xml,text/plain,application/xml,application/json,application/javascript,application/pdf">
         <SSLHostConfig certificateVerification="none" protocols="TLSv1.2,TLSv1.3" honorCipherOrder="true"
                        ciphers="TLS_AES_128_GCM_SHA256,
 TLS_AES_256_GCM_SHA384,
