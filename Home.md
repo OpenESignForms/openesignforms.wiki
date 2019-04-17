@@ -16,7 +16,7 @@ Use the Pages links on the right side for a complete list of wikis.
   * [Reports and Transaction Setup Guide for Open eSignForms](ReportsAndTransactionSetup)
   * [Point & Click Programming Integration API Guide](ProgrammingGuide_Integration_API)
   * [Configuring wkhtmltopdf on Linux](wkhtmltopdf)
-  * [Installation instructions](InstallationUsingVaadin7)
+  * [Installation instructions](InstallationUsingVaadin7-(obsolete))
   * [Create a new user account](Create-new-user-account)
   * [Encoding name-value pairs for use in URLs and in HTTP(S) POST bodies](URL-Encoding-Name-Value-Params-for-HTTP-GET-POST)
   * [Tips for adding a new field type](Add-New-Field-Type-to-OpenESF-platform)
