@@ -593,6 +593,13 @@ There's a conflict between iptables and firewalld.  To use iptables and not fire
 systemctl stop firewalld
 systemctl mask firewalld
 ```
+Activate iptables (if necessary)
+
+```
+yum install iptables-services
+systemctl enable iptables
+systemctl start iptables
+```
 
 ----------
 
