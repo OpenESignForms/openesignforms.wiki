@@ -1,12 +1,12 @@
 # URL Encoding Name Value Params for HTTP GET POST
 
 <table><tr>
-<td><a href="http://open.esignforms.com" alt="OpenESF logo"><img src="http://open.esignforms.com/images/OpenESignFormsLogo.gif"/></a></td>
+<td><a href="https://www.yozons.com" alt="ESF logo"><img src="https://open.esignforms.com/images/YozonsESignFormsLogo.gif"/></a></td>
 <td>&nbsp; &nbsp; &nbsp; &nbsp; is brought to you by &nbsp; &nbsp; &nbsp; &nbsp;</td>
-<td><a href="http://www.yozons.com" alt="Yozons logo"><img src="http://www.yozons.com/images/logoSmall.gif"/></a></td>
+<td><a href="https://www.yozons.com" alt="Yozons logo"><img src="https://www.yozons.com/images/logoSmall.gif"/></a></td>
 </tr></table>
 
-This is a useful tip for those who do integration with Open eSignForms.  When you post data (or add to an URL), both the parameter name and parameter value should be URL encode.
+This is a useful tip for those who do integration with Yozons eSignForms.  When you post data (or add to an URL), both the parameter name and parameter value should be URL encode.
 
 Source is from PayPal: https://developer.paypal.com/docs/classic/api/NVPAPIOverview/
 
