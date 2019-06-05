@@ -1,10 +1,10 @@
 <table><tr>
-<td><a href="http://open.esignforms.com" alt="OpenESF logo"><img src="http://open.esignforms.com/images/OpenESignFormsLogo.gif"/></a></td>
+<td><a href="https://www.yozons.com" alt="ESF logo"><img src="https://open.esignforms.com/images/YozonsESignFormsLogo.gif"/></a></td>
 <td>&nbsp; &nbsp; &nbsp; &nbsp; is brought to you by &nbsp; &nbsp; &nbsp; &nbsp;</td>
-<td><a href="http://www.yozons.com" alt="Yozons logo"><img src="http://www.yozons.com/images/logoSmall.gif"/></a></td>
+<td><a href="https://www.yozons.com" alt="Yozons logo"><img src="https://www.yozons.com/images/logoSmall.gif"/></a></td>
 </tr></table>
 
-# System Administrator's Guide for Open eSignForms
+# System Administrator's Guide for Yozons eSignForms
 
 ### How-To Guides
   * [Concepts, Tips & Tricks](HowToGuides) (Read first)
@@ -27,7 +27,7 @@ See the [User Guide](UserGuide) for common user activities, or the [Point & Clic
 
 # Users and Groups Overview
 
-A key concept in Open eSignForms is that permissions are assigned to Groups, and Users are assigned to Groups. Therefore, a User has the sum of permissions for all groups he or she belongs in.  The pseudo-group (no need to define) `ESF/Groups/AllUsers` will appear in group selection lists which effectively means "all users."
+A key concept in eSignForms is that permissions are assigned to Groups, and Users are assigned to Groups. Therefore, a User has the sum of permissions for all groups he or she belongs in.  The pseudo-group (no need to define) `ESF/Groups/AllUsers` will appear in group selection lists which effectively means "all users."
 
 All deployments will have the **System/Administrator** group. It has access to all regular`*` users and groups. We recommend at least the following additional groups be created:
   1. A group for your company or department, such as MyCompany. You can put all users who belong into this group.
@@ -346,8 +346,8 @@ Under **System config->Deployment** you can view and modify certain deployment p
   * The **Start year** is the year your deployment was installed.
   * The **Installation date** is the date your deployment was installed.
   * The **Context path** is the URL path name appended to the 'Website URL Protocol+Address' to indicate your web application instance.
-  * The **License** specifies whether your system is running under the open source AGPL license, in which case you must provide source code for the application as well as all programming of documents you create, or if you have a commercial license based on number of users or database size.
-  * The **License size** is 0 for open source users, or specifies the maximum number of users or database size (in MB) of your license. Note that exceeding the maximum will not affect the system operation, but additional licensing fees will apply on renewal.
+  * The **License** specifies the license your system is running under, including if you have a commercial license based on number of users or database size.
+  * The **License size** specifies the maximum number of users or database size (in MB) of your license. Note that exceeding the maximum will not affect the system operation, but additional licensing fees will apply on renewal.
   * The **Default session timeout** specifies the default web application session timeout in minutes. Most use 30 minutes. It should be long enough for a typical party to process your electronic documents. If a party is processing a document and does not interact with the server in this many minutes, the session will be terminated and the party will have to restart access.
   * The **User session timeout** specifies the web application session timeout in minutes for users who have logged in. This is often used to ensure that users who login have a shorter timeout than parties who are invited to sign your documents.
   * The **Retain stats logs** specifies how many days to keep usage statistics.
@@ -369,7 +369,7 @@ Under **System config->Stats** you can view statistics related to your system ac
 ![](http://open.esignforms.com/images/HowToGuidesWiki/deploymentStats.png)
 
 Under the **System** column:
-  * **Version** is the Open eSignForms application version. This is also displayed at the bottom right of the application window and you can click on the version to see the version history. ![](http://open.esignforms.com/images/HowToGuidesWiki/copyrightAndVersion.png)
+  * **Version** is the eSignForms application version. This is also displayed at the bottom right of the application window and you can click on the version to see the version history. ![](http://open.esignforms.com/images/HowToGuidesWiki/copyrightAndVersion.png)
   * **System started** is the date+time when the application was last started.
   * **Java version** is the [Java](http://java.sun.com) version used to run your application.
   * **JVM Memory** is the amount of memory assigned to Java, as well as the maximum specified it can use. If the amount used reaches the maximum, garbage collection takes place to try to reduce the amount of memory in use.  This is for all web applications.
@@ -506,7 +506,7 @@ The optional **HtmlToPdf** property set may be used to override some aspects of 
 
 # XML Digital Signatures
 
-Open eSignForms uses industry standard XML Digital Signatures to create reliable records of every step of a transaction. Our digital signatures use the most powerful digital signatures on the marketplace today with 4096-bit RSA keys over SHA-512 hashes.
+eSignForms uses industry standard XML Digital Signatures to create reliable records of every step of a transaction. Our digital signatures use the most powerful digital signatures on the marketplace today with 4096-bit RSA keys over SHA-512 hashes.
 
 As each party completes a given document, the HTML sent to the party's web browser is captured and digitally signed along with an accurate timestamp providing an electronic record that cannot be subsequently changed without detection.
 
@@ -518,7 +518,7 @@ You can see the snapshot XML from the details page of a given transaction, wheth
 
 The downloaded XML file contains the digital signature that can be re-verified independently to prove it's the original. It includes both the data in the document as well as the HTML the user saw when completing the document.
 
-The downloaded snapshot XML file contains the public key that is uniquely associated with each deployment of Open eSignForms. Here's an example showing the key value (the RSA public key used) as well as the signature seal:
+The downloaded snapshot XML file contains the public key that is uniquely associated with each deployment of eSignForms. Here's an example showing the key value (the RSA public key used) as well as the signature seal:
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/xmlDigitalSignatureKeys.png)
 
