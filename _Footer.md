@@ -1,1 +1,1 @@
-Documentation for [Open eSignForms](https://open.esignforms.com) by [Yozons Inc.](https://www.yozons.com/)
+Documentation for eSignForms by [Yozons Inc.](https://www.yozons.com/)
