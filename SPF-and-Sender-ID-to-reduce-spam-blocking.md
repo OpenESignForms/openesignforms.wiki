@@ -1,7 +1,7 @@
 <table><tr>
-<td><a href="http://open.esignforms.com" alt="OpenESF logo"><img src="http://open.esignforms.com/images/OpenESignFormsLogo.gif"/></a></td>
+<td><a href="https://www.yozons.com" alt="ESF logo"><img src="https://open.esignforms.com/images/YozonsESignFormsLogo.gif"/></a></td>
 <td>&nbsp; &nbsp; &nbsp; &nbsp; is brought to you by &nbsp; &nbsp; &nbsp; &nbsp;</td>
-<td><a href="http://www.yozons.com" alt="Yozons logo"><img src="http://www.yozons.com/images/logoSmall.gif"/></a></td>
+<td><a href="https://www.yozons.com" alt="Yozons logo"><img src="https://www.yozons.com/images/logoSmall.gif"/></a></td>
 </tr></table>
 
 # SPF and Sender ID setup to reduce spam-blocking
@@ -44,7 +44,7 @@ Unfortunately, some email receiving systems implement Sender ID, a now-defunct s
 
     "spf2.0/pra"
 
-Some choose to define their Sender ID `spf2.0/pra` record to be just like their SPF `v=spf1` record, which may be okay for you, but it also may be causing unexpected issues with services like Open eSignForms that send out emails with a valid return-path (`MAIL FROM`) in the envelope and a `Sender:` header, though the `FROM` header may vary depending on who you'd like to appear as the FROM email address.
+Some choose to define their Sender ID `spf2.0/pra` record to be just like their SPF `v=spf1` record, which may be okay for you, but it also may be causing unexpected issues with services like Yozons eSignForms that send out emails with a valid return-path (`MAIL FROM`) in the envelope and a `Sender:` header, though the `FROM` header may vary depending on who you'd like to appear as the FROM email address.
 
 # Review
 
