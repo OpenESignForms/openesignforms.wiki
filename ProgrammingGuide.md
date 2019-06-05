@@ -1,10 +1,10 @@
 <table><tr>
-<td><a href="https://open.esignforms.com" alt="OpenESF logo"><img src="https://open.esignforms.com/images/OpenESignFormsLogo.gif"/></a></td>
+<td><a href="https://www.yozons.com" alt="ESF logo"><img src="https://open.esignforms.com/images/YozonsESignFormsLogo.gif"/></a></td>
 <td>&nbsp; &nbsp; &nbsp; &nbsp; is brought to you by &nbsp; &nbsp; &nbsp; &nbsp;</td>
 <td><a href="https://www.yozons.com" alt="Yozons logo"><img src="https://www.yozons.com/images/logoSmall.gif"/></a></td>
 </tr></table>
 
-# Point & Click Programming Guide for Open eSignForms
+# Point & Click Programming Guide for Yozons eSignForms
 
 ### How-To Guides
   * [Concepts, Tips & Tricks](HowToGuides) (Read first)
@@ -64,9 +64,9 @@
 
 All customization and programming of documents, workflows and emails is done through the web-based interface. **No programmers are needed.** For those who prefer to have professional help, though, Yozons has partnered with other companies that offer professional services to handle all of your needs, or perhaps to get you started so that you can then just make new versions as necessary going forward.
 
-The joy, power and control of Open eSignForm's Point & Click Programming is unique. Those who have outgrown the limitations of mass-marketed, one-size-fits-all alternatives will be favorably impressed by our alternative. The most "tricky" part when building a document is to use notation like `'${firstName}'` in your document where you want an input field to enter someone's first name. Check out our [Programming Tutorial](ProgrammingTutorial) for a step-by-step learning approach.
+The joy, power and control of eSignForm's Point & Click Programming is unique. Those who have outgrown the limitations of mass-marketed, one-size-fits-all alternatives will be favorably impressed by our alternative. The most "tricky" part when building a document is to use notation like `'${firstName}'` in your document where you want an input field to enter someone's first name. Check out our [Programming Tutorial](ProgrammingTutorial) for a step-by-step learning approach.
 
-Open eSignForms was, in 2011, initially created based on over 10 years of developing hand-coded (in Java and JSP), custom electronic signature and electronic contracting solutions for thousands of customers across a wide range of verticals. It all started with GE Capital, then Schwab, Enterprise, Citrix, Pitney Bowes, several colleges and universities, and eventually a large number of financing companies, sales departments, HR departments, consulting and other small businesses. 
+Yozons eSignForms was, in 2011, initially created based on over 10 years of developing hand-coded (in Java and JSP), custom electronic signature and electronic contracting solutions for thousands of customers across a wide range of verticals. It all started with GE Capital, then Schwab, Enterprise, Citrix, Pitney Bowes, several colleges and universities, and eventually a large number of financing companies, sales departments, HR departments, consulting and other small businesses. 
 
 Even Yozons found it hard to keep a large group of dedicated, talented software professionals who could meet the growing demand for our custom-built solutions, and we charge $175 to $250 per hour. The only solution was to stop training yet another programmer, and instead focus on making customized solutions a do-it-yourself option, with no programming experience required.
 
@@ -206,7 +206,7 @@ Click on one of the following to program that type of component:
 
 Click on **Documents** to show all documents in the selected library.
 
-Creating documents is the focus of programming on Open eSignForms. Everything begins with a document.  Here's a document list along with the versions associated with the selected document (Selected document CustomDocumentForSignature, Version 2 in Test mode):
+Creating documents is the focus of programming on eSignForms. Everything begins with a document.  Here's a document list along with the versions associated with the selected document (Selected document CustomDocumentForSignature, Version 2 in Test mode):
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/documentVersionList.png)
 
@@ -1152,7 +1152,7 @@ To show a given set of HTML depending on whether a given form field has a specif
 JavaScript code runs after a page is rendered in the party's web browser. Changes are reflected immediately in the document without any changes being sent to the server until a button is clicked.  If a party has disabled JavaScript in his/her web browser, this code will have no effect.
 
 ##### Change HTML shown based on a Checkbox
-To change the HTML shown based on whether a Checkbox is checked, using JavaScript so it changes immediately, not just on page review, Open eSignForm provides a JavaScript method `esf.setupDisplayIfChecked(checkboxName,elemIdToShowIfChecked,currentCheckboxFieldValue,checkboxValueWhenChecked)` to enable this.  In this example, we have a field `cb` defined as a Checkbox field that is configured to have the value 'Cool' when checked, and the `div` with id 'showChecked' is not initially displayed and is only shown if and when the user checks 'cb':
+To change the HTML shown based on whether a Checkbox is checked, using JavaScript so it changes immediately, not just on page review, eSignForm provides a JavaScript method `esf.setupDisplayIfChecked(checkboxName,elemIdToShowIfChecked,currentCheckboxFieldValue,checkboxValueWhenChecked)` to enable this.  In this example, we have a field `cb` defined as a Checkbox field that is configured to have the value 'Cool' when checked, and the `div` with id 'showChecked' is not initially displayed and is only shown if and when the user checks 'cb':
 
     <div>${cb}</div>
     <div id="showChecked" style="display:none;">
@@ -1163,7 +1163,7 @@ To change the HTML shown based on whether a Checkbox is checked, using JavaScrip
     </script>
 
 ##### Change HTML shown based on Yes-No radio button clicks
-To change the HTML shown based on which Yes or No radio button is clicked, using JavaScript so it changes immediately, not just on page review, Open eSignForm provides a JavaScript method `esf.setupDisplayIfYesNoRadioButtonGroupIsYes(yesNoRadioButtonGroupName,elemIdToShowIfYes,currentRadioButtonGroupFieldValue)` to enable it.  The value of 'Yes' is based on the currentRadioButtonGroupFieldValue's lowercase value starting with 'y' or 't' or '1'.  In this example, we have a radio button group field `rb` with two radio buttons `rbYes` and `rbNo` defined so that `rbYes` sets the field group `rb` to 'Y' or 'Yes', and the div with id 'showYes' is not initially displayed and is only shown if or when the user selects the 'rbYes' radio button:
+To change the HTML shown based on which Yes or No radio button is clicked, using JavaScript so it changes immediately, not just on page review, eSignForm provides a JavaScript method `esf.setupDisplayIfYesNoRadioButtonGroupIsYes(yesNoRadioButtonGroupName,elemIdToShowIfYes,currentRadioButtonGroupFieldValue)` to enable it.  The value of 'Yes' is based on the currentRadioButtonGroupFieldValue's lowercase value starting with 'y' or 't' or '1'.  In this example, we have a radio button group field `rb` with two radio buttons `rbYes` and `rbNo` defined so that `rbYes` sets the field group `rb` to 'Y' or 'Yes', and the div with id 'showYes' is not initially displayed and is only shown if or when the user selects the 'rbYes' radio button:
 
     <div>${rbYes} &nbsp; ${rbNo}</div>
     <div id="showYes" style="display:none;">
@@ -1284,7 +1284,7 @@ Unlike the previous example, this sets TD styles so it works well in static PDF 
 
 ## Button message sets ![](http://open.esignforms.com/images/HowToGuidesWiki/buttonMessageSetIcon.png)
 
-Button messages provides a way to customize the button labels, tooltips on the buttons, messages shown to the party about how to use the button as well as other common messages shown to parties when processing a document. Open eSignForms comes with a built-in default button messages in the **ESF/Library/Template** library called **ESF_DefaultButtonMessage**.
+Button messages provides a way to customize the button labels, tooltips on the buttons, messages shown to the party about how to use the button as well as other common messages shown to parties when processing a document. eSignForms comes with a built-in default button messages in the **ESF/Library/Template** library called **ESF_DefaultButtonMessage**.
 
 Also, the buttons added to your documents during run-time are placed in a P tag (`<p class="buttons">`), so you can use your own CSS to control them. For example, by adding this to your document, you can center the buttons:
 
@@ -1371,7 +1371,7 @@ Under the **General messages shown to parties** section are the messages shown t
 
 ## Document styles ![](http://open.esignforms.com/images/HowToGuidesWiki/documentStylesIcon.png)
 
-Document styles provides basic control of the look of your documents. They specify CSS (Cascading Style Sheets) rules. By using a common set of styles, documents will have a consistent look. Open eSignForms comes with a built-in default style in the **ESF/Library/Template** library called **ESF_DefaultDocumentStyle**. It is a clean, modern look.
+Document styles provides basic control of the look of your documents. They specify CSS (Cascading Style Sheets) rules. By using a common set of styles, documents will have a consistent look. eSignForms comes with a built-in default style in the **ESF/Library/Template** library called **ESF_DefaultDocumentStyle**. It is a clean, modern look.
 
 The values associated with the styles can be seen in the **ESF/Library/Template's** drop downs.
 
@@ -2443,7 +2443,7 @@ For all of the following fields, the user should enter the billing information, 
   * For **Show on failure** enter an error message (with field specs if desired) that will be displayed if there's an error with the charge.  Showing an error message on failure when done under an event like "Party reviewed document" or "Party completed document", the party will see the error and be allowed to fix it and try again.
   * For **PayPal API** choose either Payflow Pro API or DoDirectPayment API as you have signed up for with PayPal.
 
-On a successful payment, the PAYPAL_TRANSACTIONID field will be set with the transaction id (not to be confused with the Open eSignForms transaction id related to your completed form) returned. It will be blank on error.
+On a successful payment, the PAYPAL_TRANSACTIONID field will be set with the transaction id (not to be confused with the eSignForms transaction id related to your completed form) returned. It will be blank on error.
 
 On error (no charge takes place), the PAYPAL_EXCEPTION field will be set with the error returned by PayPal. It will be blank on success.
 
