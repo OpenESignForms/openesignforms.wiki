@@ -1,10 +1,10 @@
 <table><tr>
-<td><a href="http://open.esignforms.com" alt="OpenESF logo"><img src="http://open.esignforms.com/images/OpenESignFormsLogo.gif"/></a></td>
+<td><a href="https://www.yozons.com" alt="ESF logo"><img src="https://open.esignforms.com/images/YozonsESignFormsLogo.gif"/></a></td>
 <td>&nbsp; &nbsp; &nbsp; &nbsp; is brought to you by &nbsp; &nbsp; &nbsp; &nbsp;</td>
-<td><a href="http://www.yozons.com" alt="Yozons logo"><img src="http://www.yozons.com/images/logoSmall.gif"/></a></td>
+<td><a href="https://www.yozons.com" alt="Yozons logo"><img src="https://www.yozons.com/images/logoSmall.gif"/></a></td>
 </tr></table>
 
-# Point & Click Programming Tutorial for Open eSignForms
+# Point & Click Programming Tutorial for Yozons eSignForms
 
 _**Because of the conversion from Google Code to GitHub, there are likely cross-wiki links that may be broken.  Please report to support@yozons.com any errors you find in the documentation and we'll get it fixed ASAP.  Thank you!**_
 
@@ -19,7 +19,7 @@ _**Because of the conversion from Google Code to GitHub, there are likely cross-
 
 # Introduction
 
-This tutorial assumes you have "programmer" access to Open eSignForms, so you have permission to update a library, create a package, transaction template and report. Programming is primarily about document layout and point & click configuration and can be done by anybody. There is no traditional programming involved, so you do not need to be a software developer.
+This tutorial assumes you have "programmer" access to Yozons eSignForms, so you have permission to update a library, create a package, transaction template and report. Programming is primarily about document layout and point & click configuration and can be done by anybody. There is no traditional programming involved, so you do not need to be a software developer.
 
 Of course, if you do not, this is also a useful guide to just read and see how it's done step-by-step.  Note that some screens have changed since this was created, but the procedure remains the same.
 
@@ -324,7 +324,7 @@ If your configuration was done as specified, you will see your document ready fo
 
 Enter your email address into the **Customer email** field, and enter "First test" into the **Subject** field.
 
-_Tip: We recommend you use an email address that differs from the one you login with to reduce any confusion since you will be playing both parties while testing. It's easy to create free web-based email accounts for your testing purposes, like [GMail](http://mail.google.com ), [HotMail](http://www.hotmail.com) or [Yahoo Mail](http://mail.yahoo.com).  We also recommend having at least two different browsers installed so that you can use one browser when you are acting as an Open eSignForms user, and the other browser when you are playing the other party. Fortunately, all browsers are free to install. We recommend [Chrome](https://www.google.com/chrome) and [Firefox](http://www.mozilla.org/en-US/firefox/new/), but [Safari](http://www.apple.com/safari/download/), [IE](http://windows.microsoft.com/en-us/internet-explorer/products/ie/home) and [Opera](http://www.opera.com/) all work well, too._
+_Tip: We recommend you use an email address that differs from the one you login with to reduce any confusion since you will be playing both parties while testing. It's easy to create free web-based email accounts for your testing purposes, like [GMail](http://mail.google.com ), [HotMail](http://www.hotmail.com) or [Yahoo Mail](http://mail.yahoo.com).  We also recommend having at least two different browsers installed so that you can use one browser when you are acting as an eSignForms user, and the other browser when you are playing the other party. Fortunately, all browsers are free to install. We recommend [Chrome](https://www.google.com/chrome) and [Firefox](http://www.mozilla.org/en-US/firefox/new/), but [Safari](http://www.apple.com/safari/download/), [IE](http://windows.microsoft.com/en-us/internet-explorer/products/ie/home) and [Opera](http://www.opera.com/) all work well, too._
 
 You can copy and paste the following pseudo-agreement into the editor window:
 
@@ -332,7 +332,7 @@ You can copy and paste the following pseudo-agreement into the editor window:
 ----
 This non-disclosure agreement is made and entered into today by and between, MyCompany, Inc. (Company, we, our) and YourCompany, LLC (you, your). 
 
-This agreement is entered into so that our companies can exchange information, often confidential, in order to pursue a business relationship. **This agreement is not legally binding on any parties as it is being used solely for the purpose of an Open eSignForms tutorial.**
+This agreement is entered into so that our companies can exchange information, often confidential, in order to pursue a business relationship. **This agreement is not legally binding on any parties as it is being used solely for the purpose of an eSignForms tutorial.**
 
 1) You agree to keep all materials secure and confidential. You agree not to share our materials with any party who is not covered by this non-disclosure agreement.
 
@@ -625,7 +625,7 @@ In **Text version:** copy from below and paste in it:
 
 ```
 ----
-An electronic document has been created for you to process on the Open eSignForms system for ${property:MyCompany.InformalName}.
+An electronic document has been created for you to process on the eSignForms system for ${property:MyCompany.InformalName}.
 
 To view and/or process this document, please click:
 
@@ -646,7 +646,7 @@ ${property:MyCompany.UserSupportEmail}
 In **HTML version:** copy the HTML code from below and paste it in. However, because this already is in HTML, you'll want to click the **Source** button in the editor (it will highlight when in Source mode) first and then paste the HTML in.
 
 ```
-<p>An electronic document has been created for you to process on the Open eSignForms system for ${property:MyCompany.InformalName}.<br />
+<p>An electronic document has been created for you to process on the eSignForms system for ${property:MyCompany.InformalName}.<br />
 <br />
 <a href="${LINK}">Click here to view and/or process this document</a></p>
 <p>Our system will guide you through this process so it will only take a few minutes.</p>
