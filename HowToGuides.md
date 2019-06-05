@@ -1,10 +1,10 @@
 <table><tr>
-<td><a href="http://open.esignforms.com" alt="OpenESF logo"><img src="http://open.esignforms.com/images/OpenESignFormsLogo.gif"/></a></td>
+<td><a href="https://www.yozons.com.com" alt="ESF logo"><img src="https://open.esignforms.com/images/YozonsESignFormsLogo.gif"/></a></td>
 <td>&nbsp; &nbsp; &nbsp; &nbsp; is brought to you by &nbsp; &nbsp; &nbsp; &nbsp;</td>
-<td><a href="http://www.yozons.com" alt="Yozons logo"><img src="http://www.yozons.com/images/logoSmall.gif"/></a></td>
+<td><a href="https://www.yozons.com" alt="Yozons logo"><img src="https://www.yozons.com/images/logoSmall.gif"/></a></td>
 </tr></table>
 
-# How-To Guide: Concepts, Tips & Tricks for Open eSignForms
+# How-To Guide: Concepts, Tips & Tricks for Yozons eSignForms
 
 _**Because of the conversion from Google Code to GitHub, there are likely cross-wiki links that may be broken.  Please report to support@yozons.com any errors you find in the documentation and we'll get it fixed ASAP.  Thank you!**_
 
@@ -19,11 +19,11 @@ _**Because of the conversion from Google Code to GitHub, there are likely cross-
 
 # Introduction
 
-Thank you for using [Open eSignForms](http://open.esignforms.com )&trade; by [Yozons](http://www.yozons.com)&trade;. We hope this and related guides will make it easy to learn how to use the various features this powerful, web-based electronic contracting software provides -- all at your fingertips through our point & click programming interface. No programmers are needed, yet you get a fully branded and customized solution! 
+Thank you for using Yozons eSignForms&trade; by [Yozons](https://www.yozons.com)&trade;. We hope this and related guides will make it easy to learn how to use the various features this powerful, web-based electronic contracting software provides -- all at your fingertips through our point & click programming interface. No programmers are needed, yet you get a fully branded and customized solution! 
 
 See our [YouTube video](http://www.youtube.com/watch?v=Au6FMeautUI&hd=1) for a 15-minute overview tour. Or check out our selection of [How-To Videos on YozonsHTV](http://www.youtube.com/user/YozonsHTV#g/a ).  Check out our [Programming Tutorial](ProgrammingTutorial) for a step-by-step learning approach.
 
-With Open eSignForms:
+With eSignForms:
   * E-Contracting on Purpose&trade;(SM)
   * Free forms to get you started
   * You stay in control
@@ -34,7 +34,7 @@ With Open eSignForms:
   * No pressure sales
   * Easy to budget: no variable per-user or per-transaction charges
   * No crippled or limited versions to avoid free-bait-then-pricy-upgrade schemes
-  * Freedom of choice: free open source or our fair, uniform, commercial subscription pricing with our hosting or on your own server
+  * Freedom of choice: fair, uniform, commercial subscription pricing with our hosting or on your own server
   * Privacy is built-in: SSL/TLS over the Internet, AES on disk, RSA+SHA XML digital signatures
   * Remain independent: no mixing of your users and your data with other customers
   * Do-it-yourself or hire a professional partner to help
@@ -43,18 +43,15 @@ With Open eSignForms:
   * Easy integration: add a link to your existing web site or emails; post the data from existing applications; have your users start it directly from the application
 
 # Background
-Open eSignForms is based on over 10 years of experience building thousands of custom electronic signature solutions across a wide variety of industries and company sizes, from our start in 2001 with the Fortune 1 company to myriad 1-person companies. Our target market is primarily small businesses and departments of larger corporations that have 1-500 users who need to process documents repeatedly. Very small users are certainly welcome, but there are a multitude of free services for those individuals who need to do only 5 or fewer documents per month.
+eSignForms is based on over 10 years of experience building thousands of custom electronic signature solutions across a wide variety of industries and company sizes, from our start in 2001 with the Fortune 1 company to myriad 1-person companies. Our target market is primarily small businesses and departments of larger corporations that have 1-500 users who need to process documents repeatedly. Very small users are certainly welcome, but there are a multitude of free services for those individuals who need to do only 5 or fewer documents per month.
 
 Our users have streamlined their processes with sales agreements, HR and employee documents, federal and state W-4, I-9, W-9s, property rentals, school applications, financing documents, debt consolidation, non-disclosure agreements, licensing agreements, partnership documents, stockholder communications, student loans, pretty much any document you have and want to make available for rapid completion and easy searching.
-
-# License (Open Source or Commercial) 
-As **open source** software under the [GNU Affero GPL (AGPL)](http://open.esignforms.com/agpl.txt), you are free to download and install and use as you see fit so long as the forms you program are made available along with our source code to your users. _A **commercial license** is also available for those who prefer it._
 
 # Hosting services
 Hosting services are available on a shared server, or a private web server using your domain name, or we can install it on your own Linux server in your data center. These all come with a traditional commercial license, technical support services, priority enhancements, and are _only available from Yozons_ with [pricing shown on the Yozons electronic signature web site](https://www.yozons.com/#pricing).
 
 # Production versus Test
-The concept of Production versus Test is used throughout Open eSignForms. This is a simple, but powerful, mechanism that allows you to keep Production transactions (those your business relies upon) separate from Test transactions (those you create while testing new documents, making changes, etc.).  Reports and To Do allow you to view one type or the other, but they are never mixed together.
+The concept of Production versus Test is used throughout eSignForms. This is a simple, but powerful, mechanism that allows you to keep Production transactions (those your business relies upon) separate from Test transactions (those you create while testing new documents, making changes, etc.).  Reports and To Do allow you to view one type or the other, but they are never mixed together.
 
 Test and Production transactions have distinct retention values so you may decide you want to keep your test transactions around for only 7 days, but you might keep your production transactions forever, or at least for as many years as you think you'll need them.
 
@@ -81,7 +78,7 @@ You can control the transaction status from the [Reports](UserGuide#Reports) or 
 
 # Types of users: User, All Users, External Users
 
-In Open eSignForms, we use the term "user" to mean a user who has a login account to the application.
+In eSignForms, we use the term "user" to mean a user who has a login account to the application.
 
 The term "all users" means all users who have a login to the application _**and**_ are visible to you (meaning that you can see the users in a list of users). This is important because, for example, when you run a report across "all users," it's not literally all users who have a login, unless you are the system administrator who can see all such accounts, but just across all users who you are authorized to know about. So if you create a group and put 5 users in that group, and then you create a manager group who can see "all users" in that group, the manager will see just those 5 users, no matter how many actual users there are. From the manager's perspective, that is "all users."
 
@@ -171,14 +168,14 @@ Popup windows can be moved by clicking on the title bar and dragging it.  Popup 
 <a name="EsfNames_and_PathNames"/>
 
 ## `EsfNames and PathNames` 
-**EsfName** and the related **PathName** are used throughout to name objects in Open eSignForms. An EsfName is 1-50 upper and lowercase letters, starting with a letter, having no spaces, but allowing an underbar. The names must be unique for each object type, and names are not case sensitive, so ESFNAME and EsfName and esfname would be considered duplicates. Examples of valid EsfNames are: ExampleName, example_name and Example_1.  
+**EsfName** and the related **PathName** are used throughout to name objects in eSignForms. An EsfName is 1-50 upper and lowercase letters, starting with a letter, having no spaces, but allowing an underbar. The names must be unique for each object type, and names are not case sensitive, so ESFNAME and EsfName and esfname would be considered duplicates. Examples of valid EsfNames are: ExampleName, example_name and Example_1.  
 
 Some objects support a PathName, which is a series of one or more EsfNames separate by the slash character: */*  Examples of valid path names are: Simple_pathname, Company1/ExampleName, This/Is/Also/Valid.
 
 We use this format because it's a semi-universal valid naming convention for Java programming variables, JavaScript variables and functions, CSS class names, HTML names, SQL names, etc.
 
 ## IDs or UIDs 
-Open eSignForms makes extensive use of standards-based, globally unique identifiers that are 16 bytes long. All records/objects are assigned such a ID and are often displayed for debugging purposes on various screens.  A typical looking UID is: `6dfe4d5e-7be6-425c-b083-be5223d032f0`. As part of the UID is randomly generated, you will not see any pattern in IDs as they are assigned. The ID is mostly used for finding the related record in the database when some issue arises that requires debugging the platform code.
+eSignForms makes extensive use of standards-based, globally unique identifiers that are 16 bytes long. All records/objects are assigned such a ID and are often displayed for debugging purposes on various screens.  A typical looking UID is: `6dfe4d5e-7be6-425c-b083-be5223d032f0`. As part of the UID is randomly generated, you will not see any pattern in IDs as they are assigned. The ID is mostly used for finding the related record in the database when some issue arises that requires debugging the platform code.
 
 ## List of Records and Form Editing 
 
@@ -250,7 +247,7 @@ Generally, you can hover your mouse over such a field for a tips reminder. If it
 
 PDF is a document format used by many legacy applications. While it has nice traits, the files are substantially larger than the native, HTML standard documents.
 
-To support legacy applications and provide an easy independent copy for users to download and keep for themselves, agreements can be exported in PDF format. All PDF files are digitally signed using the Open eSignForms deployment's self-signed X.509 digital certificate that represents the same public key as used for [XML digital signatures](SystemAdminGuide#XML_Digital_Signatures) on the original HTML documents.
+To support legacy applications and provide an easy independent copy for users to download and keep for themselves, agreements can be exported in PDF format. All PDF files are digitally signed using the eSignForms deployment's self-signed X.509 digital certificate that represents the same public key as used for [XML digital signatures](SystemAdminGuide#XML_Digital_Signatures) on the original HTML documents.
 
 ## Instructing Adobe Reader to trust your signature keys 
 
@@ -274,7 +271,7 @@ Click on the "Certificate Details..." link under "Signature Details" section to 
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/pdfSignatureCertificateViewer.png)
 
-Note that it shows that the intended usage for the keys is to "Sign transaction, Sign document" which is precisely what Open eSignForms is using it for.  
+Note that it shows that the intended usage for the keys is to "Sign transaction, Sign document" which is precisely what eSignForms is using it for.  
 
 Feel free to examine the other tabs on the Certificate Viewer, but to add the certificate to your PDF trust store, click on the **Trust** tab and then click the **Add to Trusted Identities...** button, then the **OK** button to import the certificate:
 
@@ -290,8 +287,8 @@ Come and see our list of How-To Videos on `YouTube` on our [YozonsHTV Channel](h
 
 # Contact Yozons
 
-Feel free to [contact Yozons](http://www.yozons.com/#contact) for inquiries regarding [pricing or professional services](http://www.yozons.com/#pricing).
+Feel free to [contact Yozons](https://www.yozons.com/#contact) for inquiries regarding [pricing or professional services](https://www.yozons.com/#pricing).
 
-Please use our [Forum](https://groups.google.com/forum/#!forum/openesignformsdev) to view previous questions and answers or to ask your own question or even answer questions as you gain expertise. It takes a community to continually improve Open eSignForms, and we appreciate your help in making Open eSignForms the most useful electronic contracting platform available.
+Please use our [Forum](https://groups.google.com/forum/#!forum/yozonsesignforms) to view previous questions and answers or to ask your own question or even answer questions as you gain expertise. It takes a community to continually improve eSignForms, and we appreciate your help in making eSignForms the most useful electronic contracting platform available.
 
 We really do appreciate all of our users who help make things better with positive comments and feedback that help improve the technology.
