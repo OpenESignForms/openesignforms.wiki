@@ -1,7 +1,7 @@
 <table><tr>
-<td><a href="http://open.esignforms.com" alt="OpenESF logo"><img src="http://open.esignforms.com/images/OpenESignFormsLogo.gif"/></a></td>
+<td><a href="https://www.yozons.com" alt="ESF logo"><img src="https://open.esignforms.com/images/YozonsESignFormsLogo.gif"/></a></td>
 <td>&nbsp; &nbsp; &nbsp; &nbsp; is brought to you by &nbsp; &nbsp; &nbsp; &nbsp;</td>
-<td><a href="http://www.yozons.com" alt="Yozons logo"><img src="http://www.yozons.com/images/logoSmall.gif"/></a></td>
+<td><a href="https://www.yozons.com" alt="Yozons logo"><img src="https://www.yozons.com/images/logoSmall.gif"/></a></td>
 </tr></table>
 
 # Point & Click Programming Integration API Guide
@@ -19,7 +19,7 @@ _**Because of the conversion from Google Code to GitHub, there are likely cross-
 
 # Integration Interface (API)
 
-There are various ways to integrate other applications and web sites with Open eSignForms. They all assume the ability to access HTTPS links to the web site.
+There are various ways to integrate other applications and web sites with Yozons eSignForms. They all assume the ability to access HTTPS links to the web site.
 
 <a name="start"></a>
 
@@ -43,7 +43,7 @@ _Note: The name and value of all params must be [URLEncodingNameValueParams URL 
 
 ## From an email you send out, inline process
 
-If you already have an email generating system, or you manually send them out, you can start a new transaction by embedding the transaction template's "Start URL" in the email you send out.  When external users click on your link, it will take them to your Open eSignForms site where they can complete and sign as necessary.
+If you already have an email generating system, or you manually send them out, you can start a new transaction by embedding the transaction template's "Start URL" in the email you send out.  When external users click on your link, it will take them to your eSignForms site where they can complete and sign as necessary.
 
 The external user will start the transaction and act as the first party defined for the package of document(s).
 
@@ -53,7 +53,7 @@ We call this "inline process" because the external user works on the document di
 
 ## From your web site, inline process
 
-If you already have a web site, you can start a new transaction by embedding the transaction template's "Start URL" in your web site.  When external users click on your link, it will take them to your Open eSignForms site where they can complete and sign as necessary. The link may also be embedded in an IFRAME or FORM, with the FORM allowing you to post some initial data collected from your form or provided by your web site.
+If you already have a web site, you can start a new transaction by embedding the transaction template's "Start URL" in your web site.  When external users click on your link, it will take them to your eSignForms site where they can complete and sign as necessary. The link may also be embedded in an IFRAME or FORM, with the FORM allowing you to post some initial data collected from your form or provided by your web site.
 
 When embedding the Start URL in a web page, add the HTML attribute `rel="nofollow"` to keep search engines that will discover your web page from starting transactions.  You will also likely want such a transaction (via the package's custom logic) to auto-cancel and delete itself if the first party does not complete at least the first document within a reasonable amount of time. This will get rid of transactions accidentally started, or started before they were truly ready, or those started by things like search engines.
 
@@ -71,7 +71,7 @@ _Note 2: For those who need embedded content and are using Tomcat's org.apache.c
 
 ## From another web site or web-accessible application, inline process
 
-Like above, this processing allows you to start the transaction as a specific user of Open eSignForms rather than an external user. This is often done from other web portals and applications where the user is authenticated in that system, and now you want to tie that user together with the Open eSignForms user. The link may also be embedded in an IFRAME (see Note above) or FORM, with the FORM allowing you to post some initial data collected from your form or provided by your web site.
+Like above, this processing allows you to start the transaction as a specific user of eSignForms rather than an external user. This is often done from other web portals and applications where the user is authenticated in that system, and now you want to tie that user together with the eSignForms user. The link may also be embedded in an IFRAME (see Note above) or FORM, with the FORM allowing you to post some initial data collected from your form or provided by your web site.
 
 To do this, you must include the following two additional HTTPS POST params (we do not recommend you ever including username and passwords in the URL as those values will be recorded in web server logs as well as the user's browser cache):
 
