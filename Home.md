@@ -1,7 +1,7 @@
 <table><tr>
-<td><a href="http://open.esignforms.com" alt="OpenESF logo"><img src="http://open.esignforms.com/images/OpenESignFormsLogo.gif"/></a></td>
+<td><a href="https://www.yozons.com" alt="ESF logo"><img src="https://open.esignforms.com/images/YozonsESignFormsLogo.gif"/></a></td>
 <td>&nbsp; &nbsp; &nbsp; &nbsp; is brought to you by &nbsp; &nbsp; &nbsp; &nbsp;</td>
-<td><a href="http://www.yozons.com" alt="Yozons logo"><img src="http://www.yozons.com/images/logoSmall.gif"/></a></td>
+<td><a href="https://www.yozons.com" alt="Yozons logo"><img src="https://www.yozons.com/images/logoSmall.gif"/></a></td>
 </tr></table>
 
 Use the Pages links on the right side for a complete list of wikis.
@@ -9,14 +9,14 @@ Use the Pages links on the right side for a complete list of wikis.
 # Table of Contents
  
   * [How-To Guides: Concepts, Tips & Tricks](HowToGuides)
-  * [User's Guide for Open eSignForms](UserGuide)
-  * [System Administrator's Guide for Open eSignForms](SystemAdminGuide)
-  * [Point & Click Programming Tutorial for Open eSignForms](ProgrammingTutorial)
-  * [Point & Click Programming Guide for Open eSignForms](ProgrammingGuide)
-  * [Reports and Transaction Setup Guide for Open eSignForms](ReportsAndTransactionSetup)
+  * [User's Guide for Yozons eSignForms](UserGuide)
+  * [System Administrator's Guide for Yozons eSignForms](SystemAdminGuide)
+  * [Point & Click Programming Tutorial for Yozons eSignForms](ProgrammingTutorial)
+  * [Point & Click Programming Guide for Yozons eSignForms](ProgrammingGuide)
+  * [Reports and Transaction Setup Guide for Yozons eSignForms](ReportsAndTransactionSetup)
   * [Point & Click Programming Integration API Guide](ProgrammingGuide_Integration_API)
   * [Configuring wkhtmltopdf on Linux](wkhtmltopdf)
-  * [Installation instructions](InstallationUsingVaadin7-(obsolete))
+  * [Installation instructions](InstallationUsingVaadin8)
   * [Create a new user account](Create-new-user-account)
   * [Encoding name-value pairs for use in URLs and in HTTP(S) POST bodies](URL-Encoding-Name-Value-Params-for-HTTP-GET-POST)
   * [Tips for adding a new field type](Add-New-Field-Type-to-OpenESF-platform)
