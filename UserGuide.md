@@ -212,7 +212,7 @@ The search will select production transactions if your current mode is **PRODUCT
 
 In this example, the custom report also allows for additional fields from your data to be searched in addition to the standard search fields.
 
-Click the **Find matching** button to generate the report based on matching transactions. The list of matching transactions will appear below.
+Click the **Find matching** button to generate the report based on matching transactions. The list of matching transactions will appear below.  You can also press ENTER to run a report.
 
 Assuming at least one matching transaction was found, and you have permission, two or three additional buttons appear. Click **Export to Excel** to copy the data listed in your report into a Microsoft Excel spreadsheet.  Click **Download CSV** to copy the data listed in your report into a standard Comma-Separated-Value text file, most of which are also easily imported in a spreadsheet, which can then be used to upload that data into other systems. Note that you can re-arrange the fields, or hide some, and they will then appear in the same way in your Excel or CSV files. Click **Download archive** to download the transactions in a ZIP file for long-term storage and review offline (without access to the service).  Non-data button columns in the report are not included as they have no data value associated with them.
 
