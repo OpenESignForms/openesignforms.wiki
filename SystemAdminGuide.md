@@ -396,11 +396,12 @@ Under the **Database** column:
   * **Database size** specifies the size of your database. If you have a commercial DB license, this is important to compare with your license size.
   * **Backups/logs size** this is the additional space used to store database backups and application log files.
 
-## Usage graph sample
+### Usage graph sample
+
+The graph will show the actual numbers behind each data point if you hover your mouse over the graph.  
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/deploymentStatsUsageGraph.png)
 
-  * This graph shows the actual numbers behind each data point if you hover your mouse over the graph.  
   * The gray/blue line shows the number of transactions in your database.  
   * The red line shows your database license size in megabytes (MB).  
   * The orange line and area under it are colored to show your database license usage in megabytes (MB).
