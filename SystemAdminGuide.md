@@ -374,6 +374,7 @@ Under the **System** column:
   * **Java version** is the [Java](http://java.sun.com) version used to run your application.
   * **JVM Memory** is the amount of memory assigned to Java, as well as the maximum specified it can use. If the amount used reaches the maximum, garbage collection takes place to try to reduce the amount of memory in use.  This is for all web applications.
   * **Total threads** is the number of threads Java is using. This is for all web applications.
+  * **Usage Graphs...** is a button that will show a graph of your transaction usage, database usage and how that compares to your license size.
 
 Under the **Web server** column:
   * **Version** is the web server version, which by default is [Apache Tomcat](http://tomcat.apache.org/).
@@ -394,6 +395,15 @@ Under the **Database** column:
   * **Number of users** specifies the number of user accounts in your system. If you have a commercial users license, this is important to compare with your license size.
   * **Database size** specifies the size of your database. If you have a commercial DB license, this is important to compare with your license size.
   * **Backups/logs size** this is the additional space used to store database backups and application log files.
+
+## Usage graph sample
+
+![](http://open.esignforms.com/images/HowToGuidesWiki/deploymentStatsUsageGraph.png)
+
+  * This graph shows the actual numbers behind each data point if you hover your mouse over the graph.  
+  * The gray/blue line shows the number of transactions in your database.  
+  * The red line shows your database license size in megabytes (MB).  
+  * The orange line and area under it are colored to show your database license usage in megabytes (MB).
 
 <a name="System_logs"/>
 
