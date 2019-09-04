@@ -384,7 +384,7 @@ As `esignforms` do:
     initdb -D $PGDATA
     yostart db
     psql template1
-       ALTER USER esignforms WITH PASSWORD 'DB-ADMIN-PASSWORD-HERE';
+       ALTER ROLE esignforms WITH PASSWORD 'DB-ADMIN-PASSWORD-HERE';
     yostop db    
 ```
   * Allow for local access to all databases (for multiple deployments) by updating `data11/pg_hba.conf`:
