@@ -2352,6 +2352,7 @@ Change the **Status change type** to 'Redo document party':
   * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the document is being redone for the specified party. The reason appears in the transaction activity log.
   * For **In Documents** select one or more documents.
   * For **Parties to redo** select one or more parties to be redone for the specified document(s).  Normally, the "rejecting" party is also specified to be redone along with the party who originally completed the document.  This allows the prior completed party to redo the document, and then the party who rejected it to confirm the redone work is acceptable.
+  * Check **Reset party assignment** only when the parties being re-done aren't necessarily the same persons who originally acted in the parties' roles.  It effectively resets any user, To Do group and email address previously assigned to the selected parties to redo.  Leave this unchecked if the same person should re-do the work for the respective parties.
 
 Typically, this action is only done on the "party completed" event for the "rejecting" party who has requested that a prior party redo one or more documents.  You may only mark a completed party for redo.  The original completed party pickup code/${LINK} will change status to "Transferred for redo" and a new party link will be created to control the redo effort.
 
@@ -2372,6 +2373,7 @@ Change the **Status change type** to 'Redo party':
   * For **Status change type** choose 'Redo party'.  You use this to request that a prior completed party redo all documents to correct or otherwise make a change before resubmitting them.
   * For **Reason spec** provide a reason (it can include field specifications `${ }` for variable substitution) why the party is being redone. The reason appears in the transaction activity log.
   * For **Parties to redo** select one or more parties to redo.  Normally, the "rejecting" party is also specified to be redone along with the party who originally completed its step.  This allows the prior completed party to redo all documents, and then the party who rejected it can confirm the redone work is acceptable.
+  * Check **Reset party assignment** only when the parties being re-done aren't necessarily the same persons who originally acted in the parties' roles.  It effectively resets any user, To Do group and email address previously assigned to the selected parties to redo.  Leave this unchecked if the same person should re-do the work for the respective parties.
 
 Typically, this action is only done on the "party completed" event for the "rejecting" party who has requested that a prior party redo one or more documents.  You may only mark a completed party for redo.  The original completed party pickup code/${LINK} will change status to "Transferred for redo" and a new party link will be created to control the redo effort.
 
