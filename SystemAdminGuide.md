@@ -385,7 +385,10 @@ Under the **Web server** column:
   * **Backgrounder thread** should say 'Running' to indicate that the background task processor is running.
   * **Email out thread** should say 'Running' to indicate that the outbound email processor is running.
   * **Email in thread** should say 'Running' to indicate the inbound email processor is running.
-  * **HTTP Send thread** should say 'Running' to indicate the HTTP(S) GET/POST processor is running.
+  * **HTTP Send Normal Priority thread** should say 'Running' to indicate the normal priority HTTP(S) GET/POST processor is running.
+  * **HTTP Send Batch Priority thread** should say 'Running' to indicate the batch/low priority HTTP(S) GET/POST processor is running.
+  * **Sessions** shows how many current web server sessions are active.
+  * **Max sessions** shows the maximum concurrent web server sessions have been active since the system was started.
 
 Under the **Database** column:
   * **Version** is the database version, which by default is [PostgreSQL](http://www.postgresql.org).
