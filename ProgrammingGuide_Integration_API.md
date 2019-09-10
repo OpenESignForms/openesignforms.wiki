@@ -240,6 +240,10 @@ _Note: The name and value of all params must be [URL encoded](URL-Encoding-Name-
 
 Assuming you have built a Report to list the transactions you want to export as PDFs, you can run a Download PDF Report by using a special link/URL (HTTPS POST of name-value pairs is best) that will run that report and return the transaction PDFs as a ZIP file.
 
+Since all listed transactions will be converted to a PDF (combining all of the latest documents), along with any uploaded files (attachments) to the transaction, unique PDF names are important so your download makes sense.  Use the package's **PDF download file name spec** so ensure meaningful names, such as using `${document.fieldName}` specs along with the package name.  For simple unique names, you can use the field spec `${transaction:id}` but that likely will not carry much meaning when looking at the listing of download PDFs.
+
+Note that this request can take significant time to generate the PDFs across a large number of transactions.
+
 The base URL to download the transaction PDFs is:
 
 `https://esign.example.com/WEBAPP/pdfarchive/YourReportPathNameHere`
