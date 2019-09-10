@@ -2133,6 +2133,7 @@ When you need to send data to another system (integration of applications), use 
   * For **Retry (minutes)** select the number of minutes that should pass before a retry is attempted. This only has meaning if **Max attempts** is greater than 1.
   * For **Limit successful HTTP status codes** enter one or more numbers (standard HTTP status codes) separated by semicolons (;) that must be returned by the URL to indicate a successful send. Note that '200' is the normal HTTP status for a successful request. Leave this field blank if the HTTP status code should be ignored.
   * For **Purpose/reason spec** enter a literal and/or field specification that explains why the HTTP Send is taking place. The reason appears in the transaction activity log.
+  * For **Priority** select Normal for a typical HTTP Send request.  Select Batch/low priority for HTTP Send requests that typically take a very long time (several minutes).  The Batch/low priority will allow your Normal priority requests to not get stuck waiting for time-consuming requests.
   * For **Match type** select the type of match to apply to the response returned from the URL to determine if it was a successful request. 
     * The match type **Anything** means that any response would indicate a success (this is not recommended unless you can rely on the HTTP status codes instead). 
     * **Must contain** means that the response must contain the associated value somewhere in the response to be considered successful.
