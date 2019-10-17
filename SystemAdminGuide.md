@@ -184,6 +184,41 @@ If the user does not receive the email in after a normal amount of time, you can
 
 Watch our [How-To Video on YouTube: HTV Password Reset & Add New Users](http://www.youtube.com/watch?v=VnJGjbEwIfI&hd=1).
 
+<a name="CSVUploadUsers"/>
+
+# CSV Upload to create users ![](http://open.esignforms.com/images/HowToGuidesWiki/CSVUploadUsersMenu.png)
+
+Click on **Access control->CSV Upload to create users** to create users in bulk by uploading a CSV file.
+
+The general format of the CSV file is the first line is a header line to identify the fields being used to create users, followed by 1 or more lines containing the user information for the newly create users.  Blank lines and comment lines after the first line are skipped.  Comment lines with with: `//##`  Also, if any lines starts with two commas (`,,`), that is taken to imply an artificial end-of-file (EOF) marker.
+
+The order of header fields is not important (so long as the data lines match the order!).  Also, header field names are case insensitive. 
+
+A minimal CSV file must include these required fields (at least one group, but can have multiple 'group' columns to support the max number of groups any given user must belong to; each specified group must be an Enabled Group):
+  * email - the user's email address
+  * personalName - the user's first or personal name
+  * familyName - the user's last or family name
+  * group - the ESF Path Name of a group the user belongs to; at least one group must be present, but as many as are needed can be supplied
+
+Additional headers that can be specified to set the respective fields in the user record:
+  * status - defaults to "Enabled" or "E"; may set to "Disabled" or "D"
+  * displayName - defaults to "personalName familyName"
+  * employeeId
+  * jobTitle
+  * location
+  * department
+  * phoneNumber
+  * timezone - defaults to the system default timezone
+  * sendSetPasswordEmail - defaults to "Yes" or "Y"; may be set to "No" or "N".  When "Yes" an email is sent to the user to set a password.
+
+## Sample of a CSV file
+```
+email,personalName,familyName,status,displayName,employeeId,jobTitle,location,department,phoneNumber,timezone,sendSetPasswordEmail,group,group,group,group,group
+ * test@example.com,John,Doe,E,J Doe,1234,Tester,Kirkland,IT,425-555-1212,PST8PDT,Y,Group1,Other/Group2,Group3,Other/Group4,Group5
+ * //## this is a comment line
+```
+
+
 <a name="Groups"/>
 
 # Groups ![](http://open.esignforms.com/images/HowToGuidesWiki/groupsIcon.png)
