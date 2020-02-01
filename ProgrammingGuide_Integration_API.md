@@ -131,6 +131,8 @@ The following params should be sent along to the Update API URL, along with the 
 
 Please view the custom logic setup for the [HTTP Send Data Action](ProgrammingGuide#HTTP_send_data_action) for details on sending back data to your system.  This allows you to do an HTTP(S) GET/POST of name-value pairs including fields defined in your documents.
 
+Contact tech support for details on using HTTP Send Action to transfer files into the [Harris School Solutions JDox](https://harrisschoolsolutions.com/products/jdox/) service, or the [Digitech PaperVision](https://www.papervision.com) and [ImageSilo](https://www.digitechsystems.com/products/imagesilo/) services.
+
 <a name="csv"></a>
 
 # Retrieve CSV data back to your system
