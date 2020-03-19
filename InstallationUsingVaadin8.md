@@ -403,9 +403,9 @@ As `esignforms` do:
     Restart PG: `yostart db`
 
 As `root` again do:
-  * `service sshd restart`
-  * `service chronyd start`
-  * `chkconfig chronyd on`
+  * `service sshd restart`   On CentOS 7 and later, `systemctl restart sshd`
+  * `service chronyd start`  On CentOS 7 and later, `systemctl start chronyd`
+  * `chkconfig chronyd on`   On CentOS 7 and later, `systemctl enable chronyd`
   * Setup `/etc/sysconfig/iptables` something like:
 ```
 # We do simple NAT here to map HTTP/HTTPS to the safer unprivileged ports Tomcat listens on.
@@ -547,7 +547,7 @@ case "$1" in
 esac
 exit $RETVAL
 ```
-  * For CentOS 7 and later that don't use init scripts, you can put the above script in `/usr/local/bin` and use the following systemctl configuration file in `/usr/lib/systemd/system/esignforms.service` and then issue the command `systemctl enable esignforms` so it runs the script's 'start' and 'stop' options:
+  * For CentOS 7 and later that don't use init scripts, you can put the above script in `/usr/local/bin` and use the following systemctl configuration file in `/usr/lib/systemd/system/esignforms.service` and then issue the command `systemctl enable esignforms` so it runs the script's 'start' and 'stop' options (or manually you can run `systemctl start esignforms` and `systemctl stop esignforms`:
 ```
 [Unit]
 Description=Yozons eSignForms
