@@ -353,7 +353,7 @@ As `root` do the following on your new Linux instance:
   * `hostname esign.example.com`
   * Set up for you timezone, i.e. `rm -f /etc/localtime` and then `ln -s /usr/share/zoneinfo/America/Los_Angeles /etc/localtime`
   * Set `ZONE="America/Los_Angeles"` and `UTC=true` in `/etc/sysconfig/clock`
-  * Set `HOSTNAME=esign.example.com` in `/etc/sysconfig/network`
+  * Set `HOSTNAME=esign.example.com` in `/etc/sysconfig/network`.  On CentOS 7 and later, put the hostname in the `/etc/hostname` file instead.
   * Ensure your `/etc/resolv.conf` is set up for the name servers you can use to resolve external host names.
   * Create Yozons-specific `/usr/local/bin/sp` script wrapper for `ps` (`chmod 755`).
   * Create Yozons-specific `/etc/esfprofile` script for offsite backups. `chmod 640` and `chown root.esignforms`
@@ -440,6 +440,22 @@ COMMIT
 -A RH-Firewall-1-INPUT -m state --state NEW -m tcp -p tcp --dport 8443 -j ACCEPT
 -A RH-Firewall-1-INPUT -j REJECT --reject-with icmp-host-prohibited
 COMMIT
+```
+  * Or for CentOS 7 and later that uses firewalld instead of iptables setups, do something like (after entering the commands, you should see these changes reflected in the `/etc/firewalld/zones/public.xml` file):
+```
+firewall-cmd --permanent --zone=public --add-forward-port=port=80:proto=tcp:toport=8080
+firewall-cmd --permanent --zone=public --add-forward-port=port=443:proto=tcp:toport=8443
+
+firewall-cmd --remove-service=cockpit --permanent
+firewall-cmd --remove-service=dhcpv6-client —permanent
+
+firewall-cmd --permanent --zone=public --add-service=http --permanent
+firewall-cmd --permanent --zone=public --add-service=https --permanent
+firewall-cmd --permanent --zone=public --add-service=smtp --permanent
+
+firewall-cmd --permanent --list-all --zone=public
+firewall-cmd --reload
+systemctl status firewalld
 ```
   * Make changes to [/etc/postfix/main.cf](#SMTP_and_IMAP) as above.
   * Set up `/etc/postfix/virtual_alias` something like with the first being how to map individual deployments (named 'demo' in this example) as well as creating forwarding rules for the esignforms, postmaster and root users:
@@ -531,10 +547,25 @@ case "$1" in
 esac
 exit $RETVAL
 ```
+  * For CentOS 7 and later that don't use init scripts, you can put the above script in `/usr/local/bin` and use the following systemctl configuration file in `/usr/lib/systemd/system/esignforms.service` and then issue the command `systemctl enable esignforms` so it runs the script's 'start' and 'stop' options:
+```
+[Unit]
+Description=Yozons eSignForms
+After=syslog.target network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/esignforms start
+ExecStop=/usr/local/bin/esignforms stop
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+```
 
 ### IPv6 use 
 
-We have no IPv6 expertise yet, but you may consider the following changes if you do not want IPv6 connections on your server if IPv6 is otherwise configured. The application has no specific knowledge of IPv6, but our testing on Mac OSX suggests it works fine.
+We have little IPv6 expertise, but you may consider the following changes if you do not want IPv6 connections on your server if IPv6 is otherwise configured. The application has no specific knowledge of IPv6, but our testing on Mac OSX suggests it works fine.
 
   * Add to `/etc/sysctl.conf`:
 ```
@@ -562,11 +593,9 @@ su: PAM unable to dlopen(/lib64/security/pam_fprintd.so): /lib64/security/pam_fp
 You may want to run the command to suppress them: 
 `authconfig --disablefingerprint --update`
 
-# CentOS 7 Differences
+# CentOS 7 and later Differences
 
-These are just some tech notes for using CentOS 7 over CentOS 6.  We have much less experience on CentOS 7, but we know it works fine.
-
-To permanently set the hostname, use `/etc/hostname` instead of `/etc/sysconfig/network`.
+These are just some tech notes for using CentOS 7 or later over CentOS 6.  
 
 Most 'service' commands, like '`service iptables restart`', now use `systemctl`:
 ```
@@ -586,22 +615,6 @@ systemctl is-enabled chronyd  (check if so)
 To list all services, use: `systemctl list-unit-files`
 
 ----
-
-There's a conflict between iptables and firewalld.  To use iptables and not firewalld, use:
-
-```
-systemctl stop firewalld
-systemctl mask firewalld
-```
-Activate iptables (if necessary)
-
-```
-yum install iptables-services
-systemctl enable iptables
-systemctl start iptables
-```
-
-----------
 
 Fonts configs moved locations from `/etc/fonts/conf.avail` to `/usr/share/fontconfig/conf.avail`
 
