@@ -1338,8 +1338,9 @@ Under the **Document buttons** section is a common button shown to a parties:
 Under the **Document buttons (party can fill/edit)** section are the buttons shown to a party when they can fill, edit and/or sign a document:
   * **Next page button label** and **Tooltip to show the party** define the next page button to go to the next page in a multi-page document.
   * **Previous page button label** and **Tooltip to show the party** define the previous page button to go to the previous page in a multi-page document.
-  * **Save button label** and **Tooltip to show the party** defines the save button that allows a party to save the data they've entered so far without attempting to go into review mode (and without doing data validations). This button is also shown for update access to the `ESF_reports_access` party when accessing from a report.
   * **Continue to review button label**, **Tooltip to show the party** and **Message to show the party** define the button when the next step is to review the finalized document that contains all their updates.
+  * **Save button label** and **Tooltip to show the party** defines the save button that allows a party to save the data they've entered so far without attempting to go into review mode (and without doing data validations). This button is also shown for update access to the `ESF_reports_access` party when accessing from a report.
+  * **Save button position** is a drop down with the choices 'In Extra Buttons' (the default, which puts the 'Save' button in a separate P tag styled with class 'extraButtons') or 'Keep together' which places the 'Save' button in the same P tag as the other buttons.
 
 ### Document buttons (party review after fill/edit)
 Under the **Document buttons (party review after fill/edit)** section are the buttons shown to a party in review mode after they have filled out the form, signed, etc.:
