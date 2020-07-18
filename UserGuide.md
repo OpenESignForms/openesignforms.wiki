@@ -42,6 +42,12 @@ If you have forgotten your password, click on the **[Forgot your password?](#For
 
 After you login, at the bottom of the web page, it will show when you logged in, when you previously logged, as well as the time when your browser last communicated with the server:
 
+![](https://open.esignforms.com/images/HowToGuidesWiki/loginTimeFooter.png)
+
+You may want to check the previous login time and IP address to see if any unauthorized logins to your account took place. Also, most user sessions last about 30 minutes, so if your browser has not sent anything in that amount of time, your session will terminate, you will lose any unsaved work, and you'll have to login again. Clicking on anything in the application will likely communicate with the server and keep your session active.
+
+When you login, you will see a welcome screen that includes links you may be interested in, as well as how to ask questions, report bugs, etc. Many pages have useful tips right inside them.
+
 ## Authy Two-Factor Authentication (2FA)
 
 [Read more about which industries require 2FA](https://www.okta.com/identity-101/which-industries-require-2fa/).
@@ -51,12 +57,6 @@ If your deployment has [enabled Authy 2FA](SystemAdminGuide#twilio-authy-two-fac
 Before you've successfully logged in with an Authy token, the login page will not show an input field to enter the token.  However, after a successful login using Authy, it will be shown automatically.  Regardless, if you login without the token and it's required, you will then be prompted to provide the token.  Similarly, if you last logged in without needing a token, that field will be suppressed on subsequent logins.
 
 The Authy token is required whenever you login or set a new password.  This token is not checked for any API-based logins.
-
-![](https://open.esignforms.com/images/HowToGuidesWiki/loginTimeFooter.png)
-
-You may want to check the previous login time and IP address to see if any unauthorized logins to your account took place. Also, most user sessions last about 30 minutes, so if your browser has not sent anything in that amount of time, your session will terminate, you will lose any unsaved work, and you'll have to login again. Clicking on anything in the application will likely communicate with the server and keep your session active.
-
-When you login, you will see a welcome screen that includes links you may be interested in, as well as how to ask questions, report bugs, etc. Many pages have useful tips right inside them.
 
 # Logoff ![](https://open.esignforms.com/images/HowToGuidesWiki/logoffIcon.png)
 
