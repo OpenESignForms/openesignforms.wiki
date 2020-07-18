@@ -220,6 +220,43 @@ email,personalName,familyName,status,displayName,employeeId,jobTitle,location,de
  * //## this is a comment line
 ```
 
+# Twilio Authy Two-Factor Authentication (2FA)
+
+[Read more about which industries require 2FA.](https://www.okta.com/identity-101/which-industries-require-2fa/)
+
+Click on **Programming->Libraries->ESF/Library/Template** to update the **Authy** property set.
+
+To activate Authy 2FA, you must update the **Authy** property set.
+
+![](https://open.esignforms.com/images/HowToGuidesWiki/AuthyPropertySet.png)
+  * Set **API_Key** to the API key from the Authy Dashboard application you created or otherwise already use.
+  * Set **Enabled** to true for Authy to be used for user logins and setting passwords.
+  * Set **Request_SMS** to true if you'd like the 'request SMS' feature to be called when Authy tokens are prompted for.  If the user has the mobile app installed, no SMS is sent, but a notification will appear on their mobile device.
+
+## Twilio setup
+
+If you are not registered with Twilio, you can signup using [our referral link](https://www.twilio.com/referral/sOMhKY) or you can [sign up directly at the Twilio web site](https://www.twilio.com).
+
+See more about Twilio's [pricing for Authy](https://www.twilio.com/authy/pricing).  The apps are free for all of your users.
+
+The Authy mobile and desktop apps can be [downloaded for free](https://authy.com/download/) by all your users.  Each user must enroll with a mobile app to avoid charges for sending text messages. A newly registered user will receive an Authy text message (SMS) to download the app. 
+
+Authy console Settings (API key is shown here) recommendation:
+  * TOTP Settings OTP length: No less than 6
+  * Transaction TOTP: Disabled
+  * Installation Message: Enabled
+  * Authentication via Phone Call: Disabled (phone not supported)
+  * Force Phone Calls: Disabled (phone not supported)
+  * Authentication via SMS: Enabled. Enabled or Disabled (if enabled, SMS charges will apply)
+  * Force SMS: Disabled. Enable or Disabled (if enabled, SMS charges will apply)
+  * Force SMS: Disabled
+  * Force Email: Disabled
+  * Force Validation: Enabled
+  * Phone call authentication requires input: Disabled
+  * Enable TOTP token and Push Authentication in Authy App: Enabled
+  * Generic authenticator tokens: Disabled
+  * Restrict API calls by IP address: Disabled (if enabled, be sure to keep it current with your server's IP address)
+  * Email Integration: no changes
 
 <a name="Groups"/>
 
