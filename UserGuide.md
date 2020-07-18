@@ -52,7 +52,7 @@ When you login, you will see a welcome screen that includes links you may be int
 
 [Read more about which industries require 2FA](https://www.okta.com/identity-101/which-industries-require-2fa/).
 
-If your deployment has [enabled Authy 2FA](SystemAdminGuide#twilio-authy-two-factor-authentication-2fa), and your user account has both specified a mobile phone number and been enrolled in Authy, logins and setting a new password will require that you enter the Authy token (6-9 digits, spaces are ignored) for your account.  You may use the free Authy mobile app (required), or any of the additional desktop and browser plug-ins to receive the secure token.  
+If your deployment has [enabled Authy 2FA](SystemAdminGuide#twilio-authy-two-factor-authentication-2fa), and your user account has both specified a mobile phone number and been enrolled in Authy, logins and setting a new password will require that you enter the Authy token (6-9 digits, spaces are ignored) for your account.  You may use the [free Authy mobile app](https://authy.com/download/) (required), or any of the additional desktop and browser plug-ins to receive the secure token.  
 
 Before you've successfully logged in with an Authy token, the login page will not show an input field to enter the token.  However, after a successful login using Authy, it will be shown automatically.  Regardless, if you login without the token and it's required, you will then be prompted to provide the token.  Similarly, if you last logged in without needing a token, that field will be suppressed on subsequent logins.
 
