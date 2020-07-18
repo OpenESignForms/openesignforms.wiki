@@ -42,6 +42,16 @@ If you have forgotten your password, click on the **[Forgot your password?](#For
 
 After you login, at the bottom of the web page, it will show when you logged in, when you previously logged, as well as the time when your browser last communicated with the server:
 
+## Authy Two-Factor Authentication (2FA)
+
+[Read more about which industries require 2FA](https://www.okta.com/identity-101/which-industries-require-2fa/).
+
+If your deployment has [enabled Authy 2FA](SystemAdminGuide#twilio-authy-two-factor-authentication-2fa), and your user account has both specified a mobile phone number and been enrolled in Authy, logins and setting a new password will require that you enter the Authy token (6-9 digits, spaces are ignored) for your account.  You may use the free Authy mobile app (required), or any of the additional desktop and browser plug-ins to receive the secure token.  
+
+Before you've successfully logged in with an Authy token, the login page will not show an input field to enter the token.  However, after a successful login using Authy, it will be shown automatically.  Regardless, if you login without the token and it's required, you will then be prompted to provide the token.  Similarly, if you last logged in without needing a token, that field will be suppressed on subsequent logins.
+
+The Authy token is required whenever you login or set a new password.  This token is not checked for any API-based logins.
+
 ![](https://open.esignforms.com/images/HowToGuidesWiki/loginTimeFooter.png)
 
 You may want to check the previous login time and IP address to see if any unauthorized logins to your account took place. Also, most user sessions last about 30 minutes, so if your browser has not sent anything in that amount of time, your session will terminate, you will lose any unsaved work, and you'll have to login again. Clicking on anything in the application will likely communicate with the server and keep your session active.
@@ -123,7 +133,7 @@ Click on the transaction name to start that transaction using your currently sel
 
 _Note, some transactions may not be started by users, and those will not be listed here. Some transactions are configured to be started by **External users**, parties who are not logged in, such as transactions that are started by your customers who visit your web site or are started via integration of existing applications you have._
 
-[See our YouTube video](http://www.youtube.com/watch?v=14fy5296kPE&hd=1) on starting a transaction.
+[See our YouTube video](https://www.youtube.com/watch?v=14fy5296kPE&hd=1) on starting a transaction.
 
 ## Start a transaction HTML page 
 
@@ -186,7 +196,7 @@ By default, users with permission to run the report can view transactions they s
 
 Reports allow you to view the data stored in documents in your transactions, as well as provide basic control and monitoring of the related transactions themselves.
 
-[See our YouTube video](http://www.youtube.com/watch?v=_kQP9LK64gU&hd=1) on reports, which includes configuring them as well as running them.
+[See our YouTube video](https://www.youtube.com/watch?v=_kQP9LK64gU&hd=1) on reports, which includes configuring them as well as running them.
 
 ## Searching and filtering matching transactions
 
