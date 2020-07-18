@@ -37,7 +37,7 @@ All deployments will have the **System/Administrator** group. It has access to a
 
 (`*` There is also one special group called **ESF/Group/Deployment/SuperAdmin** that is created when the system is deployed. It is used to ensure access like "root" or "Administrator" provides for servers and PCs and is managed by whoever is responsible for the web application deployment.)
 
-Watch our [How-To Video on YouTube: HTV Users, Groups and Permissions](http://www.youtube.com/watch?v=4Y7TnY8NMZ4&hd=1).
+Watch our [How-To Video on YouTube: HTV Users, Groups and Permissions](https://www.youtube.com/watch?v=4Y7TnY8NMZ4&hd=1).
 
 <a name="Permissions_Overview"/>
 
@@ -54,7 +54,7 @@ For User Interface (screens/views) components, the permissions generally describ
 
 The Group object itself is special in that it also has a similar set of List, View, Create, Update and Delete permissions that are directed at the Users who belong to the group. An administrator for a group of users needs to have these permissions to manage the users in the group, but may only need List permission on the group itself.
 
-Watch our [How-To Video on YouTube: HTV Users, Groups and Permissions](http://www.youtube.com/watch?v=4Y7TnY8NMZ4&hd=1).
+Watch our [How-To Video on YouTube: HTV Users, Groups and Permissions](https://www.youtube.com/watch?v=4Y7TnY8NMZ4&hd=1).
 
 <a name="Configuring_Permissions"/>
 
@@ -62,7 +62,7 @@ Watch our [How-To Video on YouTube: HTV Users, Groups and Permissions](http://ww
 
 If you have View Details and Update permission for a given record, you can change the groups who have permission to manipulate that record, too. For example, for a given Group record's **List** permission:
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/groupListPermission.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/groupListPermission.png)
 
 Select one or more groups from the left column (available groups you can choose from -- because you have **List** permission to those groups), and click the **>>** button to move them to the right side, which is the list of Groups that will have the specified permission. 
 
@@ -70,7 +70,7 @@ Of course, you will have to click the **Save** button after your have made your 
 
 <a name="Users"/>
 
-# Users ![](http://open.esignforms.com/images/HowToGuidesWiki/usersIcon.png)
+# Users ![](https://open.esignforms.com/images/HowToGuidesWiki/usersIcon.png)
 
 Click on **Access control->Users** to list and update user records.
 
@@ -97,12 +97,12 @@ The following additional fields are generally for information only and can be ac
 ## Member of group(s)
 
 To list the groups the user belongs to, open the **Member of groups(s)** panel:
-![](http://open.esignforms.com/images/HowToGuidesWiki/userMemberOfGroups.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/userMemberOfGroups.png)
 
 ## Update member of group(s)
 
 To update the groups the user belongs to, open the **Update member of groups(s)** panel:
-![](http://open.esignforms.com/images/HowToGuidesWiki/userMemberOfGroupsUpdate.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/userMemberOfGroupsUpdate.png)
 
 Select one or more groups from the left side and click the **>>** button to add the user to those groups.  Select one or more groups from the right side and click the **<<** button to remove the user from those groups.
 
@@ -112,7 +112,7 @@ _Remember to click **Save** after changing the group membership._
 
 Click on the **View activity log** button to display activity associated with the user:
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/userActivityLog.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/userActivityLog.png)
 
   * Enter a **From date** to start from a specific date (or select the date from the calendar popup). Leave blank to include the oldest records.
   * Enter a **To date** to specify and ending date (or select the date from the calendar popup). Leave blank to include the newest records.
@@ -127,7 +127,7 @@ Click the **Find matching** button to list up to 20,000 matching records.
 
 Click on the **View email** button to display emails sent to or on behalf of the user:
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/userEmails.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/userEmails.png)
 
   * Enter a **From date** to start from a specific date (or select the date from the calendar popup). Leave blank to include the oldest records.
   * Enter a **To date** to specify and ending date (or select the date from the calendar popup). Leave blank to include the newest records.
@@ -138,10 +138,10 @@ Emails that have an arrow next to them have a correlated reply or bounce. Click 
 
 Click on any row to view the email text:
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/userEmailDetails.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/userEmailDetails.png)
 
 ## Send RESET password email
-Click the **Send RESET password email** to reset a user's password so that the user cannot login until he or she retrieves the email, clicks on the unique link it contains, and then chooses a password.
+Click the **Send RESET password email** to reset a user's password so that the user cannot login until he or she retrieves the email, clicks on the unique link it contains, and then chooses a password.  If the user is enrolled in Authy, a token will be required to set a new password.
 
 _Note that the user cannot login once you click this button until they set a new password. The original password will no longer be valid once the button is clicked._
 
@@ -169,7 +169,7 @@ An email will be sent to the user's email address so he or she can choose a pass
 
 If the user does not receive the email in after a normal amount of time, you can click the **View email** button to see if there was a bounce, such as if you had the email address incorrect or there was some other error.
 
-Watch our [How-To Video on YouTube: HTV Password Reset & Add New Users](http://www.youtube.com/watch?v=VnJGjbEwIfI&hd=1).
+Watch our [How-To Video on YouTube: HTV Password Reset & Add New Users](https://www.youtube.com/watch?v=VnJGjbEwIfI&hd=1).
 
 ## Reset a user's password
 While every user can reset his or her own password using the **forgotten password** feature linked on the login page, it is possible the user has forgotten the answer to that question as well. 
@@ -179,15 +179,15 @@ Click on **Access control->Users**:
   2. Ensure the user is not **Disabled** as this could have been the reason why he or she could not login.
   3. Click the **Send RESET password email**.
 
-An email will be sent to the user's email address so he or she can choose a new password and, you hope, set a better forgotten password question & answer.
+An email will be sent to the user's email address so he or she can choose a new password and, you hope, set a better forgotten password question & answer.  If the user is enrolled in Authy, a token will be required to set a new password.
 
 If the user does not receive the email in after a normal amount of time, you can click the **View email** button to see if there was a bounce, such as if the email address was no longer valid or there was some other error.
 
-Watch our [How-To Video on YouTube: HTV Password Reset & Add New Users](http://www.youtube.com/watch?v=VnJGjbEwIfI&hd=1).
+Watch our [How-To Video on YouTube: HTV Password Reset & Add New Users](https://www.youtube.com/watch?v=VnJGjbEwIfI&hd=1).
 
 <a name="CSVUploadUsers"/>
 
-# CSV Upload to create users ![](http://open.esignforms.com/images/HowToGuidesWiki/CSVUploadUsersMenu.png)
+# CSV Upload to create users ![](https://open.esignforms.com/images/HowToGuidesWiki/CSVUploadUsersMenu.png)
 
 Click on **Access control->CSV Upload to create users** to create users in bulk by uploading a CSV file.
 
@@ -204,6 +204,7 @@ A minimal CSV file must include these required fields (at least one group, but c
 Additional headers that can be specified to set the respective fields in the user record:
   * status - defaults to "Enabled" or "E"; may set to "Disabled" or "D"
   * displayName - defaults to "personalName familyName"
+  * mobilePhoneNumber
   * employeeId
   * jobTitle
   * location
@@ -222,7 +223,7 @@ email,personalName,familyName,status,displayName,employeeId,jobTitle,location,de
 
 <a name="Groups"/>
 
-# Groups ![](http://open.esignforms.com/images/HowToGuidesWiki/groupsIcon.png)
+# Groups ![](https://open.esignforms.com/images/HowToGuidesWiki/groupsIcon.png)
 
 Click on **Access control->Groups** to list and update group records.
 
@@ -230,7 +231,7 @@ All permissions are applied to groups, which is just a simple name used to ident
 
 Configuring a group involves giving it a name and specifying which users belong to the group:
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/groupEdit.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/groupEdit.png)
 
 We recommend using a simple **PathName** that describes your group. However, if you support multiple companies or departments, you can prefix them to keep them organized, such as Company1 (for all users who work at Company1), Company1/Admin (for the users who can do the user administration functions for Company1), Company1/Manager (for the managers in Company1 that can see across all users), and Company1/Programming (for those who program the forms for Company1). 
 
@@ -242,7 +243,7 @@ The pseudo-group (no need to define) `ESF/Groups/AllUsers` will appear in group 
 
 See [Overview the permissions overview](#Permissions) for this basic setup of group permissions:
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/groupPermissions.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/groupPermissions.png)
 
 This list specifies who can perform various operations related to this group record alone.
 
@@ -252,7 +253,7 @@ _Remember to click **Save** after changing permissions._
 
 To set which users are members of this group, click to open:
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/groupMembers.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/groupMembers.png)
 
 You can click one or more users from the left side and then click the **>>** button to add users to the group.  Or click one or more users from the right side and then click the **<<** button to remove users from the group.
 
@@ -264,7 +265,7 @@ _Remember to click **Save** after changing the group membership._
 
 The permissions for accessing the records of the [users](#Users) who belong to a group are set here:
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/groupMemberPermissions.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/groupMemberPermissions.png)
 
 Like the standard permissions, you can specify who can List, View Details, Create, Update and Delete users who belong to this group. Normally, this permission is left to the **System/Administrator** or if the group administrator, such as Company1/Admin if you build such a group.
 
@@ -276,13 +277,13 @@ _Remember to click **Save** after changing permissions._
 
 If you click on the **Show members** button, a popup window that lists all users appears:
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/groupMembersList.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/groupMembersList.png)
 
-# Who's On Now ![](http://open.esignforms.com/images/HowToGuidesWiki/whosOnNowIcon.png)
+# Who's On Now ![](https://open.esignforms.com/images/HowToGuidesWiki/whosOnNowIcon.png)
 
 Click on **Access control->Who's on now** to display all active user sessions:
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/userSessions.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/userSessions.png)
 
   * For logged in users, the **Name** column is the user's login name. For external users, it is the transaction and role they are playing if that has been determined.
   * The **IP** column shows the IP address (and host name when it can be determined by a reverse DNS lookup).
@@ -293,11 +294,11 @@ Click on **Access control->Who's on now** to display all active user sessions:
 
 <a name="UI_Views"/>
 
-# UI Views ![](http://open.esignforms.com/images/HowToGuidesWiki/uiViewsIcon.png)
+# UI Views ![](https://open.esignforms.com/images/HowToGuidesWiki/uiViewsIcon.png)
 
 Click on **Access control->UI Views** to list all of the views (main pages/screens) that are accessible from the left side panel menu navigation.  "UI" stands for "user interface."
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/uiViews.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/uiViews.png)
 
 We do not recommend changing the **View EsfName** of any views as it will break their functionality unless other programmer-level changes are made.
 
@@ -336,7 +337,7 @@ We do not recommend changing permissions here much as it is generally best to se
   
 ## Permissions to Access the XXXX screen
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/uiViewsPermissions.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/uiViewsPermissions.png)
 
 Permissions work the same here as for other permissions, but it doesn't affect the ability to change the UI record itself, but how the user interface works.
   * **List** permission means the user will see this UI in the menus.
@@ -349,11 +350,11 @@ _Note that having the permission here does not mean the button will always appea
 
 <a name="Deployment_configuration"/>
 
-# Deployment configuration ![](http://open.esignforms.com/images/HowToGuidesWiki/deploymentPropertiesIcon.png)
+# Deployment configuration ![](https://open.esignforms.com/images/HowToGuidesWiki/deploymentPropertiesIcon.png)
 
 Under **System config->Deployment** you can view and modify certain deployment properties. Please do so with care. Click the **Edit** button to change values, but be certain you know what you are doing.
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/deploymentProperties.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/deploymentProperties.png)
 
   * Every deployment has a **Unique deployment ID**, which is displayed at the top.  
   * Note that the **ID** field is the related to the deployment properties record id as stored in the database. 
@@ -398,23 +399,23 @@ _Remember to click **Save** after changing any values._
 
 <a name="Deployment_Statistics"/>
 
-# Deployment Statistics ![](http://open.esignforms.com/images/HowToGuidesWiki/deploymentStatsIcon.png)
+# Deployment Statistics ![](https://open.esignforms.com/images/HowToGuidesWiki/deploymentStatsIcon.png)
 
 Under **System config->Stats** you can view statistics related to your system activity and versions.
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/deploymentStats.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/deploymentStats.png)
 
 Under the **System** column:
-  * **Version** is the eSignForms application version. This is also displayed at the bottom right of the application window and you can click on the version to see the version history. ![](http://open.esignforms.com/images/HowToGuidesWiki/copyrightAndVersion.png)
+  * **Version** is the eSignForms application version. This is also displayed at the bottom right of the application window and you can click on the version to see the version history. ![](https://open.esignforms.com/images/HowToGuidesWiki/copyrightAndVersion.png)
   * **System started** is the date+time when the application was last started.
-  * **Java version** is the [Java](http://java.sun.com) version used to run your application.
+  * **Java version** is the [Java](https://java.sun.com) version used to run your application.
   * **JVM Memory** is the amount of memory assigned to Java, as well as the maximum specified it can use. If the amount used reaches the maximum, garbage collection takes place to try to reduce the amount of memory in use.  This is for all web applications.
   * **Total threads** is the number of threads Java is using. This is for all web applications.
   * **Usage Graphs...** is a button that will show a graph of your transaction usage, database usage and how that compares to your license size.
 
 Under the **Web server** column:
-  * **Version** is the web server version, which by default is [Apache Tomcat](http://tomcat.apache.org/).
-  * **Vaadin version** is the version of [Vaadin](http://www.vaadin.com) used, which provides the user interface code for the Web 2.0 look.
+  * **Version** is the web server version, which by default is [Apache Tomcat](https://tomcat.apache.org/).
+  * **Vaadin version** is the version of [Vaadin](https://www.vaadin.com) used, which provides the user interface code for the Web 2.0 look.
   * **Vaadin push mode** is the UI push mode used. The value AUTOMATIC is normal when push is enabled. DISABLED means push is not enabled.
   * **HTTP threads** specifies the number of HTTP (non-secure) access threads are in the web server (and how many are inactive). This is for all web applications.
   * **HTTPS threads** specifies the number of HTTPS (secure) access threads are in the web server (and how many are inactive). This is for all web applications.
@@ -427,7 +428,7 @@ Under the **Web server** column:
   * **Max sessions** shows the maximum concurrent web server sessions have been active since the system was started.
 
 Under the **Database** column:
-  * **Version** is the database version, which by default is [PostgreSQL](http://www.postgresql.org).
+  * **Version** is the database version, which by default is [PostgreSQL](https://www.postgresql.org).
   * **Max connections** specifies the maximum number of database connections in use out of the maximum allowed.
   * **Connections** specifies the number of database connections currently in use, the number available for use, as well as the "idle" timeout for connections if they are not used.
   * **Number of transactions** specifies the number of transactions in your database.
@@ -439,7 +440,7 @@ Under the **Database** column:
 
 The graph will show the actual numbers behind each data point if you hover your mouse over the graph.  
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/deploymentStatsUsageGraph.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/deploymentStatsUsageGraph.png)
 
   * The gray/blue line shows the number of transactions in your database.  
   * The red line shows your database license size in megabytes (MB).  
@@ -447,11 +448,11 @@ The graph will show the actual numbers behind each data point if you hover your 
 
 <a name="System_logs"/>
 
-# System logs ![](http://open.esignforms.com/images/HowToGuidesWiki/systemLogsIcon.png)
+# System logs ![](https://open.esignforms.com/images/HowToGuidesWiki/systemLogsIcon.png)
 
 Under **System config->System logs**, you can view activities that take place on the system that are logged. This allows for trouble shooting as well as assigning blame (yes, we know _you_ did it)! See the [Deployment configuration](#Deployment_configuration) for how long these log records are kept.
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/systemLogs.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/systemLogs.png)
 
 Specify the start date (or leave blank for the oldest records) and end date (or leave blank for the most recent records) and check the various types of records you want to see. If you are looking for something in particular, you can enter a value in the **Log record contains** field.  Click **Find matching** to list all matching system activity log records.
 
@@ -465,12 +466,12 @@ Record types:
 Under **Start transaction->Update data in a transaction** is a utility tool that makes use of the [Update API](ProgrammingGuide_Integration_API#update-api).  It can be used in an emergency to update data values in an existing transaction (when the [ESF_reports_access for update](ReportsAndTransactionSetup#report-templates-) won't suffice to correct any data), or by developers who want a simple way to test any Update API event handling specified in their package custom logic.  You will need ['Use the Update API' permission](ReportsAndTransactionSetup#transaction-templates-) on the transaction template of the transaction you wish to update.
 
 ### Step 1: Specify the transaction id to be updated
-![](http://open.esignforms.com/images/HowToGuidesWiki/TranUpdateAPI1.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/TranUpdateAPI1.png)
   * Enter the transaction id to update in the **Id of transaction to update** field.
   * Click **Select Update API options...**
 
 ### Step 2: Provide Update API options
-![](http://open.esignforms.com/images/HowToGuidesWiki/TranUpdateAPI2.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/TranUpdateAPI2.png)
   * Select from **Document to update** which document to update, or let the system update all documents that have the respective field(s) specified.
   * Enter the **Event Name** to be sent for the Update API call.  By default, 'UpdateAPI' is used, but any value that is tied to your package custom logic event handler will work to match the actions to do for this UpdateAPI call. You do not need to have custom logic for the Update API to work, but if you'd like to trigger additional actions when the Update API is done, then you would.
   * Enter **Your password** as it will be sent along with the **Your user name** to authenticate the Update API request.
@@ -479,7 +480,7 @@ Under **Start transaction->Update data in a transaction** is a utility tool that
   * Click **Submit Update API request** to submit the above data via the Update API.  The API response will appear below.
 
 ### Step 3: Review the results from the Update API call
-![](http://open.esignforms.com/images/HowToGuidesWiki/TranUpdateAPI3.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/TranUpdateAPI3.png)
   * The **Response from Update API request** will show the Update API response received.  Typically, this will be "OK:" followed by your transaction id to indicate it was successfully done.
 
 <a name="Template_library"/>
@@ -564,13 +565,13 @@ As each party completes a given document, the HTML sent to the party's web brows
 
 You can see the snapshot XML from the details page of a given transaction, whether from [General Tran Search](UserGuide#General_tran_search), or from one of your [Reports](UserGuide#Report_transaction_details). Just click on the **Download Snapshot XML** option for a given document and party:
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/downloadSnapshotXML.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/downloadSnapshotXML.png)
 
 The downloaded XML file contains the digital signature that can be re-verified independently to prove it's the original. It includes both the data in the document as well as the HTML the user saw when completing the document.
 
 The downloaded snapshot XML file contains the public key that is uniquely associated with each deployment of eSignForms. Here's an example showing the key value (the RSA public key used) as well as the signature seal:
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/xmlDigitalSignatureKeys.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/xmlDigitalSignatureKeys.png)
 
 ## How the world knows its your public key
 
@@ -580,7 +581,7 @@ If there is any question about whether the public key and other information in t
 
 Just visit the showSigningKeys.jsp page for your deployment (i.e. `https://open.esignforms.com/demo/showSigningKeys.jsp` for our demo system) or whatever deployment you are checking. It will list all of the public keys used as well information like the key name and deployment id. The <font color="blue">blue values</font> in particular should all match between this listing and the snapshot XML's values.
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/showSigningKeys.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/showSigningKeys.png)
 
 The web page lists the deployment id, KeyName and the XML Digital Signature style RSAKeyValue Exponent and Modulus. All validly signed documents created using your system will match one of your keys. 
 
