@@ -78,9 +78,10 @@ Each user who can start transactions, run reports, or process work via the To Do
 
 Configuring a user involves setting up the user's email address, name and what groups he or she belongs to:
 
-![](http://open.esignforms.com/images/HowToGuidesWiki/userEdit.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/userEdit.png)
   * Select **Enabled** to allow this user to login. Choose **Disabled** to block user logins. We recommend disabling user accounts, rather than deleting them, to keep any associations that point back to the user.
   * **Time zone** specifies the user's preferred time zone for dates and times shown in forms, logs, reports, etc. 
+  * **Mobile phone number** specifies the user's mobile phone number.  If Authy Two-Factor Authentication is enabled, you can click the 'Activate Authy (2FA)' button to enroll that number.  If already activated, click the 'Remove Authy (2FA)' button to remove Authy enrollment.  When enrolled, this user will need to provide an Authy token when logging in or setting a new password.  [Read more about which industries require 2FA](https://www.okta.com/identity-101/which-industries-require-2fa/).
   * **Email address** must uniquely identify this user, and it should be a valid, working email address in order for the user to set a password, get email notifications, etc.
   * **Email display name** is the name shown that goes with the email address to create a "fully qualified" email address. Most people use their full name or role, such as "Support" or "David Jones", which results in an email address of "Support <support@example.com>" or "David Jones <djones@example.com>".
   * **First name** is the user's first, or personal, name.
