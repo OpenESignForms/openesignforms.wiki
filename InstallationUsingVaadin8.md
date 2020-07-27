@@ -16,11 +16,11 @@ These instructions are pretty high level right now, so we'll want to nail it dow
 
 # Details
 
-## Java 8 development and OpenJDK 12 runtime
+## Java 8 development and OpenJDK 14 runtime
 
-Currently, the software is compiled targeting Java 8, but we use the OpenJDK 12 (and later) runtime for deployments.
+Currently, the software is compiled targeting Java 8, but we use the OpenJDK 14 (and later) runtime for deployments.
 
-We start by installing the latest version of [Java 8 SE](http://www.oracle.com/technetwork/java/javase/downloads/) or [OpenJDK 12](https://jdk.java.net) available. OpenJDK 12 is now supported for runtime as well, but is not yet used for development.
+We start by installing the latest version of [Java 8 SE](http://www.oracle.com/technetwork/java/javase/downloads/) or [OpenJDK 14](https://jdk.java.net) available. OpenJDK 14 is now supported for runtime as well, but is not yet used for development.
 
 If using Java 8, because of the sophisticated encryption we use, you'll need the Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files installed in your `jre/lib/security` folder. Note that encryption entails issues with the U.S. government's misguided and impractical export rules. For Windows, be careful you may have 32-bit and 64-bit JREs installed and you'll want to update both as much depends on which Eclipse uses when it starts Tomcat, or if you run Tomcat directly yourself.  You can download these files from the Java download site (often at the bottom of the page).  The JCE policy files are no longer used if running on Java 9 or later.
 
