@@ -447,7 +447,7 @@ firewall-cmd --permanent --zone=public --add-forward-port=port=80:proto=tcp:topo
 firewall-cmd --permanent --zone=public --add-forward-port=port=443:proto=tcp:toport=8443
 
 firewall-cmd --remove-service=cockpit --permanent
-firewall-cmd --remove-service=dhcpv6-client —permanent
+firewall-cmd --remove-service=dhcpv6-client --permanent
 
 firewall-cmd --permanent --zone=public --add-service=http --permanent
 firewall-cmd --permanent --zone=public --add-service=https --permanent
