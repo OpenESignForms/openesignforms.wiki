@@ -277,7 +277,7 @@ Click on **Programming->Libraries->ESF/Library/Template** to update the **Amazon
 
 To activate Amazons SNS for SMS and optionally for 2FA, you must update the **AmazonSNSforSMS** property set.
 
-![](https://open.esignforms.com/images/AmazonSNSforSMSPropertySet.png)
+![](https://open.esignforms.com/images/HowToGuidesWiki/AmazonSNSforSMSPropertySet.png)
   * Set **Access_key_ID** to the API key from the User's access key setup in Amazon EC2/IAM for SNS API access.
   * Set **Enabled** to true for SMS to be used for notifying parties.
   * Set **Enabled_2FA** to true for SMS to be used for two-factor authentication for user logins.
