@@ -475,6 +475,7 @@ Under the **System** column:
   * **Java version** is the [Java](https://java.sun.com) version used to run your application.
   * **JVM Memory** is the amount of memory assigned to Java, as well as the maximum specified it can use. If the amount used reaches the maximum, garbage collection takes place to try to reduce the amount of memory in use.  This is for all web applications.
   * **Total threads** is the number of threads Java is using. This is for all web applications.
+  * **Locale** shows the language and country locale setting. 'en_US' is the default for 'English' in the 'United States'.
   * **Usage Graphs...** is a button that will show a graph of your transaction usage, database usage and how that compares to your license size.
 
 Under the **Web server** column:
@@ -484,8 +485,9 @@ Under the **Web server** column:
   * **HTTP threads** specifies the number of HTTP (non-secure) access threads are in the web server (and how many are inactive). This is for all web applications.
   * **HTTPS threads** specifies the number of HTTPS (secure) access threads are in the web server (and how many are inactive). This is for all web applications.
   * **Backgrounder thread** should say 'Running' to indicate that the background task processor is running.
-  * **Email out thread** should say 'Running' to indicate that the outbound email processor is running.
-  * **Email in thread** should say 'Running' to indicate the inbound email processor is running.
+  * **Send Email thread** should say 'Running' to indicate that the outbound email processor is running.
+  * **Receive Email thread** should say 'Running' to indicate the inbound email processor is running.
+  * **Send SMS thread** should say 'Running' to indicate that the outbound SMS (text messaging) processor is running.  This thread will run even if Amazon SNS for SMS is not enabled.
   * **HTTP Send Normal Priority thread** should say 'Running' to indicate the normal priority HTTP(S) GET/POST processor is running.
   * **HTTP Send Batch Priority thread** should say 'Running' to indicate the batch/low priority HTTP(S) GET/POST processor is running.
   * **Sessions** shows how many current web server sessions are active.
