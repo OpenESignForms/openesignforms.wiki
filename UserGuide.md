@@ -273,6 +273,8 @@ The **View activity log** button will popup an activity log ([see below for more
 
 The **View email** button will popup a window that lists all emails sent related to this transaction, as well as any correlated replies or bounces. See [the view user email information in the system administrator guide for any details.](SystemAdminGuide#View_user_email)
 
+The **View SMS** button will popup a window that lists all text messages sent related to this transaction. See [the view user SMS information in the system administrator guide for any details.](SystemAdminGuide#View_user_sms)
+
 The **View HTTP Send** button will popup an activity log for all HTTP Send actions including the request sent and the response received. See [the HTTP send log for details.](#view-http-send-log)
 
 The **Completed docs** dropdown button allows you to view any completed document (by specific party, or "latest" to get the latest version of a given document). The document viewed is the same one the party saw when submitting it.
