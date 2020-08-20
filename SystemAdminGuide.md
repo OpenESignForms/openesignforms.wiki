@@ -258,7 +258,7 @@ Authy console Settings (API key is shown here) recommendation:
   * Restrict API calls by IP address: Disabled (if enabled, be sure to keep it current with your server's IP address)
   * Email Integration: no changes
 
-## Amazon SNS for SMS setup
+# Amazon SNS for SMS setup (2FA and SMS notifications)
 
 If you are not registered with Amazon AWS, you can [sign up directly at the Amazon AWS console](https://console.aws.amazon.com/).
 
@@ -269,7 +269,7 @@ The access key and secret access key are configured under IAM (Identity and Acce
   * Then create a User 'YozonsSMS' (name as you want) and add the Group 'YozonsSMS'. 
   * For that User, click to 'Create access key' to generate and then show the access key id and secret access keys.  You will need to record these here.  You can view the Access key ID under the user's 'Security credentials'.  Note that if you don't record the secret access key above, you'll need to create a new access key and record it then.
 
-# Amazons SNS for SMS (2FA and SMS notifications)
+## Configure Amazon SNS for SMS
 
 [Read more about which industries require 2FA.](https://www.okta.com/identity-101/which-industries-require-2fa/)
 
@@ -278,12 +278,12 @@ Click on **Programming->Libraries->ESF/Library/Template** to update the **Amazon
 To activate Amazons SNS for SMS and optionally for 2FA, you must update the **AmazonSNSforSMS** property set.
 
 ![](https://open.esignforms.com/images/AmazonSNSforSMSPropertySet.png)
-  * Set ** Access_key_ID** to the API key from the User's access key setup in Amazon EC2/IAM for SNS API access.
+  * Set **Access_key_ID** to the API key from the User's access key setup in Amazon EC2/IAM for SNS API access.
   * Set **Enabled** to true for SMS to be used for notifying parties.
   * Set **Enabled_2FA** to true for SMS to be used for two-factor authentication for user logins.
   * Set **Message_2FA** to the text message to send when two-factor authentication is requested. ${CODE} is replaced with the generated 2FA code. Along with other property set substitutions, you can also replace ${NAME}, ${EMAIL}, ${SMSPHONE} and ${CONTEXTPATH} to match the configuration of the User who receives the SMS code.
   * Set **Region** to the AWS region closest to your server, such as us-west-2 that offers Amazon SNS.
-  * Set ** Secret_Access_Key** to the User's secret access key setup in Amazon EC2/IAM for SNS API access.
+  * Set **Secret_Access_Key** to the User's secret access key setup in Amazon EC2/IAM for SNS API access.
 
 <a name="Groups"/>
 
