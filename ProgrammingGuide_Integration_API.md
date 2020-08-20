@@ -663,6 +663,8 @@ Params:
   * **ESFTID** - Required transaction id
   * **ESFPARTY** - Optional party name or email address; if this value includes an '@' symbol it is assumed to be an email address, but it is more typical to be a party EsfName.  If omitted, this will renotify all currently active parties (normally this is only a single party).
   * **TRANSFERTOEMAIL** - Optional email address to transfer the specified ESFPARTY to. If present with a value, will attempt to do a "transfer party" using the new email address before sending out the email renotification.
+  * **TRANSFERTOSMSPHONE** - Optional mobile phone number to transfer the specified ESFPARTY to. If present with a value, will attempt to do a "transfer party" using the new phone before sending out the SMS renotification.
+
 
 Response XML: 
 
