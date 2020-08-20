@@ -140,6 +140,21 @@ Click on any row to view the email text:
 
 ![](https://open.esignforms.com/images/HowToGuidesWiki/userEmailDetails.png)
 
+## View user SMS
+
+Click on the **View SMS** button to display text messages sent to or on behalf of the user:
+
+![](https://open.esignforms.com/images/HowToGuidesWiki/userSMS.png)
+
+  * Enter a **From date** to start from a specific date (or select the date from the calendar popup). Leave blank to include the oldest records.
+  * Enter a **To date** to specify and ending date (or select the date from the calendar popup). Leave blank to include the newest records.
+
+Click the **Find matching** button to list all matching records.
+
+Click on any row to view the SMS text:
+
+![](https://open.esignforms.com/images/HowToGuidesWiki/userSMSDetails.png)
+
 ## Send RESET password email
 Click the **Send RESET password email** to reset a user's password so that the user cannot login until he or she retrieves the email, clicks on the unique link it contains, and then chooses a password.  If the user is enrolled in Authy or Amazon SMS 2FA, a token will be required to set a new password.
 
