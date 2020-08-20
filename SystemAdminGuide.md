@@ -141,7 +141,7 @@ Click on any row to view the email text:
 ![](https://open.esignforms.com/images/HowToGuidesWiki/userEmailDetails.png)
 
 ## Send RESET password email
-Click the **Send RESET password email** to reset a user's password so that the user cannot login until he or she retrieves the email, clicks on the unique link it contains, and then chooses a password.  If the user is enrolled in Authy, a token will be required to set a new password.
+Click the **Send RESET password email** to reset a user's password so that the user cannot login until he or she retrieves the email, clicks on the unique link it contains, and then chooses a password.  If the user is enrolled in Authy or Amazon SMS 2FA, a token will be required to set a new password.
 
 _Note that the user cannot login once you click this button until they set a new password. The original password will no longer be valid once the button is clicked._
 
@@ -179,7 +179,7 @@ Click on **Access control->Users**:
   2. Ensure the user is not **Disabled** as this could have been the reason why he or she could not login.
   3. Click the **Send RESET password email**.
 
-An email will be sent to the user's email address so he or she can choose a new password and, you hope, set a better forgotten password question & answer.  If the user is enrolled in Authy, a token will be required to set a new password.
+An email will be sent to the user's email address so he or she can choose a new password and, you hope, set a better forgotten password question & answer.  If the user is enrolled in Authy or Amazon SMS 2FA, a token will be required to set a new password.
 
 If the user does not receive the email in after a normal amount of time, you can click the **View email** button to see if there was a bounce, such as if the email address was no longer valid or there was some other error.
 
@@ -257,6 +257,33 @@ Authy console Settings (API key is shown here) recommendation:
   * Generic authenticator tokens: Disabled
   * Restrict API calls by IP address: Disabled (if enabled, be sure to keep it current with your server's IP address)
   * Email Integration: no changes
+
+## Amazon SNS for SMS setup
+
+If you are not registered with Amazon AWS, you can [sign up directly at the Amazon AWS console](https://console.aws.amazon.com/).
+
+See more about Amazon's [pricing for SMS](https://aws.amazon.com/sns/sms-pricing/).  SMS changes may apply to some mobile phone contracts for parties/users who receive an SMS sent by the service.
+
+The access key and secret access key are configured under IAM (Identity and Access Management) from the console's main screen:
+  * Recommend creating a Group 'YozonsSMS' (name as you want) with the Permissions having the Attached Policy 'AmazonSNSFullAccess'.
+  * Then create a User 'YozonsSMS' (name as you want) and add the Group 'YozonsSMS'. 
+  * For that User, click to 'Create access key' to generate and then show the access key id and secret access keys.  You will need to record these here.  You can view the Access key ID under the user's 'Security credentials'.  Note that if you don't record the secret access key above, you'll need to create a new access key and record it then.
+
+# Amazons SNS for SMS (2FA and SMS notifications)
+
+[Read more about which industries require 2FA.](https://www.okta.com/identity-101/which-industries-require-2fa/)
+
+Click on **Programming->Libraries->ESF/Library/Template** to update the **AmazonSNSforSMS** property set.
+
+To activate Amazons SNS for SMS and optionally for 2FA, you must update the **AmazonSNSforSMS** property set.
+
+![](https://open.esignforms.com/images/AmazonSNSforSMSPropertySet.png)
+  * Set ** Access_key_ID** to the API key from the User's access key setup in Amazon EC2/IAM for SNS API access.
+  * Set **Enabled** to true for SMS to be used for notifying parties.
+  * Set **Enabled_2FA** to true for SMS to be used for two-factor authentication for user logins.
+  * Set **Message_2FA** to the text message to send when two-factor authentication is requested. ${CODE} is replaced with the generated 2FA code. Along with other property set substitutions, you can also replace ${NAME}, ${EMAIL}, ${SMSPHONE} and ${CONTEXTPATH} to match the configuration of the User who receives the SMS code.
+  * Set **Region** to the AWS region closest to your server, such as us-west-2 that offers Amazon SNS.
+  * Set ** Secret_Access_Key** to the User's secret access key setup in Amazon EC2/IAM for SNS API access.
 
 <a name="Groups"/>
 
