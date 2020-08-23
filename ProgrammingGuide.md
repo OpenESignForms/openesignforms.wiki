@@ -50,6 +50,7 @@
       * [Calculate date interval action](#calculate-date-interval-action)
       * [Calculate monthly payment action](#calculate-monthly-payment-action)
       * [Send email action](#Send_email_action)
+      * [Send SMS/text message action](#send-smstext-message-action)
       * [HTTP Send action](#http-send-data-action )
       * [Change tran/party status action](#Change_tran_party_status_action) - Cancel transaction, clear cancel transaction, suspend transaction, resume suspended transaction, skip document, skip document party, skip party, activate party, redo document party, redo party
       * [Show error/message action](#Show_error_message_action)
@@ -2130,6 +2131,26 @@ Note that you can send multiple emails at the same time using this view.
 
 _Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
 
+### Send SMS/text message action
+
+When you need to send a text message other than the party activation SMS (which is set in the [package party view](#Package_party_configuration)), use the **Send SMS/text message** action. Click the **Add test message to send** button ![](http://open.esignforms.com/images/HowToGuidesWiki/addTextMessageToSendButton.png) to add a new text message to send. Or you can click on a previously created rule to update it.
+
+![](http://open.esignforms.com/images/HowToGuidesWiki/sendSMSAction.png)
+
+  * For **SMS text message spec** enter the text message to send.  Text messages generally should not be more than 140 characters in length.  Include ${LINK} to include the party pickup link if you also specify the **For party** so it knows which party link to include.
+  * For **For party (${LINK})** select the party whose unique link will be used anywhere `${LINK}` is specified in the **SMS text message spec**. Note that whoever receives such a link will be able to act as that party.
+  * For **Mobile phone spec** enter a phone number or `${ }` field specification that will resolve to the phone number to send to. If the **For party** above is selected and this phone specification is blank, the system will attempt to use the configured package party's SMS notification specification.  If the package party must be used to resolve the phone number, and the package is set to a To Do group with 'Notify all' selected for SMS, it will send the text message to all members of that To Do group party (the group associated with a To Do party is specified in the branding library's Parties).
+
+Click the **Ok** button to keep your changes, or click **Cancel**.
+
+Click the **Close** button to close the send SMS actions window.
+
+Click the **Delete** button to delete the selected action.
+
+Note that you can send multiple text messages at the same time using this view.
+
+_Tip: To save your changes, you will want to click the **Ok** button on the custom logic rule as well as click the **Save** button for the package._
+
 <a name="HTTP_send_data_action"/>
 
 ### HTTP send data action
@@ -2415,7 +2436,7 @@ If you report an error or warning on the review step, the user will not be able 
 
 Click the **Ok** button to keep your changes, or click **Cancel**.
 
-Click the **Close** button to close the send email actions window.
+Click the **Close** button to close the show error/message actions window.
 
 Click the **Delete** button to delete the selected action.
 
