@@ -1154,6 +1154,20 @@ To show a given set of HTML depending on whether a given form field has a specif
     <p>Show this DISAPPROVED section.</p>
     <% } %>
 
+##### Create your own Save buttons
+Sometimes you may wish to add your own 'Save' button outside of the default location, typically only when the party is in EDIT mode on a document page.  You can do this with code usig an INPUT or BUTTON element as shown here:
+
+    <% if ( esf.isEditMode() ) { %>
+    <!-- Example using INPUT element -->
+    <p><input type="submit" name="DocumentSaveButton_ae06f754_58aa_4d4c_96ad_1a4b8b192df4" value="My Save Button" title="Click to save the incomplete data in this document so you can review and submit it later." onclick="esf.checkConfirmOnPageUnload(false)"></p>
+    <!-- Example using BUTTON element -->
+    <p><button type="button" onclick="esf.autoPost(this)" id="MySaveButton">My save button</button></p>
+    <% } %>
+
+For a BUTTON element, you must supply the 'id' attribute.
+
+For an INPUT element, the 'name' attribute is 'DocumentSaveButton_' followed by the document id, in which all '-' are replaced by '_'.  If the document id starts with a number, you'll prefix it with 'X'.
+
 #### JavaScript code examples
 
 JavaScript code runs after a page is rendered in the party's web browser. Changes are reflected immediately in the document without any changes being sent to the server until a button is clicked.  If a party has disabled JavaScript in his/her web browser, this code will have no effect.
@@ -1343,7 +1357,7 @@ Under the **Document buttons (party can fill/edit)** section are the buttons sho
   * **Previous page button label** and **Tooltip to show the party** define the previous page button to go to the previous page in a multi-page document.
   * **Continue to review button label**, **Tooltip to show the party** and **Message to show the party** define the button when the next step is to review the finalized document that contains all their updates.
   * **Save button label** and **Tooltip to show the party** defines the save button that allows a party to save the data they've entered so far without attempting to go into review mode (and without doing data validations). This button is also shown for update access to the `ESF_reports_access` party when accessing from a report.
-  * **Save button position** is a drop down with the choices 'In Extra Buttons' (the default, which puts the 'Save' button in a separate P tag styled with class 'extraButtons') or 'Keep together' which places the 'Save' button in the same P tag as the other buttons.
+  * **Save button position** is a drop down with the choices 'In Extra Buttons' (the default, which puts the 'Save' button in a separate P tag styled with class 'extraButtons') or 'Keep together' which places the 'Save' button in the same P tag as the other buttons.  [You can also create your own save buttons to place as you see fit](#change-html-shown-alternative-based-on-some-value).
 
 ### Document buttons (party review after fill/edit)
 Under the **Document buttons (party review after fill/edit)** section are the buttons shown to a party in review mode after they have filled out the form, signed, etc.:
