@@ -28,6 +28,8 @@ All users log in on a page that is distinct for your deployment. Unlike other se
 
 Contact your system administrator if you need a new account so you can login, cannot reset your own password through the 'Forgot your password?' process, or for the web address (URL) to use for your deployment.  When a new user account is created, an email will be sent to your login email address allowing you to choose a new password, as well as set up a forgotten password question and answer.
 
+For those who [need or want two-factor authentication (2FA)](https://www.okta.com/identity-101/which-industries-require-2fa/), eSignForms supports both [Twilio Authy](SystemAdminGuide#twilio-authy-two-factor-authentication-2fa) or [Amazon SNS for SMS](SystemAdminGuide#amazon-sns-for-sms-setup-2fa-and-sms-notifications) for this purpose.
+
 A typical login page looks like this:
 
 ![](https://open.esignforms.com/images/HowToGuidesWiki/loginPage.png)
@@ -39,6 +41,8 @@ Enter your email address and password, then click the Login button.  A password 
 Check the 'Remember email' box when on your own computer to avoid having to specify it ever time you login.
 
 If you have forgotten your password, click on the **[Forgot your password?](#Forgot_your_password)** link.
+
+If you have two-factor authentication configured for a given user, an additional field will be displayed to enter the code sent to you via Twilio Authy or a text message sent via Amazon SNS.  If you attempt to login without supplying the code, the login will fail with a prompt for the necessary code.
 
 After you login, at the bottom of the web page, it will show when you logged in, when you previously logged, as well as the time when your browser last communicated with the server:
 
@@ -57,6 +61,14 @@ If your deployment has [enabled Authy 2FA](SystemAdminGuide#twilio-authy-two-fac
 Before you've successfully logged in with an Authy token, the login page will not show an input field to enter the token.  However, after a successful login using Authy, it will be shown automatically.  Regardless, if you login without the token and it's required, you will then be prompted to provide the token.  Similarly, if you last logged in without needing a token, that field will be suppressed on subsequent logins.
 
 The Authy token is required whenever you login or set a new password.  This token is not checked for any API-based logins.
+
+## Amazon SNS for SMS Text Messaging Authentication (2FA)
+
+If your deployment has [enabled Amazon SNS for SMS 2FA](SystemAdminGuide#amazon-sns-for-sms-setup-2fa-and-sms-notifications), and your user account has both specified a mobile phone number and been enrolled for SMS, logins and setting a new password will require that you enter the SMS token for your account that is sent to your mobile phone.
+
+Before you've successfully logged in with an SMS token, the login page will not show an input field to enter the token.  However, after a successful login using SMS authentication, it will be shown automatically.  Regardless, if you login without the token and it's required, you will then be prompted to provide the token.  Similarly, if you last logged in without needing a token, that field will be suppressed on subsequent logins.
+
+The SMS token is required whenever you login or set a new password.  This token is not checked for any API-based logins.
 
 # Logoff ![](https://open.esignforms.com/images/HowToGuidesWiki/logoffIcon.png)
 
@@ -119,7 +131,7 @@ For users who belong to a group that has **Manage To Do** permission for the mem
 ## To Do configuration
 To use To Do, do the following:
 
-  1. Check if there there is an existing Group of users (listed under Access control) defined that represents the people who will play the role of the party? If not, create one like the most similar existing group and update the users who belong in it.
+  1. Check if there is an existing Group of users (listed under Access control) defined that represents the people who will play the role of the party? If not, create one like the most similar existing group and update the users who belong in it.
   2. Inside the Library, under the Parties, create a new Party and set the "To Do Group" to the group determined in step 1.
   3. In the Package, select the party listed in the package that needs access to the To Do. Then set its "To Do Party EsfName" to be the party created in step 2.
 
@@ -243,6 +255,8 @@ Use a '`=`' prefix for exact email match. Searching for `=cat` would match `cat`
 Use a '`^`' prefix for a starts with match. Searching for `^cat` would match `cat` and `catamaran`, but not `scatter` or `fatcat`.
 
 Use a '`!`' prefix (only allowed as first character) to negate the match: '`!=`' means "not an exact match", just '`!cat`' means "not contains 'cat', and '`!^`' means "not starts with".  **If it's just '`!=`' it will match only non-blank values.**
+
+Use a '`|`' between multiple values to match to mean 'OR'.  So '`abc|123`' searches for values that contain '`abc`' or '`123`'.  This can be used for exact matches, prefix matches and for negated matches (though the condition becomes 'AND' for negated searches).
 
 Generally, you can hover your mouse over such a field for a tips reminder. If it doesn't show these options, it is limited to only a default 'contains' search.
 
