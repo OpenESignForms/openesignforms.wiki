@@ -299,6 +299,40 @@ virtual_alias_maps = regexp:/etc/postfix/virtual_alias
 mail_location = maildir:~/Maildir
 mail_access_groups=mail
 ```
+### Setting up Postfix for TLS
+
+Generate the PEM file for postfix TLS (as root):
+```
+cd /etc/pki/tls/certs
+make postfix.pem
+mv postfix.pem /etc/postfix
+```
+And update the `/etc/postfix/main.cf` file to includes the following setup, which still allows non-TLS connections for:
+```
+smtp_tls_loglevel = 1
+smtp_tls_received_header = yes
+smtp_tls_security_level = may
+smtp_tls_mandatory_protocols = !SSLv2, !SSLv3, !TLSv1
+smtp_tls_protocols = !SSLv2, !SSLv3, !TLSv1
+smtp_tls_mandatory_ciphers = high
+smtp_tls_ciphers = high
+smtp_tls_mandatory_exclude_ciphers = aNULL, MD5, DES, RC4, 3DES, eNULL
+smtp_tls_exclude_ciphers = aNULL, MD5, DES, RC4, 3DES, eNULL
+smtp_tls_cert_file = /etc/postfix/postfix.pem
+smtp_tls_key_file = $smtp_tls_cert_file
+
+smtpd_tls_loglevel = 1
+smtpd_tls_received_header = yes
+smtpd_tls_security_level = may
+smtpd_tls_mandatory_protocols = !SSLv2, !SSLv3, !TLSv1
+smtpd_tls_protocols = !SSLv2, !SSLv3, !TLSv1
+smtpd_tls_cert_file = /etc/postfix/postfix.pem
+smtpd_tls_key_file = $smtpd_tls_cert_file
+smtpd_tls_mandatory_ciphers = high
+smtpd_tls_ciphers = high
+smtpd_tls_mandatory_exclude_ciphers = aNULL, MD5, DES, RC4, 3DES, eNULL
+smtpd_tls_exclude_ciphers = aNULL, MD5, DES, RC4, 3DES, eNULL
+```
 
 ## Other tools
 
