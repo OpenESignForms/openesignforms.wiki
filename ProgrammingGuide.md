@@ -1416,10 +1416,10 @@ The style is composed of various aspects that are used to override the hard-code
   * **Required data in input fields** specifies the styles for input fields that are required. 
   * **Optional data in input fields** specifies the styles for input fields that are not required.
   * **Invalid data in input fields** specifies the style for input fields when they contain invalid data and an error has been reported. It helps identify fields that need to be corrected.
-  * **Normal label** specifies the style of normal-sized field label.
-  * **Normal error label** specifies the style of the normal-sized field label when that field has been flagged as invalid.
-  * **Small label** specifies the style of small-sized field label.
-  * **Small error label** specifies the style of the small-sized field label when that field has been flagged as invalid.
+  * **Normal field label** specifies the style of normal-sized field label. You may also specify an HTML string (default is '✱') to show after a field's label when it's a required field. This helps with accessibility.
+  * **Normal error label** specifies the style of the normal-sized field label when that field has been flagged as invalid. You may also specify an HTML string (default is '❗') to show after a field's label when the field has been flagged as an error. This helps with accessibility.
+  * **Small label** specifies the style of small-sized field label. You may also specify an HTML string (default is '✱') to show after a field's label when it's a required field. This helps with accessibility.
+  * **Small error label** specifies the style of the small-sized field label when that field has been flagged as invalid. You may also specify an HTML string (default is '❗') to show after a field's label when the field has been flagged as an error. This helps with accessibility.
 
 _Note: You can always specify the fonts for your text directly in the document page editor. But to control labels, error looks, signatures, etc. you need to use the document style._
 
