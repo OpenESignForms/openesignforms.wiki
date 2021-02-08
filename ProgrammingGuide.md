@@ -1521,6 +1521,7 @@ Click on **Images/Logos** to show all images in the selected library.
   * Choose **Enabled** to allow the image to be used. If an image is no longer needed, click **Disable**.
   * **[EsfName](HowToGuides#EsfNames_and_PathNames)** is the unique name for this image.
   * **Description** is a short description.
+  * **Alt/Title** is a short description added to the 'alt' and 'title' attributes of the HTML 'img' tag element. It should describe the image so a blind person can understand the image a bit better. This setup helps with accessibility.
   * **Comments** is any other information you want to maintain.
   * Check **Embed image in HTML** to include the image data directly in the HTML web page using a 'data URI'.  If not checked, the image will be served using a separate link/URL and request.
 
