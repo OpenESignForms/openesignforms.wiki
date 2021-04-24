@@ -1443,11 +1443,13 @@ Click on **Drop downs** to show all drop downs (selection boxes) in the selected
   * The **Label** is the text the user will select from when viewing the drop down list.  The **Value** is the data value that will be stored in the drop down field. The label and value can be set to same.
   * If "no selected value" is allowed, consider creating the first **Label** as "--SELECT--" with an empty **Value**.
 
-Click the **Add option** once for each label+value you want to appear in your drop down. It will create a new entry that you can then update.
+Click **Add option** once for each label+value you want to appear in your drop down. It will create a new entry that you can then update.
 
-Select an option by clicking a row so it is highlighted (such as clicking in the **Order** field or the narrow space between the label and value) and then click the **Remove selected option** to remove that option.
+Select an option by clicking a row so it is highlighted (such as clicking in the **Order** field or the narrow space between the label and value) and then click **Remove selected option** to remove that option.
 
 Drag a row to another location to rearrange the order that the drop down displays its options.
+
+Click **Upload label,value CSV file** button to select a CSV file in 'label,value' column order to mass upload label values. It will replace any existing label value options with those from the CSV file. If there's an initial '--SELECT--' label with an empty value, it will be preserved.
 
 <a name="Email_templates"/>
 
