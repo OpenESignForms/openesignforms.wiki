@@ -1449,7 +1449,7 @@ Select an option by clicking a row so it is highlighted (such as clicking in the
 
 Drag a row to another location to rearrange the order that the drop down displays its options.
 
-Click **Upload label,value CSV file** button to select a CSV file in 'label,value' column order to mass upload label values. It will replace any existing label value options with those from the CSV file. If there's an initial '--SELECT--' label with an empty value, it will be preserved.
+Click **Upload label,value CSV file** to select a CSV file in 'label,value' column order to mass upload label values. It will replace any existing label value options with those from the CSV file. If there's an initial '--SELECT--' label with an empty value, it will be preserved.
 
 <a name="Email_templates"/>
 
