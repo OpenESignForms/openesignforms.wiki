@@ -108,6 +108,10 @@ It also has special permissions related to the reports that are specified under 
 
 Click on the **[Fields in report](#Fields_in_report)** button ![](http://open.esignforms.com/images/HowToGuidesWiki/fieldsInReportButton.png) to configure the report fields that will appear in the custom report.
 
+Click on the **Export** button to download XML configuration for this report. It can be used in other systems to import the report template. Permissions are not exported. Note that report templates configure a complex network of objects related to transaction templates, group permissions, with ties back to various package report field mappings, so importing on a system that isn't setup like the exporting system is likely to result in only a partial report template setup. Permissions are not exported.
+
+Click on the **Import...** button to select a previously exported report template's XML configuration file and overwrite the current report template setup. Permissions are not imported. When done, click **Save** to keep it or **Cancel** to ignore the imported changes.
+
 <a name="Fields_in_report"/>
 
 ## Fields in report
