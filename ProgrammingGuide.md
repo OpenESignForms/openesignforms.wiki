@@ -682,6 +682,7 @@ To insert the value of a configured property, you may use this notation:
   * `${transaction:user.location}` is replaced by the location of the logged in user who is acting as the current party if it's a logged in user and this optional field has been set.
   * `${transaction:user.department}` is replaced by the department of the logged in user who is acting as the current party if it's a logged in user and this optional field has been set.
   * `${transaction:user.phone_number}` is replaced by the phone number of the logged in user who is acting as the current party if it's a logged in user and this optional field has been set.
+  * `${transaction:user.mobile_phone_number}` is replaced by the mobile phone number of the logged in user who is acting as the current party if it's a logged in user and this optional field has been set.
   * `${transaction:ESF_Canceled_Timestamp}` is set to the current date-time when the transaction is canceled.
   * `${transaction:ESF_Canceled_Reason}` is set to the reason text specified when the transaction is canceled.
   * `${transaction:ESF_Auto_Cancel_Reason}` is set to the reason text specified when the transaction is set to be automatically canceled in the future. It is removed if the transaction''s auto-cancel date is subsequently cleared.
