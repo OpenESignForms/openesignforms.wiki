@@ -151,6 +151,7 @@ You can drag to re-order existing fields to control the order they will appear i
     * **esf_transaction_id** is the unique transaction id.
     * **esf_transaction_template_name** is the PathName of the transaction template.
   * In **Column header** specify the label to show in the column header for this field in the report.
+  * In **Button label** specify the label to show for button fields in the report. This is only shown for **esf_resume_transaction_button** and **esf_resume_transaction_transfer_to_me_button** built-in fields.
   * In **Output format** specify the format to use for the field.
     * For general fields, you can select to show the entire value, or mask the leading or trailing characters and just show up to 4 of the actual characters.
     * For date fields, you can select the format for the date.
