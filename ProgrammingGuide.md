@@ -629,6 +629,8 @@ To insert the value of a configured property, you may use this notation:
   * `${document:esfname}` is replaced by the document's configured name.
   * `${document:displayname}` is replaced by the document's display name.
   * `${document:id}` is replaced by the document's unique id.
+  * `${document:id_esfname}` is replaced by the document's unique id formatted as an EsfName, typically only used when adding your own custom Save button
+to a Document by using it as a suffix to the Save button's name `DocumentSaveButton_` prefix.
   * `${document:version}` is replaced by the document's version number.
   * `${document:version.id}` is replaced by the document version's unique id.
   * `${document:version.lastupdateddate}` is replaced by the document version's last updated date using the system default date format. For other date forms, set a Date field to this value.
@@ -1157,18 +1159,19 @@ To show a given set of HTML depending on whether a given form field has a specif
     <% } %>
 
 ##### Create your own Save buttons
-Sometimes you may wish to add your own 'Save' button outside of the default location, typically only when the party is in EDIT mode on a document page.  You can do this with code usig an INPUT or BUTTON element as shown here:
+Sometimes you may wish to add your own 'Save' button outside of the default location, typically only when the party is in EDIT mode on a document page.  You can do this with code using an INPUT or BUTTON element as shown here:
 
     <% if ( esf.isEditMode() ) { %>
     <!-- Example using INPUT element -->
     <p><input type="submit" name="DocumentSaveButton_ae06f754_58aa_4d4c_96ad_1a4b8b192df4" value="My Save Button" title="Click to save the incomplete data in this document so you can review and submit it later." onclick="esf.checkConfirmOnPageUnload(false)"></p>
     <!-- Example using BUTTON element -->
-    <p><button type="button" onclick="esf.autoPost(this)" id="MySaveButton">My save button</button></p>
+    <p><button type="button" onclick="esf.autoPost(this)" id="MySaveButton">My autopost button</button></p>
+    <p><button name="DocumentSaveButton_<%=esf.getFieldSpecValue("${document:id_esfname}")%>" onclick="return hideStartButton(this)" type="submit">My Save Button</button>
     <% } %>
 
-For a BUTTON element, you must supply the 'id' attribute.
+For a BUTTON/INPUT elements used for auto-post (versus Save), you must supply the 'id' attribute as that's used by the script `esf.autoPost(this)`.
 
-For an INPUT element, the 'name' attribute is 'DocumentSaveButton_' followed by the document id, in which all '-' are replaced by '_'.  If the document id starts with a number, you'll prefix it with 'X'.
+For an INPUT element, the 'name' attribute is 'DocumentSaveButton_' followed by the document id, in which all '-' are replaced by '_'.  If the document id starts with a number, you'll prefix it with 'X'. You can use the built-in `${document:id_esfname}` for this purpose, which in JSP syntax would be something like `name="DocumentSaveButton_<%=esf.getFieldSpecValue("${document:id_esfname}")%>"`
 
 #### JavaScript code examples
 
