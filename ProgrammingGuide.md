@@ -629,8 +629,7 @@ To insert the value of a configured property, you may use this notation:
   * `${document:esfname}` is replaced by the document's configured name.
   * `${document:displayname}` is replaced by the document's display name.
   * `${document:id}` is replaced by the document's unique id.
-  * `${document:id_esfname}` is replaced by the document's unique id formatted as an EsfName, typically only used when adding your own custom Save button
-to a Document by using it as a suffix to the Save button's name `DocumentSaveButton_` prefix.
+  * `${document:id_esfname}` is replaced by the document's unique id formatted as an EsfName, typically only used when [adding your own custom Save button](#create-your-own-save-buttons) to a Document by using it as a suffix to the Save button's name `DocumentSaveButton_` prefix.
   * `${document:version}` is replaced by the document's version number.
   * `${document:version.id}` is replaced by the document version's unique id.
   * `${document:version.lastupdateddate}` is replaced by the document version's last updated date using the system default date format. For other date forms, set a Date field to this value.
