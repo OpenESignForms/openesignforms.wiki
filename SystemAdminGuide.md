@@ -614,11 +614,13 @@ The file **Logo** is the default logo used for your deployment, such as on the l
 
 The **ESF** property set contains a few configurable elements to personalize your deployment.
 
+* **AllowMapAllDocumentFields** is an optional property that defaults to 'false'. Set to 'true' to add a package report field mapping button that allows mapping all document fields. This is generally not recommended as it's rare to need every field in a document to appear in a report listing.
 * **AppTitleInHtml** is the HTML used to render the application title seen at the top/middle once logged in.
 * **LoginPageAllowEmbedded** can be set to **true** if you plan to embed the login page in another web page. We do not recommend this for security reasons (the domain name, SSL cert, etc. are hidden and enable phishing attacks and hacks that occur on the web page where it is embedded. This basically removes the javascript that forces the login page to be to the top level page.
 * **LoginPageTitle** sets the web page title for the login page.
 * **LoginWelcomeHeader** sets the main welcome message that appears on the login page.
 * **NotifyEmailIssuesTo** sets the email address(es) -- separate multiple email addresses with a semicolon (;) -- who will receive notifications for incoming and outgoing email issues.  By default, it's blank.  Note that each email template can be configured to use a different property (or other field spec or literal email address), so setting this only applies to email templates that are configured with the default 'notify issues to' set to `${property:ESF.NotifyEmailIssuesTo}`.
+* **ReportsDefaultSearchPrefix** is an optional property that defaults to '~'. Set to '~' for the default 'contains' search (slowest, but most general), '^' for a 'starts with' search, or '=' for an exact match search (most efficient). This is generally defined in the `ESF/Library/Template` property set `ESF` to apply to all users, but it can be overridden for a given user by specifying the property in the user's setup. Regardless, all search criteria with no prefix are re-written with this specified prefix to make it clear which type of search is used for any given searchable report field. This also applies to the built-in search field for party email address.
 * **SendEmailFrom** contains the default FROM email address to be used when sending out emails from this deployment.
 
 ### `HtmlToPdf` property set (optional)
