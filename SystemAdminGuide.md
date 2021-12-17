@@ -289,7 +289,7 @@ You will also need an Origination number to tie into Amazon Simple Notification 
   * From the console, go to “Simple Notification Service".
   * In the left panel (dashboard) of SNS, select “Origination numbers”.
   * Presuming you don't already have a number, click “Provision numbers in Pinpoint”.
-  * In Pinpoint, click “Request phone number”.  Select country "United States" and radio button “Toll-free”, check SMS only, with the tyupe "Transactional."  As of 12/17/2021, this phone number costs $2/month.  You are free to also purchase a short code instead by following the Amazon process to request one, but this is generally not needed for simply sending outgoing text messages.
+  * In Pinpoint, click “Request phone number”.  Select country "United States" and radio button “Toll-free”, check SMS only, with the type "Transactional."  As of 12/17/2021, this phone number costs $2/month.  You are free to also purchase a short code instead by following the Amazon process to request one, but this is generally not needed for simply sending outgoing text messages.
   * Return the SNS 'Origination numbers' and confirm it shows your new toll-free number.
 
 ## Configure Amazon SNS for SMS
