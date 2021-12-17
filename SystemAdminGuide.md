@@ -284,6 +284,14 @@ The access key and secret access key are configured under IAM (Identity and Acce
   * Then create a User 'YozonsSMS' (name as you want) and add the Group 'YozonsSMS'. 
   * For that User, click to 'Create access key' to generate and then show the access key id and secret access keys.  You will need to record these here.  You can view the Access key ID under the user's 'Security credentials'.  Note that if you don't record the secret access key above, you'll need to create a new access key and record it then.
 
+You will also need an Origination number to tie into Amazon Simple Notification Service (SNS).
+
+  * From the console, go to “Simple Notification Service".
+  * In the left panel (dashboard) of SNS, select “Origination numbers”.
+  * Presuming you don't already have a number, click “Provision numbers in Pinpoint”.
+  * In Pinpoint, click “Request phone number”.  Select country "United States" and radio button “Toll-free”, check SMS only, with the tyupe "Transactional."  As of 12/17/2021, this phone number costs $2/month.  You are free to also purchase a short code instead by following the Amazon process to request one, but this is generally not needed for simply sending outgoing text messages.
+  * Return the SNS 'Origination numbers' and confirm it shows your new toll-free number.
+
 ## Configure Amazon SNS for SMS
 
 [Read more about which industries require 2FA.](https://www.okta.com/identity-101/which-industries-require-2fa/)
