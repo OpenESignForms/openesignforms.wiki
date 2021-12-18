@@ -279,18 +279,37 @@ If you are not registered with Amazon AWS, you can [sign up directly at the Amaz
 
 See more about Amazon's [pricing for SMS](https://aws.amazon.com/sns/sms-pricing/).  SMS changes may apply to some mobile phone contracts for parties/users who receive an SMS sent by the service.
 
-The access key and secret access key are configured under IAM (Identity and Access Management) from the console's main screen:
+To use the SMS API, you will need the access key and secret access key configured under IAM (Identity and Access Management). From the console's main screen:
   * Recommend creating a Group 'YozonsSMS' (name as you want) with the Permissions having the Attached Policy 'AmazonSNSFullAccess'.
   * Then create a User 'YozonsSMS' (name as you want) and add the Group 'YozonsSMS'. 
   * For that User, click to 'Create access key' to generate and then show the access key id and secret access keys.  You will need to record these here.  You can view the Access key ID under the user's 'Security credentials'.  Note that if you don't record the secret access key above, you'll need to create a new access key and record it then.
 
-You will also need an Origination number to tie into Amazon Simple Notification Service (SNS).
+You will also need an Origination number to tie into Amazon Simple Notification Service (SNS).  This number is tied to the Amazon Region you have selected in the upper right corner of your logged in Console.  It makes sense to create this in the same region where your Amazon server is located, but it should work (if less efficiently) if it's in another region.
 
-  * From the console, go to “Simple Notification Service".
+  * From the console, go to “Simple Notification Service".  Set your region in the upper right corner if you haven't already done so.
   * In the left panel (dashboard) of SNS, select “Origination numbers”.
   * Presuming you don't already have a number, click “Provision numbers in Pinpoint”.
-  * In Pinpoint, click “Request phone number”.  Select country "United States" and radio button “Toll-free”, check SMS only, with the type "Transactional."  As of 12/17/2021, this phone number costs $2/month.  You are free to also purchase a short code instead by following the Amazon process to request one, but this is generally not needed for simply sending outgoing text messages.
-  * Return the SNS 'Origination numbers' and confirm it shows your new toll-free number.
+  * In Pinpoint, click “Request phone number”.  Select country "United States" and radio button “Toll-free”, check SMS only (uncheck VOICE), with the type "Transactional."  As of 12/17/2021, this toll free phone number costs $2/month.  You are free to also purchase a short code instead by following the Amazon process to request one, but this is generally not needed for sending outgoing text messages.
+  * While in Pinpoint, click on "Phone numbers" in the left side navigation area. You should see your phone number there.  You can configure SMS settings by clicking on that phone number:
+    * We recommend setting the 'Response message' for the HELP keyword to something like: Please contact XXXX for questions. Text "stop" to stop receiving text messages from us, or "unstop" to resume them.  Then click 'Save'.  The SMS API does not support two-way SMS, so it's best not to enable it.
+  * While in Pinpoint, click on "Overview" in the left side navigation area.  You can click 'Edit' in the SMS Settings area.  If so, you can change the default message type to 'Transactional', and you may set a monthly account spending limit, though once the limit is reached, subsequent attempts to send text messages will fail until the next month arrives.  We recommend keeping it at '0' to just pay for all the text messages you want to send.  Click 'Save changes' if you do update it.
+  * Click on 'Services' in the upper left corner to teturn the Simple Notification Service, then click 'Origination numbers' in the left side dashboard and confirm it shows your new toll-free number.  If you see under "Account information" that you are in production access for your region, you are ready to go.  However, if it says you are still in the sandbox (normal for new activations of SNS), you will need to click "Exit sandbox" before you can send text messages to other numbers (feel free to create sandbox testing mobile numbers and test as desired before exiting the sandbox).
+
+If you are in the sandbox for SNS and want to start production use, click "Exit sandbox" and provide the following sort of information into the Support Case to request this change:
+  * Limit type: SNS Text Messaging
+  * Link to site: https://esign.example.com  (use your web site base address)
+  * Type of messages: Transactional
+  * Region: US East (N. Virginia) or US West (Oregon)  (use the region you have configured for SNS)
+  * Countries: US
+  * How opt out: They can reply back STOP so Amazon SNS stops sending. But all who receive texts from us have opted in for notifications and that mobile number can be removed in our system.
+  * Message template: None. Varies depending on notification type.
+  * Request 1 Region: US East (N. Virginia) or US West (Oregon)  (use the region you have configured for SNS)
+  * Resource type: General limits
+  * Limit: Exit SMS Sandbox
+  * New limit value: 0  (specify any SMS spending limit, like 100 for $100/month, or 0 for unlimited).
+  * Case description: We'd like to begin using our SMS sending of notifications from our e-contracting web site.  We have completed the API coding and no longer want to be limited to the sandbox.
+
+Once Amazon responds to your case saying you have exited the sandbox, you can confirm this by returning to the Simple Notification Service in the console, click on 'Text messaging (SMS)' in the left side dashboard, scrolling to 'Account information' and it should say "This account has production access in the REGION" where REGION is the one you setup the toll free number in.  At this point, you should be good to go.
 
 ## Configure Amazon SNS for SMS
 
