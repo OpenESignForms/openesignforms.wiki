@@ -306,8 +306,8 @@ If you are in the sandbox for SNS and want to start production use, click "Exit 
   * Request 1 Region: US East (N. Virginia) or US West (Oregon)  (use the region you have configured for SNS)
   * Resource type: General limits
   * Limit: Exit SMS Sandbox
-  * New limit value: 0  (specify any SMS spending limit, like 100 for $100/month, or 0 for unlimited).
-  * Case description: We'd like to begin using our SMS sending of notifications from our e-contracting web site.  We have completed the API coding and no longer want to be limited to the sandbox.
+  * New limit value: 100  (specify any SMS spending limit, like 50 for $50/month).
+  * Case description: We'd like to begin using our SMS sending of notifications from our e-contracting web site.  We have completed the API coding and no longer want to be limited to the sandbox, and would like to set our higher spending limit.
 
 Once Amazon responds to your case saying you have exited the sandbox, you can confirm this by returning to the Simple Notification Service in the console, click on 'Text messaging (SMS)' in the left side dashboard, scrolling to 'Account information' and it should say "This account has production access in the REGION" where REGION is the one you setup the toll free number in.  At this point, you should be good to go.
 
