@@ -219,6 +219,7 @@ A minimal CSV file must include these required fields (at least one group, but c
 
 Additional headers that can be specified to set the respective fields in the user record:
   * status - defaults to "Enabled" or "E"; may set to "Disabled" or "D"
+  * allowModes - defaults to "both" or "B" for allowing both production and test modes; may be set to "production" or "P" to limit the user to production mode
   * displayName - defaults to "personalName familyName"
   * mobilePhoneNumber
   * employeeId
