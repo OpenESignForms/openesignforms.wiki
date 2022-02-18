@@ -86,7 +86,7 @@ The current mode is displayed first in the black menu bar. It's a drop down list
 
 ## PRODUCTION: Live mode 
 
-The "normal" mode is **PRODUCTION: Live**, in which new transactions you start are for your regular needs, and To Do, Reports and Transaction Search return production-mode transactions. Also, when you click Start transaction you will only see transactions suitable for production mode.
+The "normal" mode is **PRODUCTION: Live**, in which new transactions you start are for your regular needs, and To Do, Reports and Transaction Search return production-mode transactions. Also, when you click Start transaction you will only see transactions suitable for production mode.  Each user can be limited to just PRODUCTION mode by checking that box on the user record; that prevents the user from doing development and testing.
 
 Note that the header and footer have a blue background and the mode selector reads Production: Live
 
