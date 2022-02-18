@@ -79,6 +79,7 @@ Each user who can start transactions, run reports, or process work via the To Do
 Configuring a user involves setting up the user's email address, name and what groups he or she belongs to:
 
 ![](https://open.esignforms.com/images/HowToGuidesWiki/userEdit.png)
+  * Check **Allow PRODUCTION mode only** to limit this user to only PRODUCTION:Live mode. The user will not be allowed to select the development/test modes.
   * Select **Enabled** to allow this user to login. Choose **Disabled** to block user logins. We recommend disabling user accounts, rather than deleting them, to keep any associations that point back to the user.
   * **Time zone** specifies the user's preferred time zone for dates and times shown in forms, logs, reports, etc. 
   * **Mobile phone number** specifies the user's mobile phone number.  If Authy Two-Factor Authentication is enabled, you can click the 'Activate Authy (2FA)' button to enroll that number.  If already activated, click the 'Remove Authy (2FA)' button to remove Authy enrollment.  When enrolled, this user will need to provide an Authy token when logging in or setting a new password.  If Amazon SNS for SMS Two-Factor Authentication is enabled, you can click the 'Activate SMS (2FA)' button to enroll that number.  If already activated, click the 'Remove SMS (2FA)' button to remove SMS enrollment.  When enrolled, this user will need to provide an SMS token when logging in or setting a new password. [Read more about which industries require 2FA](https://www.okta.com/identity-101/which-industries-require-2fa/).
