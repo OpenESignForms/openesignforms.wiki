@@ -393,8 +393,17 @@ By default, new fields are given the **General** type, meaning they are standard
   * The **Dynamic drop down list name spec** appears for drop down list fields so that the actual drop down list used can be based on the value of other fields.
   * The **User tooltip** allows you to enter a tooltip that will display when the party hovers the mouse over the field on the document (${} field specs allowed).
   * The **Input prompt** allows you to set a short tip (${} field specs allowed) that will appear inside the field when it's in input mode. Once any data is entered into the field, the input prompt will disappear. It is often used for a simple tip (and it is not recommended to be used in place of a label), such as put 'mm/dd/yyyy' in a date selection field, for example, or '(999) 555-5555' for a phone field, etc. Note that field has no value set until something is entered into the field and the input prompt disappears.
-  * The **Input format** specifies the expected format for input into the field.
+  * The **Input format** specifies the expected format for input into the field. See below for links to advanced configuration for this.
   * The **Display format** specifies the format to use when displaying the field (not in input/edit mode).
+
+#### Links to advanced configuration options for special Input formats
+There are a few data types that allow for customization using Java's built in capabilities, but they are a bit technical. For advanced folks who need them, here are some useful links to documentation that describe these more.
+
+For Date, use [DateTimeFormatter](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html) specifications.
+
+For Decimal and Money and even Integer, use [DecimalFormat](http://docs.oracle.com/javase/8/docs/api/java/text/DecimalFormat.html) specifications.
+
+For General, use regular expression [Pattern](http://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html) specifications to limit input to match the patterns.
 
 #### Labels for fields
 
@@ -746,15 +755,6 @@ Click on the `${}` to open the field spec lookup tool:
   * Select **Choose field** to select a field in a document, when appropriate.
 
 Note that the **Field spec to copy/use** will hold the field specification string you can copy and paste as needed, or click the **Append** button to add it to the text field you clicked the `${}` icon in.
-
-#### Links to advanced configuration options
-There are a few data types that allow for customization using Java's built in capabilities, but they are a bit technical. For advanced folks who need them, here are some useful links to documentation that describe these more.
-
-For Date, use [DateTimeFormatter](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html) specifications
-
-For Decimal and Money and even Integer, use [DecimalFormat](http://docs.oracle.com/javase/8/docs/api/java/text/DecimalFormat.html) specifications
-
-For General, use regular expression [Pattern](http://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html) specifications
 
 <a name="Customize_logic_on_a_document"/>
 
