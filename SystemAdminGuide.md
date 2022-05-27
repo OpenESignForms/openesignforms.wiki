@@ -663,7 +663,7 @@ The optional **HtmlToPdf** property set may be used to override some aspects of 
 * **DisableSmartShrinking** sets whether the --disable-smart-shrinking option is included.  By default, it is set to 'true'. 
  Unless needed because of wkhtmltopdf version issues, we do not recommend configuring this property set.
 * **EnabledDigitalSignature** sets whether generated PDFs are digitally signed or not.  By default, it is set to 'true'.
-* **HeaderText** and/or **FooterText* can be used to add generated headers/footers to each PDF page.  Typical settings for this include '[title] - Page [page] of [topage]' to show the document title, the page number and the total number of pages. By default, no header or footer is generated.
+* **HeaderText** and/or **FooterText** can be used to add generated headers/footers to each PDF page.  Typical settings for this include '[title] - Page [page] of [topage]' to show the document title, the page number and the total number of pages. By default, no header or footer is generated.
 * **HeaderAlign** and/or **FooterAlign** sets the alignment for HeaderText/FooterText.  It defaults to 'center' but can be set to 'left' or 'right'.
 * **MergeMultipleDocumentsSeparately** defaults to false, but if true, will convert multiple HTML documents into multiple PDF files, so header/footer text settings can apply to each document versus the combined PDF, which are then merged and then digitally signed. Merging them separately does have a performance cost as it takes longer to convert documents one at a time and merge them.
 
