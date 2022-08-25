@@ -232,8 +232,8 @@ Additional headers that can be specified to set the respective fields in the use
 
 ## Sample of a CSV file
 ```
-email,personalName,familyName,status,displayName,employeeId,jobTitle,location,department,phoneNumber,timezone,sendSetPasswordEmail,group,group,group,group,group
- * test@example.com,John,Doe,E,J Doe,1234,Tester,Kirkland,IT,425-555-1212,PST8PDT,Y,Group1,Other/Group2,Group3,Other/Group4,Group5
+email,personalName,familyName,status,allowModes,displayName,employeeId,jobTitle,location,department,phoneNumber,timezone,sendSetPasswordEmail,group,group,group,group,group
+ * test@example.com,John,Doe,E,Both,J Doe,1234,Tester,Kirkland,IT,425-555-1212,PST8PDT,Y,Group1,Other/Group2,Group3,Other/Group4,Group5
  * //## this is a comment line
 ```
 
