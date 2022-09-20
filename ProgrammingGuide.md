@@ -1425,6 +1425,9 @@ The style is composed of various aspects that are used to override the hard-code
   * **Small label** specifies the style of small-sized field label. You may also specify an HTML string (default is '✱') to show after a field's label when it's a required field. This helps with accessibility.
   * **Small error label** specifies the style of the small-sized field label when that field has been flagged as invalid. You may also specify an HTML string (default is '❗') to show after a field's label when the field has been flagged as an error. This helps with accessibility.
 
+### Customized `<head>` HTML
+You may also specify a common set of entries to appear in the HTML HEAD element. This typically includes commonly used entries like `<style>`, `<link>` and `<script>` elements.
+
 _Note: You can always specify the fonts for your text directly in the document page editor. But to control labels, error looks, signatures, etc. you need to use the document style._
 
 _Default CSS print style note: The default CSS file includes a brief print style: `div.newPage` will insert an actual page break; fonts are set to 90% of their screen size; and link tags (A HREF) with the "showURL" class will display the value of the link's URL since a printed link would otherwise lose that information._
