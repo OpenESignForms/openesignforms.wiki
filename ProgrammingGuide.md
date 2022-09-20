@@ -2082,7 +2082,7 @@ You can think of this as doing the following in code:
 
   * For **In document** select the document where the integer field exists that will be set to the interval between the two dates. It will be negative if the "To Date" is earlier than the "From Date."
   * For **Set integer field** select the Integer field in the selected "in document" that will be set by the calculation. This is the field that is changed.
-  * For **Interval** select one of: 'Days between', 'Months between' or 'Years between'.
+  * For **Interval** select one of: 'Days between', 'Months between', 'Years between'. You can use 'Seconds between', 'Minutes between' or 'Hours between', though these are more meaningful when using two Date+Time fields.
   * For **From document** select the document where the starting date field can be found. 
   * For **From date field** select the 'from' date field in the selected "from document" that is the starting date. This field is not changed.
   * For **Spec?** checkbox, click to use a date field spec instead of a date field.
