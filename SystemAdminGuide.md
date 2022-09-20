@@ -470,7 +470,7 @@ Under **System config->Deployment** you can view and modify certain deployment p
   * Ensure **Allow Test transactions** is checked if your deployment can run test transactions.
   * The **Website URL Protocol+Address** is the domain name where your application runs and is used in all links sent out. Most deployments use the 'https://' protocol to ensure secure communications between the browser and the server.
   * The **Default country** is used to specify what country the deployment is for. It is used, for example, to aid in phone numbers being entered and interpreted correctly.
-  * The **Default locale** specifies the language the application runs as. Currently, we only support US English.
+  * The **Default locale** specifies the language the application runs as. Currently, we only support US English (en_US), Spanish (es_CO, es_MX), German (de_DE) and Portuguese (pt_BR).
   * The **Default date format** specifies how dates are displayed by default. There is a known issue as of the 14.6.7 release if you use the DateComparison condition in an action and your date format is not one of the top 3 options. We recommend you only use the top 3 for your date formats (15-Feb-2011, 02/15/2011 or 2011-02-15) as these can be correctly transformed back into date objects.
   * The **Default log/detailed date format** specifies how dates are displayed in various logs and other places where full dates are displayed.
   * The **Default time zone** specifies the default time zone used. This can be overridden on a per-user basis.
@@ -606,6 +606,8 @@ The system standard package listing and E-Sign Disclosures are defined in the do
 ## Button message sets
 
 The system standard buttons and messages are defined in the button message set **ESF_DefaultButtonMessage**. We do not recommend changing this button set, but you may find that you want to export it and import into your own library so you change the button labels and messages.
+
+The system also includes a Spanish version called **ESF_DefaultSpanishButtonMessage**, a German version called **ESF_DefaultGermanButtonMessage**, and a Portuguese version called **ESF_DefaultPortugueseButtonMessage**.
 
 ## Document styles
 
