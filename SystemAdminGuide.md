@@ -655,6 +655,7 @@ The **ESF** property set contains a few configurable elements to personalize you
 * **ReportsHideSearchByPartyEmail** is an optional property that defaults to 'false'.  Set to 'true' if you don't want the 'party email' search field to appear in reports. This is generally defined in the `ESF/Library/Template` property set `ESF` to apply to all users, but it can be overridden for a given user by specifying the property in the user's setup.
 * **ReportsHideSearchByTranId** is an optional property that defaults to 'false'.  Set to 'true' if you don't want the 'tran id only' search field to appear in reports. This is generally defined in the `ESF/Library/Template` property set `ESF` to apply to all users, but it can be overridden for a given user by specifying the property in the user's setup.
 * **SendEmailFrom** contains the default FROM email address to be used when sending out emails from this deployment.
+* **Theme** is optional and can be set to 'esfvalo' to have an alternative color scheme. This can be applied to all here, or on a per user basis in the User's property set. The default is 'yozonsesf' for the standard look.
 
 ### `HtmlToPdf` property set (optional)
 
