@@ -108,17 +108,19 @@ This is the mode suitable to the programmer or tester of new documents and proce
 
 # To Do ![](https://open.esignforms.com/images/HowToGuidesWiki/toDoIcon.png)
 
-Click on **To Do** from the main navigation bar to shows all active transactions that are queued for you to work on.
+Click on **To Do** from the main navigation bar to shows all active transactions that are queued for you, or others authorized by a Group, to work on.
 
 ![](https://open.esignforms.com/images/HowToGuidesWiki/toDoQueue.png)
 
-All work is shown grouped by the type of transaction. Several column headers are fixed:
+All work is shown grouped by the type of transaction, and then by package version if the report field mappings differ from one version to another. Several column headers are fixed:
   * **Party** is the party name for the current processing step of the transaction.
   * **Status** is the current transaction status.
   * **Last updated** is the last updated date-time for the transaction.
   * **Role** is the party's display name for the current processing step of the transaction.
 
 Other columns are available to help describe the work in your To Do (such as the **Email to** and **Subject**).  These customizable columns are defined in the Package's **Map report fields**.  Check the **Show To Do** box to show the fields in the order specified.
+
+You may re-order the columns by dragging the column header labels, or you can click on the cog icon that appears when you place your cursor over the table header to suppress a column. If you logoff, the listing customizations will be remembered when you next login.
 
 To process a transaction, just click on it. This will open a new window for you to process the transaction. Close that window when you are done. When you click to process a transaction, is is automatically locked to you so that others who may be able to access that transaction because they are in the same To Do Group do not also attempt to process it. If you complete the step, the entry will leave your To Do queue, but if you decide not to complete it, it will remain in your queue to complete it later.
 
