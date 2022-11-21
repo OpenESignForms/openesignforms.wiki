@@ -72,7 +72,7 @@ The SMS token is required whenever you login or set a new password.  This token 
 
 # Logoff ![](https://open.esignforms.com/images/HowToGuidesWiki/logoffIcon.png)
 
-Whenever you are done using the application, you should logoff. This not only protects access to your account, but it also frees server resources. If you just close your browser, go to another web site (URL) or remain idle for a long period of time, the web server will eventually time out your session.
+Whenever you are done using the application, you should logoff. This not only protects access to your account, but it also frees server resources. Logoff also saves any user customizations for the next login session.  If you just close your browser, go to another web site (URL) or remain idle for a long period of time, the web server will eventually time out your session, and any user customizations are not saved for your next login.
 
 There is a logoff button in the upper right corner.
 
