@@ -2614,6 +2614,8 @@ Click the **Map report fields** button on the package version to set up mappings
 
 Click on the **Map new report field** button ![](http://open.esignforms.com/images/HowToGuidesWiki/mapNewReportFieldButton.png) to add map a new report field. Or you can click on a previously created mapping to update it.
 
+Click on the **Remove invalid mappings** button ![](http://open.esignforms.com/images/HowToGuidesWiki/removeInvalidMappingsButton.png) to remove any field mappings that have errors, such as unknown document, field or report field. This is most typically used after creating a new package like an existing one and want to get rid of prior mappings that aren't also in the new package of documents. 
+
 ![](http://open.esignforms.com/images/HowToGuidesWiki/packageMapReportFields.png)
 
 You can drag to re-order existing field mappings to control the order they will appear in the To Do listing. Otherwise, the order does not matter.
