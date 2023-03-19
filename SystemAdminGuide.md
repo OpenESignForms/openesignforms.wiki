@@ -329,6 +329,23 @@ To activate Amazons SNS for SMS and optionally for 2FA, you must update the **Am
   * Set **Region** to the AWS region closest to your server, such as us-west-2 that offers Amazon SNS.
   * Set **Secret_Access_Key** to the User's secret access key setup in Amazon EC2/IAM for SNS API access.
 
+## Configure Password Limits
+
+Password limits both reduce the potential set of passwords (and pass phrases), some who have untrained users who are not likely to choose longer secure passphrases may be forced to do so. Note that severe restrictions tend to cause users to write down passwords and the like because they cannot remember them. The recommendation is for users to be trained to use things like PasswordSafe to generate long random passwords and not have to remember them, or to use non-trivial longer pass phrases. 
+
+Note that password guessing to break into a user account is non-trivial. After three failed attempts, logins are paused for 5 minutes and an email is sent to the user to inform them of this fact.
+
+Click on **Programming->Libraries->ESF/Library/Template** to update the **PasswordLimits** property set.
+
+![](https://open.esignforms.com/images/HowToGuidesWiki/PasswordLimitsPropertySet.png)
+  * Set **AllowDigit** to true for allow numbers 0 to 9 to be used. The default is false unless all 'Allow*' options are set to false. Recommend setting it to true.
+  * Set **AllowLowercase** to true for allow lowercase letters (such as 'a' to 'z' in the en_US locale) to be used. The default is false unless all 'Allow*' options are set to false.  Recommend setting it to true.
+  * Set **AllowSpecialCharacter** to true for allow non-letter and non-digit characters to be used. The default is false unless all 'Allow*' options are set to false. Recommend setting it to true.
+  * Set **AllowUppercase** to true for allow uppercase letters (such as 'A' to 'Z' in the en_US locale) to be used. The default is false unless all 'Allow*' options are set to false.  Recommend setting it to true.
+  * Set **MinAllowOptions** to the number 1 to 4 based on the minimum number of 'Allow*' options to be required. The default is 1.
+  * Set **MinLength** to the number 4 to 100 to be required. The default is 4. For those not using on Two-Factor Authentication, the longer the passphrase the better.
+  * Set **Tip** to a short statement of the password limits so users know what the basic requirements are. The default is: Your password must have between 4 and 100 characters. Longer pass phrases, including a variety of character types (uppercase, lowercase, digit, special character), are more secure.
+
 <a name="Groups"/>
 
 # Groups ![](https://open.esignforms.com/images/HowToGuidesWiki/groupsIcon.png)
