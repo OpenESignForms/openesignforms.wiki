@@ -1742,7 +1742,7 @@ _Tip: To save your changes, remember to click the **Save** button for the packag
 
 ## Package party configuration
 
-Note that you can drag a party to re-order the processing flow. If after you are done you have parties defined that do not reference any documents, you can remove them using the **Remove X unused package parties** button ![](http://open.esignforms.com/images/HowToGuidesWiki/removeUnusedPackagePartiesButton.png) that appears below the list of parties.  
+Note that you can drag a party to re-order the processing flow. The special `ESF_reports_access` party, when defined, will always be the last party listed as it is not in the package processing flow. If after you are done you have parties defined that do not reference any documents, you can remove them using the **Remove X unused package parties** button ![](http://open.esignforms.com/images/HowToGuidesWiki/removeUnusedPackagePartiesButton.png) that appears below the list of parties.  
 
 Click on a party in the **Parties involved with this package of documents** to configure the package party.
 
