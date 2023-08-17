@@ -466,6 +466,7 @@ COMMIT
 -A RH-Firewall-1-INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
 -A RH-Firewall-1-INPUT -m state --state NEW -m tcp -p tcp --dport 22 -j ACCEPT
 -A RH-Firewall-1-INPUT -m state --state NEW -m tcp -p tcp --dport 25 -j ACCEPT
+-A RH-Firewall-1-INPUT -m state --state NEW -m tcp -p tcp --dport 587 -j ACCEPT
 -A RH-Firewall-1-INPUT -m state --state NEW -m tcp -p tcp --dport 80 -j ACCEPT
 -A RH-Firewall-1-INPUT -m state --state NEW -m tcp -p tcp -s localhost.localdomain -d localhost.localdomain --dport 143 -j ACCEPT
 -A RH-Firewall-1-INPUT -m state --state NEW -m tcp -p tcp --dport 443 -j ACCEPT
@@ -487,6 +488,7 @@ firewall-cmd --remove-service=dhcpv6-client --permanent
 firewall-cmd --permanent --zone=public --add-service=http --permanent
 firewall-cmd --permanent --zone=public --add-service=https --permanent
 firewall-cmd --permanent --zone=public --add-service=smtp --permanent
+firewall-cmd --permanent --zone=public --add-service=smtp-submission --permanent
 
 firewall-cmd --permanent --list-all --zone=public
 firewall-cmd --reload
