@@ -334,6 +334,11 @@ smtpd_tls_mandatory_exclude_ciphers = aNULL, MD5, DES, RC4, 3DES, eNULL
 smtpd_tls_exclude_ciphers = aNULL, MD5, DES, RC4, 3DES, eNULL
 ```
 
+To allow port 587 (smtp-submission), update the `/etc/postfix/master.cf` file to uncomment the line:
+```
+submission inet n       -       n       -       -       smtpd
+```
+
 ## Other tools
 
 We also are making use of [FindBugs](http://findbugs.sourceforge.net/). They have an Eclipse update site http://findbugs.cs.umd.edu/eclipse that you can use to add it to your Eclipse. We also make use of [OWASP LAPSE](https://www.owasp.org/index.php/OWASP_LAPSE_Project).
