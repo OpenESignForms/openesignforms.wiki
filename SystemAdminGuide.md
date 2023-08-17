@@ -256,7 +256,7 @@ If you are not registered with Twilio, you can signup using [our referral link](
 
 See more about Twilio's [pricing for Authy](https://www.twilio.com/authy/pricing).  The apps are free for all of your users.
 
-The Authy mobile and desktop apps can be [downloaded for free](https://authy.com/download/) by all your users.  Each user must enroll with a mobile app to avoid charges for sending text messages. A newly registered user will receive an Authy text message (SMS) to download the app. 
+The Authy mobile app can be [downloaded for free](https://authy.com/download/) by all your users.  Each user must enroll with a mobile app to avoid charges for sending text messages. A newly registered user will receive an Authy text message (SMS) to download the app. 
 
 Authy console Settings (API key is shown here) recommendation:
   * TOTP Settings OTP length: No less than 6
