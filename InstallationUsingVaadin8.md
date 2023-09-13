@@ -384,7 +384,7 @@ As `root` do the following on your new Linux instance:
   * `passwd root`  (be sure to set good passwords)
   * `passwd esignforms`  (be sure to set good passwords)
   * `yum update`  (to ensure you are up-to-date with everything)
-  * `yum install iptables chrony logwatch dos2unix gpg bind-utils jwhois telnet traceroute make gcc libgcc gcc-c++ glibc-devel readline readline-devel ncurses ncurses-devel zlib zlib-devel zip unzip bzip2 pam pam-devel postfix screen lynx dovecot rsync`
+  * `yum install iptables chrony logwatch dos2unix gpg bind-utils telnet traceroute make gcc libgcc gcc-c++ glibc-devel readline readline-devel ncurses ncurses-devel zlib zlib-devel zip unzip bzip2 pam pam-devel postfix lynx dovecot rsync`
   * For CentOS7 and later: `yum install firewalld`
   * See the [wkhtmltopdf wiki](wkhtmltopdf) for other components you need.
   * Put `ALL: ALL` in `/etc/hosts.deny`
