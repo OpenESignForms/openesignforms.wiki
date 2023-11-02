@@ -487,6 +487,9 @@ COMMIT
 firewall-cmd --permanent --zone=public --add-forward-port=port=80:proto=tcp:toport=8080
 firewall-cmd --permanent --zone=public --add-forward-port=port=443:proto=tcp:toport=8443
 
+# This command is only needed if outbound connections from the server to the server needs port forwarding to work
+firewall-cmd --permanent --direct --add-rule ipv4 nat OUTPUT 0 -p tcp -m tcp -d esign.example.com --dport 443 -j REDIRECT --to-ports 8443
+
 firewall-cmd --remove-service=cockpit --permanent
 firewall-cmd --remove-service=dhcpv6-client --permanent
 
