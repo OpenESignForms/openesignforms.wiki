@@ -389,13 +389,11 @@ As `root` do the following on your new Linux instance:
   * `yum install dos2unix dovecot firewalld cpp gcc gcc-c++ glibc-devel lynx make ncurses-devel pam-devel postfix readline-devel telnet zlib-devel`
   * Likely pre-installed: `yum install chrony gpg bind-utils traceroute libgcc readline ncurses zlib zip unzip bzip2 pam rsync wget`
   * See the [wkhtmltopdf wiki](wkhtmltopdf) for other components you need.
-  * Put `ALL: ALL` in `/etc/hosts.deny`
-  * Put `sshd: ALL` in `/etc/hosts.allow`
   * Ensure you `/etc/hosts` file is correct with your hostname and IP address.
   * `hostname esign.example.com`
+  * Put the hostname in the `/etc/hostname` file.
   * Set up for you timezone, i.e. `rm -f /etc/localtime` and then `ln -s /usr/share/zoneinfo/America/Los_Angeles /etc/localtime`
   * Set `ZONE="America/Los_Angeles"` and `UTC=true` in `/etc/sysconfig/clock`
-  * Set `HOSTNAME=esign.example.com` in `/etc/sysconfig/network`.  On CentOS 7 and later, put the hostname in the `/etc/hostname` file instead.
   * Ensure your `/etc/resolv.conf` is set up for the name servers you can use to resolve external host names.
   * Create Yozons-specific `/usr/local/bin/sp` script wrapper for `ps` (`chmod 755`).
   * Create Yozons-specific `/etc/esfprofile` script for offsite backups. `chmod 640` and `chown root.esignforms`
@@ -448,7 +446,27 @@ As `root` again do:
   * `service sshd restart`   On CentOS 7 and later, `systemctl restart sshd`
   * `service chronyd start`  On CentOS 7 and later, `systemctl start chronyd`
   * `chkconfig chronyd on`   On CentOS 7 and later, `systemctl enable chronyd`
-  * Setup `/etc/sysconfig/iptables` something like:
+  * Setup firewalld (after entering the commands, you should see these changes reflected in the `/etc/firewalld/zones/public.xml` file):
+```
+firewall-cmd --permanent --zone=public --add-forward-port=port=80:proto=tcp:toport=8080
+firewall-cmd --permanent --zone=public --add-forward-port=port=443:proto=tcp:toport=8443
+
+# This command is only needed if outbound connections from the server to the server needs port forwarding to work
+firewall-cmd --permanent --direct --add-rule ipv4 nat OUTPUT 0 -p tcp -m tcp -d esign.example.com --dport 443 -j REDIRECT --to-ports 8443
+
+firewall-cmd --remove-service=cockpit --permanent
+firewall-cmd --remove-service=dhcpv6-client --permanent
+
+firewall-cmd --permanent --zone=public --add-service=http --permanent
+firewall-cmd --permanent --zone=public --add-service=https --permanent
+firewall-cmd --permanent --zone=public --add-service=smtp --permanent
+firewall-cmd --permanent --zone=public --add-service=smtp-submission --permanent
+
+firewall-cmd --permanent --list-all --zone=public
+firewall-cmd --reload
+systemctl status firewalld
+```
+  * In prior Linux OS versions using IPTABLES, setup `/etc/sysconfig/iptables` something like:
 ```
 # We do simple NAT here to map HTTP/HTTPS to the safer unprivileged ports Tomcat listens on.
 *nat
@@ -483,26 +501,6 @@ COMMIT
 -A RH-Firewall-1-INPUT -m state --state NEW -m tcp -p tcp --dport 8443 -j ACCEPT
 -A RH-Firewall-1-INPUT -j REJECT --reject-with icmp-host-prohibited
 COMMIT
-```
-  * Or for CentOS 7 and later that uses firewalld instead of iptables setups, do something like (after entering the commands, you should see these changes reflected in the `/etc/firewalld/zones/public.xml` file):
-```
-firewall-cmd --permanent --zone=public --add-forward-port=port=80:proto=tcp:toport=8080
-firewall-cmd --permanent --zone=public --add-forward-port=port=443:proto=tcp:toport=8443
-
-# This command is only needed if outbound connections from the server to the server needs port forwarding to work
-firewall-cmd --permanent --direct --add-rule ipv4 nat OUTPUT 0 -p tcp -m tcp -d esign.example.com --dport 443 -j REDIRECT --to-ports 8443
-
-firewall-cmd --remove-service=cockpit --permanent
-firewall-cmd --remove-service=dhcpv6-client --permanent
-
-firewall-cmd --permanent --zone=public --add-service=http --permanent
-firewall-cmd --permanent --zone=public --add-service=https --permanent
-firewall-cmd --permanent --zone=public --add-service=smtp --permanent
-firewall-cmd --permanent --zone=public --add-service=smtp-submission --permanent
-
-firewall-cmd --permanent --list-all --zone=public
-firewall-cmd --reload
-systemctl status firewalld
 ```
   * Make changes to [/etc/postfix/main.cf](#SMTP_and_IMAP) as above.
   * Set up `/etc/postfix/virtual_alias` something like with the first being how to map individual deployments (named 'demo' in this example) as well as creating forwarding rules for the esignforms, postmaster and root users:
