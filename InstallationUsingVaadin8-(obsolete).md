@@ -10,6 +10,8 @@
 
 For OpenESF releases through 19.3.23, [please see the prior installation guide using Vaadin 7](https://github.com/OpenESignForms/openesignforms/wiki/InstallationUsingVaadin7-(obsolete)).  This guide is for YozonsESF releases starting with 19.5.11.
 
+For YozonsESF releases after 23.12.15, [please see the new installation guide using Vaadin 8 on Amazon Linux 2023](https://github.com/OpenESignForms/openesignforms/wiki/YozonsESFInstallationUsingVaadin7-(obsolete)).  This guide is for YozonsESF releases starting with 23.12.15.]
+
 These instructions are pretty high level right now, so we'll want to nail it down to a more easily repeatable set of instructions, but we had to start somewhere! 
 
 [Yozons offers low-cost hosted commercially licensed and supported solutions](https://www.yozons.com/#pricing). Yozons also offers private web servers for those who want their own domain name (and SSL cert), but don't want to install, update, operate and manage their own server.
