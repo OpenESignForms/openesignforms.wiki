@@ -4,13 +4,13 @@
 <td><a href="https://www.yozons.com" alt="Yozons logo"><img src="https://www.yozons.com/images/logoSmall.gif"/></a></td>
 </tr></table>
 
-# Basic YozonsESF installation instructions for developers. Updated for Vaadin 8.
+# Basic YozonsESF installation instructions for developers. Updated for Vaadin 8.  It is OBSOLETE as of November 2023.
 
 # Introduction
 
-For OpenESF releases through 19.3.23, [please see the prior installation guide using Vaadin 7](https://github.com/OpenESignForms/openesignforms/wiki/InstallationUsingVaadin7-(obsolete)).  This guide is for YozonsESF releases starting with 19.5.11.
+For OpenESF releases through 19.3.23, [please see the prior installation guide using Vaadin 7](https://github.com/OpenESignForms/openesignforms/wiki/InstallationUsingVaadin7-(obsolete)).  This guide is for YozonsESF releases starting with 19.5.11 through 23.12.15.
 
-For YozonsESF releases after 23.12.15, [please see the new installation guide using Vaadin 8 on Amazon Linux 2023](https://github.com/OpenESignForms/openesignforms/wiki/YozonsESFInstallationUsingVaadin7-(obsolete)).  This guide is for YozonsESF releases starting with 23.12.15.]
+For YozonsESF releases after 23.12.15, [please see the newer installation guide using Vaadin 8 on Amazon Linux 2023](https://github.com/OpenESignForms/openesignforms/wiki/YozonsESFInstallation2024). 
 
 These instructions are pretty high level right now, so we'll want to nail it down to a more easily repeatable set of instructions, but we had to start somewhere! 
 
