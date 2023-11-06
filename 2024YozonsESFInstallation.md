@@ -8,7 +8,9 @@
 
 # Introduction
 
-For OpenESF releases through 19.3.23, [please see the prior installation guide using Vaadin 7](https://github.com/OpenESignForms/openesignforms/wiki/InstallationUsingVaadin7-(obsolete)).  This guide is for YozonsESF releases starting with 19.5.11.
+For YozonsESF releases prior to 23.12.15, [please see the prior installation guide using Vaadin 8](https://github.com/OpenESignForms/openesignforms/wiki/InstallationUsingVaadin8-(obsolete)).  
+
+This guide is for YozonsESF releases starting with 23.12.15.
 
 These instructions are pretty high level right now, so we'll want to nail it down to a more easily repeatable set of instructions, but we had to start somewhere! 
 
