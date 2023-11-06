@@ -379,15 +379,15 @@ For Linux deployment servers, we use a layout like this in the home directory fo
   * From `ECLIPSEPROJECTNAME/scripts`, we put all files in `~/bin` and run `dos2unix` on them. You can put them in a 'scripts' folder, too, but just remember to add that directory to your PATH. You can delete the `*.cygwin` files. You may want to do a `chmod +x ~/bin/*` if the scripts don't seem to have execute permission.
   * From `ECLIPSEPROJECTNAME/WebContent`, we put all files in `~/tomcat/tomcat9.0/webapps/WEBAPPNAME` where WEBAPPNAME is what you are calling your deployment.
 
-## General Linux X64 server setup information
+## Amazon Linux 2023 (X64) server setup information
 
 As `root` do the following on your new Linux instance:
   * `useradd esignforms` (assuming you install the code under this username)
   * `passwd root`  (be sure to set good passwords)
   * `passwd esignforms`  (be sure to set good passwords)
   * `yum update`  (to ensure you are up-to-date with everything)
-  * `yum install iptables chrony logwatch dos2unix gpg bind-utils telnet traceroute make gcc libgcc gcc-c++ glibc-devel readline readline-devel ncurses ncurses-devel zlib zlib-devel zip unzip bzip2 pam pam-devel postfix lynx dovecot rsync`
-  * For CentOS7 and later: `yum install firewalld`
+  * `yum install dos2unix dovecot firewalld cpp gcc gcc-c++ glibc-devel lynx make ncurses-devel pam-devel postfix readline-devel telnet zlib-devel`
+  * Likely pre-installed: `yum install chrony gpg bind-utils traceroute libgcc readline ncurses zlib zip unzip bzip2 pam rsync wget`
   * See the [wkhtmltopdf wiki](wkhtmltopdf) for other components you need.
   * Put `ALL: ALL` in `/etc/hosts.deny`
   * Put `sshd: ALL` in `/etc/hosts.allow`
