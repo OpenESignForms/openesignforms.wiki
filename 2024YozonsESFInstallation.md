@@ -4,7 +4,7 @@
 <td><a href="https://www.yozons.com" alt="Yozons logo"><img src="https://www.yozons.com/images/logoSmall.gif"/></a></td>
 </tr></table>
 
-# Basic YozonsESF installation instructions for developers. Updated for Vaadin 8.
+# Basic YozonsESF installation instructions for developers. Updated for Vaadin 8 on Amazon Linux 2023
 
 # Introduction
 
