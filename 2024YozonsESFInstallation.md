@@ -413,8 +413,8 @@ As `esignforms` do:
   * `chmod 600 authorized_keys`
   * For compiling PostgreSQL, we use this configure commands:
 ```
-    cd ~/postgresql/postgresql-12.2
-    ./configure --prefix=/home/esignforms/postgresql/pg12 --with-pam
+    cd ~/postgresql/postgresql-13.3
+    ./configure --prefix=/home/esignforms/postgresql/pg13 --with-pam
     gmake
     gmake install
     cd contrib/vacuumlo
@@ -430,12 +430,12 @@ As `esignforms` do:
        ALTER ROLE esignforms WITH PASSWORD 'DB-ADMIN-PASSWORD-HERE';
     yostop db    
 ```
-  * Allow for local access to all databases (for multiple deployments) by updating `data12/pg_hba.conf`:
+  * Allow for local access to all databases (for multiple deployments) by updating `data13/pg_hba.conf`:
 ```
     local all all md5
     host all all 127.0.0.1/32 md5
 ```
-  * A few tweaks to `data11/postgresql.conf` for basic operation:
+  * A few tweaks to `data13/postgresql.conf` for basic operation:
 ```
     logging_collector = on
     log_directory = '../logs'
