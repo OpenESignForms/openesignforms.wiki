@@ -458,6 +458,7 @@ firewall-cmd --permanent --zone=public --add-forward-port=port=443:proto=tcp:top
 # This command is only needed if outbound connections from the server to the server needs port forwarding to work
 firewall-cmd --permanent --direct --add-rule ipv4 nat OUTPUT 0 -p tcp -m tcp -d esign.example.com --dport 443 -j REDIRECT --to-ports 8443
 
+# Defaults not needed by YozonsESF
 firewall-cmd --remove-service=cockpit --permanent
 firewall-cmd --remove-service=dhcpv6-client --permanent
 
