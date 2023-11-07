@@ -657,9 +657,11 @@ and to install them create the softlink (ln -s) from the above conf.avail in `/e
 ----------------
 
 Look at system logs via the journal:
-`journalctl`
-`journalctl --since -10min`
-`journalctl -u postfix`
+```
+journalctl
+journalctl --since -10min
+journalctl -u postfix
+```
 
 
 Timezone setting:
