@@ -403,7 +403,7 @@ As `root` do the following on your new Linux instance:
   * Change `/etc/ssh/sshd_config` to use:
     * `PermitRootLogin no`
     * `PasswordAuthentication no`
-    * `AllowUsers esignforms`
+    * `AllowUsers esignforms`    -- you can include ec2-user for the initial Amazon user account if you plan to use itZZ
     
 As `esignforms` do:
   * `mkdir .ssh`
