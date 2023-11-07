@@ -12,10 +12,17 @@ These are just some quick notes on setting up **wkhtmltopdf** on our CentOS Linu
 
 # Details
 
+  * Download [wkhtmltopdf-0.12.6](http://wkhtmltopdf.org/downloads.html). We found that Amazon Linux 2023 works best with the Almalinux 9 build.
   * Download [wkhtmltopdf-0.12.4](http://wkhtmltopdf.org/downloads.html). Tested on CentOS 6.5 and CentOS 7.
 
   * Install the software
     `tar xvf wkhtmltox-0.12.4_linux-generic-amd64.tar.xz`  (and put in `~/bin` or `/usr/local/bin` or link to them)
+  * Extract the wkhtmltox-0.12.6.1-2.almalinux9.x86_64.rpm for Almalinux 9 in the a new folder on your Amazon Linux 2023 instance
+```
+    mkdir ~/wk0.12.6.1-2.almalinux9    (put the downloaded RPM file here)
+    rpm2cpio wkhtmltox-0.12.6.1-2.almalinux9.x86_64.rpm | cpio -idmv
+    ln -s ~/wk0.12.6.1-2.almalinux9/usr/local/bin/wkhtmltopdf ~/bin/wkhtmltopdf
+```
 
   * Install dependencies via yum:
     `yum install fontconfig libXrender libXext xorg-x11-fonts-Type1 xorg-x11-fonts-75dpi freetype libpng zlib libjpeg-turbo openssl`
