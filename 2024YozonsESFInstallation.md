@@ -446,9 +446,10 @@ As `esignforms` do:
     Restart PG: `yostart db`
 
 As `root` again do:
-  * `service sshd restart`   On CentOS 7 and later, `systemctl restart sshd`
-  * `service chronyd start`  On CentOS 7 and later, `systemctl start chronyd`
-  * `chkconfig chronyd on`   On CentOS 7 and later, `systemctl enable chronyd`
+  * `systemctl restart sshd` 
+  * `systemctl start chronyd`
+  * `systemctl enable chronyd`
+  * `systemctl start firewalld`
   * Setup firewalld (after entering the commands, you should see these changes reflected in the `/etc/firewalld/zones/public.xml` file):
 ```
 firewall-cmd --permanent --zone=public --add-forward-port=port=80:proto=tcp:toport=8080
@@ -513,20 +514,17 @@ COMMIT
 /^postmaster@esign.example.com$/ support@example.com
 /^root@esign.example.com$/ support@example.com
 ```
-  * Add `MailTo = support@example.com` to `/etc/logwatch/conf/logwatch.conf`
-  * `service postfix start`
-  * `chkconfig postfix on`
-  * `service dovecot start`
-  * `chkconfig dovecot on`
+  * `systemctl start postfix`
+  * `systemctl enable postfix`
+  * `systemctl start dovecot`
+  * `systemctl enable dovecot`
   * Here is a sample init script for auto-starting/stopping the application on boot and shutdown (so you can use `service esignforms start` and `service esignforms stop` for example). The latest Red Hat and CentOS has programs named `start` and `stop` so our start/stop scripts are often renamed to `yostart` and `yostop` along with similar changes in their contents in the `bin` subdirectory:
 ```
 #!/bin/bash
 #
-# Copyright (c) 2012 Yozons Inc.  All rights reserved worldwide.
+# Copyright (c) 2023 Yozons Inc.  All rights reserved worldwide.
 #
-# Start in runlevels 3, 4, 5, with start at the end and stop at the beginning
-# chkconfig: 345 99 3
-# description: Init file for Yozons Open eSignForms web applications
+# descripjtion: Init file for Yozons eSignForms web applications
 #
 INITFILE=/etc/rc.d/init.d/esignforms
 LOCK=/var/lock/subsys/esignforms
@@ -536,7 +534,7 @@ LOCK=/var/lock/subsys/esignforms
 
 start()
 {
-        echo -n "Starting Open eSignForms:"
+        echo -n "Starting Yozons eSignForms:"
         su - esignforms -c "bin/yostart all" && success || failure
         RETVAL=$?
         [ "$RETVAL" = 0 ] && touch $LOCK
@@ -545,7 +543,7 @@ start()
 
 stop()
 {
-        echo -n "Stopping Open eSignForms:"
+        echo -n "Stopping Yozons eSignForms:"
         su - esignforms -c "bin/yostop all"
         RETVAL=$?
         [ "$RETVAL" = 0 ] && rm -f $LOCK
@@ -565,37 +563,25 @@ case "$1" in
                 start
                 ;;
         status)
-                        echo Status of chronyd:
-                /usr/local/bin/sp chronyd
+                echo Status of chronyd:
                 chronyc sources -v
-                        echo Status of sshd:
+                echo Status of sshd:
                 /usr/local/bin/sp sshd
-                        echo Status of postfix SMTP:
+                echo Status of postfix SMTP:
                 /usr/local/bin/sp postfix
-                        echo Status of dovecot IMAP:
+                echo Status of dovecot IMAP:
                 /usr/local/bin/sp dovecot
                 echo
                 su - esignforms -c "bin/checkall"
                 RETVAL=$?
                 ;;
-        install)
-                echo Adding esignforms to runlevel system for auto start and stop
-                cp $0 $INITFILE
-                chmod 755 $INITFILE
-                /sbin/chkconfig --add esignforms
-                ;;
-        uninstall)
-                echo Removing esignforms from runlevel system for auto start and stop
-                /sbin/chkconfig --del esignforms
-                rm -f $INITFILE
-                ;;
         *)
-                echo $"Usage: $0 {start|stop|restart|status|install|uninstall}"
+                echo $"Usage: $0 {start|stop|restart|status}"
                 RETVAL=1
 esac
 exit $RETVAL
 ```
-  * For CentOS 7 and later that don't use init scripts, you can put the above script in `/usr/local/bin` and use the following systemctl configuration file in `/usr/lib/systemd/system/esignforms.service` and then issue the command `systemctl enable esignforms` so it runs the script's 'start' and 'stop' options (or manually you can run `systemctl start esignforms` and `systemctl stop esignforms`:
+  * Put the above script in `/usr/local/bin` and use the following systemctl configuration file in `/usr/lib/systemd/system/esignforms.service` and then issue the command `systemctl enable esignforms` so it runs the script's 'start' and 'stop' options (or manually you can run `systemctl start esignforms` and `systemctl stop esignforms`:
 ```
 [Unit]
 Description=Yozons eSignForms
@@ -669,6 +655,12 @@ Fonts configs moved locations from `/etc/fonts/conf.avail` to `/usr/share/fontco
 and to install them create the softlink (ln -s) from the above conf.avail in `/etc/fonts/conf.d`
 
 ----------------
+
+Look at system logs via the journal:
+`journalctl`
+`journalctl --since -10min`
+`journalctl -u postfix`
+
 
 Timezone setting:
 ```
