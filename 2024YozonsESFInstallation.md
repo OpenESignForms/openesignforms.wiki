@@ -388,6 +388,10 @@ As `root` do the following on your new Linux instance:
   * `yum update`  (to ensure you are up-to-date with everything)
   * `yum install dos2unix dovecot firewalld cpp gcc gcc-c++ glibc-devel lynx make ncurses-devel pam-devel postfix readline-devel telnet zlib-devel`
   * Likely pre-installed: `yum install chrony gpg bind-utils traceroute libgcc openssl readline ncurses zlib zip unzip bzip2 pam rsync wget`
+  * For Amazon Linux 2023 'cron' ability:
+    * `yum install cronie`
+    * `systemctl enable crond`
+    * `systemctl start crond`
   * See the [wkhtmltopdf wiki](wkhtmltopdf) for other components you need.
   * Ensure you `/etc/hosts` file is correct with your hostname and IP address.
   * `hostname esign.example.com`
