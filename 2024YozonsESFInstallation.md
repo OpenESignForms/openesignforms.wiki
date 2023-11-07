@@ -387,11 +387,14 @@ As `root` do the following on your new Linux instance:
   * `passwd esignforms`  (be sure to set good passwords)
   * `yum update`  (to ensure you are up-to-date with everything)
   * `yum install dos2unix dovecot firewalld cpp gcc gcc-c++ glibc-devel lynx make ncurses-devel pam-devel postfix readline-devel telnet zlib-devel`
-  * Likely pre-installed: `yum install chrony gpg bind-utils traceroute libgcc readline ncurses zlib zip unzip bzip2 pam rsync wget`
+  * Likely pre-installed: `yum install chrony gpg bind-utils traceroute libgcc openssl readline ncurses zlib zip unzip bzip2 pam rsync wget`
   * See the [wkhtmltopdf wiki](wkhtmltopdf) for other components you need.
   * Ensure you `/etc/hosts` file is correct with your hostname and IP address.
   * `hostname esign.example.com`
   * Put the hostname in the `/etc/hostname` file.
+  * Set up the MOTD to have a welcome message (non-AWS is probably just /etc/motd without the update needed): 
+    * `vi /etc/motd.head`
+    * `update-motd`
   * Set up for you timezone, i.e. `rm -f /etc/localtime` and then `ln -s /usr/share/zoneinfo/America/Los_Angeles /etc/localtime`
   * Set `ZONE="America/Los_Angeles"` and `UTC=true` in `/etc/sysconfig/clock`
   * Ensure your `/etc/resolv.conf` is set up for the name servers you can use to resolve external host names.
