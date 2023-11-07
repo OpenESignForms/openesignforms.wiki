@@ -8,7 +8,7 @@
 
 # Introduction
 
-These are just some quick notes on setting up **wkhtmltopdf** on our CentOS Linux servers.
+These are just some quick notes on setting up **wkhtmltopdf** on our Amazon Linux 2023 and CentOS Linux servers.
 
 # Details
 
