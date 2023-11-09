@@ -386,8 +386,8 @@ As `root` do the following on your new Linux instance:
   * `passwd root`  (be sure to set good passwords)
   * `passwd esignforms`  (be sure to set good passwords)
   * `yum update`  (to ensure you are up-to-date with everything)
-  * `yum install dos2unix dovecot firewalld cpp gcc gcc-c++ glibc-devel lynx make ncurses-devel pam-devel postfix readline-devel telnet zlib-devel`
-  * Likely pre-installed: `yum install chrony gpg bind-utils traceroute libgcc openssl readline ncurses zlib zip unzip bzip2 pam rsync wget`
+  * `yum install dos2unix dovecot firewalld cpp gcc gcc-c++ glibc-devel google-chrome-stable lynx make ncurses-devel pam-devel postfix python readline-devel telnet zlib-devel`
+  * Also for scripts: `yum install bind-utils bzip2 chrony gpg lftp libgcc mailx mutt openssl readline ncurses unzip pam rsync traceroute wget zlib zip`
   * For Amazon Linux 2023 'cron' ability:
     * `yum install cronie`
     * `systemctl enable crond`
