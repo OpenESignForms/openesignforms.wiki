@@ -386,13 +386,23 @@ As `root` do the following on your new Linux instance:
   * `passwd root`  (be sure to set good passwords)
   * `passwd esignforms`  (be sure to set good passwords)
   * `yum update`  (to ensure you are up-to-date with everything)
-  * `yum install dos2unix dovecot firewalld cpp gcc gcc-c++ glibc-devel google-chrome-stable lynx make ncurses-devel pam-devel postfix python readline-devel telnet zlib-devel`
+  * `yum install dos2unix dovecot firewalld cpp gcc gcc-c++ glibc-devel lynx make ncurses-devel pam-devel postfix python readline-devel telnet zlib-devel`
   * Also for scripts: `yum install bind-utils bzip2 chrony gpg lftp libgcc mailx mutt openssl readline ncurses unzip pam rsync traceroute wget zlib zip`
   * For Amazon Linux 2023 'cron' ability:
     * `yum install cronie`
     * `systemctl enable crond`
     * `systemctl start crond`
   * See the [wkhtmltopdf wiki](wkhtmltopdf) for other components you need.
+  * Install Google Chrome if this option is used for PDF generation.
+    * In ~root/bin create the script `install-google-chrome.sh` with chmod 700 permissions and contents:
+      ```
+      #!/bin/bash
+      cd
+      rm -f ./google-chrome-stable_current_x86_64.rpm
+      wget https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm
+      yum localinstall ./google-chrome-stable_current_x86_64.rpm
+      ```
+    * Run it: `install-google-chrome-sh`
   * Ensure you `/etc/hosts` file is correct with your hostname and IP address.
   * `hostname esign.example.com`
   * Put the hostname in the `/etc/hostname` file.
