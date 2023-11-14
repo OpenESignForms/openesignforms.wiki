@@ -398,11 +398,11 @@ As `root` do the following on your new Linux instance:
       ```
       #!/bin/bash
       cd
-      rm -f ./google-chrome-stable_current_x86_64.rpm
+      rm -f ~/google-chrome-stable_current_x86_64.rpm
       wget https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm
-      yum localinstall ./google-chrome-stable_current_x86_64.rpm
+      yum localinstall ~/google-chrome-stable_current_x86_64.rpm
       ```
-    * Run it: `install-google-chrome-sh`
+    * Run it: `~/bin/install-google-chrome-sh`
   * Ensure you `/etc/hosts` file is correct with your hostname and IP address.
   * `hostname esign.example.com`
   * Put the hostname in the `/etc/hostname` file.
