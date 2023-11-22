@@ -36,7 +36,7 @@ These are just some quick notes on setting up **wkhtmltopdf** on our Amazon Linu
 
      (i.e. `yum install fontconfig.i686 libXrender.i686 openssl.i686 libzip.i686 libXext.i686 libstdc++.i686`)
 
-  * If your fonts have kerning issues, as described at https://github.com/wkhtmltopdf/wkhtmltopdf/issues/45 (see entry dandersson commented on Feb 8), you may want to add this file /etc/fonts/conf.avail/10-wkhtmltopdf.conf and then add a softlink `ln -s /etc/fonts/conf.avail/10-wkhtmltopdf.conf /etc/fonts/conf.d/10-wkhtmltopdf.conf` to activate it for fontconfig. You can use `fc-cache -fv` to force the fontconfig cache to be rebuilt. For CentOS 7, 'conf.avail' is likely located here: `/usr/share/fontconfig/conf.avail`
+  * If your fonts have kerning issues, as described at https://github.com/wkhtmltopdf/wkhtmltopdf/issues/45 (see entry dandersson commented on Feb 8), you may want to add this file /etc/fonts/conf.avail/10-wkhtmltopdf.conf and then add a softlink `ln -s /usr/share/fontconfig/conf.avail/10-wkhtmltopdf.conf /etc/fonts/conf.d/10-wkhtmltopdf.conf` to activate it for fontconfig. You can use `fc-cache -fv` to force the fontconfig cache to be rebuilt. 
 
 ```xml
 <?xml version='1.0'?>
