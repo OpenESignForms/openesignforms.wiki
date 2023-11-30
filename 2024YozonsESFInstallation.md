@@ -148,7 +148,7 @@ In Linux, often the IP address 127.0.0.1 is mapped to `localhost.localdomain` as
 
 ## Database using PostgreSQL
 
-Install PostgreSQL 12 per its usual mechanisms. The version tested here was 12.2.
+Install PostgreSQL 13 per its usual mechanisms. The version tested here was 13.3.
 
 It's just a convention, but we use the DB role 'esignforms' for our admin account, and each 'deployment' (a customer system that has its own webapp and database on the server) uses a roughly 5 character unique name (longer/shorter deployids can be used) that is used as that application's DB role/user.  The name is also the base name in the deployment folder for its database tables, log files, etc.  Its base directory is set in 'profile' environment variable `ESF_DEPLOYMENT_BASE`.
 
@@ -360,10 +360,10 @@ For Linux deployment servers, we use a layout like this in the home directory fo
   * `~/bashrc` and `profile` are here; tweak as necessary for your setup.  
   * `~/bin` contains our shell scripts.  Add wherever you install these to your `.bash_profile` PATH.
   * `~/deployments` contains the `template` folder hierarchy and is used to store the PostgreSQL database per web app deployment (via PostgreSQL's tablespace directive).  This folder is set as the ESF_DEPLOYMENT_BASE environment variable setup in the 'profile' file.  Permissions on this folder and all subfolders is typically 075.
-  * `~/java` is where we install our OpenJDK 14 (still runs on Java 8 Runtime Environment), and we create a softlink of that to 'jdk14' which is referenced in the `profile`. This allows updates to Java by changing where the softlink points. (i.e. `ln -s jdk-14 jdk14`)
-  * `~/postgresql` contains the location where PostgreSQL is installed. It has folders like `bin`, `data11` (where the main db is stored, but each web app's tablespace puts those databases in the `deployments` folder), `ddl`, `logs`, `pg11` (where PostgreSQL installs to) and `postgresql-12.2` (were we unzipped PostgreSQL and compiled it).
-  * `~/tomcat` where we unzipped Tomcat into a folder like apache-tomcat-9.0.16, and then we create a softlink from that version to `tomcat9.0` which is referenced in the `profile` script. (i.e. `ln -s apache-tomcat-9.0.35 tomcat9.0`). The 'profile' script also sets Tomcat's CATALINA_OPTS variable used when starting Java for Tomcat.
-  * `~/wkhtmltox-0.12.6` which contains the code to [wkhtmltopdf generate PDFs from HTML]. We then create a softlink of the executable to our `bin` with something like `ln -s ../wkhtmltox-0.12.6/usr/local/bin/wkhtmltopdf wkhtmltopdf` (command run from the `bin` directory).  If you use the RPM installs, you should be good to go as long as /usr/local/bin is in your PATH.
+  * `~/java` is where we install our OpenJDK 17, and we create a softlink of that to 'jdk17' which is referenced in the `profile`. This allows updates to Java by changing where the softlink points. (i.e. `ln -s jdk-17 jdk17`)
+  * `~/postgresql` contains the location where PostgreSQL is installed. It has folders like `bin`, `data13` (where the main db is stored, but each web app's tablespace puts those databases in the `deployments` folder), `ddl`, `logs`, `pg13` (where PostgreSQL installs to) and `postgresql-13.3` (were we unzipped PostgreSQL and compiled it).
+  * `~/tomcat` where we unzipped Tomcat into a folder like apache-tomcat-9.0.83, and then we create a softlink from that version to `tomcat9.0` which is referenced in the `profile` script. (i.e. `ln -s apache-tomcat-9.0.83 tomcat9.0`). The 'profile' script also sets Tomcat's CATALINA_OPTS variable used when starting Java for Tomcat.
+  * `~/wk0.12.6.1-2.almalinux9` which contains the code to [wkhtmltopdf generate PDFs from HTML]. We then create a softlink of the executable to our `bin` with something like `ln -s ../wk0.12.6.1-2.almalinux9/usr/local/bin/wkhtmltopdf wkhtmltopdf` (command run from the `bin` directory).  If you use the RPM installs, you should be good to go as long as /usr/local/bin is in your PATH.
   * After you update your profile and the rest, be sure to include `. profile` in your `.bash_profile` and `. bashrc` in your `.bash_rc` file (or put both dot commands in your .bash_profile like we generally do), and if not already done, ensure that your '~/bin' is in your PATH, so `.bash_profile` looks something like:
     ```
     PATH=$PATH:$HOME/bin
@@ -441,7 +441,7 @@ As `esignforms` do:
     initdb -D $PGDATA
     yostart db
     psql template1
-       ALTER ROLE esignforms WITH PASSWORD 'DB-ADMIN-PASSWORD-HERE';
+       ALTER ROLE esignforms WITH LOGIN PASSWORD 'DB-ADMIN-PASSWORD-HERE';
     yostop db    
 ```
   * Allow for local access to all databases (for multiple deployments) by updating `data13/pg_hba.conf`:
