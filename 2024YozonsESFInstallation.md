@@ -291,9 +291,10 @@ Our basic configuration works like this:
   * In our deployments, we use Postfix for SMTP, configured to allow only the localhost server to send out messages (external systems cannot relay through it). We then set the `/etc/postfix/virtual_alias` to use values like `/^deploy2_.*@open.esignforms.com$/ deploy2`  This basically will match that return path value and assign it to the right user account that we'll access via IMAP for correlating bounces and replies. Typical settings changes we make to the `/etc/postfix/main.cf` is (the domain is your server's name):
 ```
 mydomain = example.com
-home_mailbox = Maildir/
 inet_interfaces = all
+inet_protocols = ipv4
 mynetworks_style = host
+home_mailbox = Maildir/
 virtual_alias_maps = regexp:/etc/postfix/virtual_alias
 ```
   * In our deployments, we use dovecot for our IMAP server. With CentOS 6, we seem to need to add the following to `/etc/dovecot/dovecot.conf` file:
@@ -312,7 +313,6 @@ mv postfix.pem /etc/postfix
 And update the `/etc/postfix/main.cf` file to includes the following setup, which still allows non-TLS connections for:
 ```
 smtp_tls_loglevel = 1
-smtp_tls_received_header = yes
 smtp_tls_security_level = may
 smtp_tls_mandatory_protocols = !SSLv2, !SSLv3, !TLSv1
 smtp_tls_protocols = !SSLv2, !SSLv3, !TLSv1
@@ -320,20 +320,18 @@ smtp_tls_mandatory_ciphers = high
 smtp_tls_ciphers = high
 smtp_tls_mandatory_exclude_ciphers = aNULL, MD5, DES, RC4, 3DES, eNULL
 smtp_tls_exclude_ciphers = aNULL, MD5, DES, RC4, 3DES, eNULL
-smtp_tls_cert_file = /etc/postfix/postfix.pem
-smtp_tls_key_file = $smtp_tls_cert_file
 
 smtpd_tls_loglevel = 1
 smtpd_tls_received_header = yes
 smtpd_tls_security_level = may
 smtpd_tls_mandatory_protocols = !SSLv2, !SSLv3, !TLSv1
 smtpd_tls_protocols = !SSLv2, !SSLv3, !TLSv1
-smtpd_tls_cert_file = /etc/postfix/postfix.pem
-smtpd_tls_key_file = $smtpd_tls_cert_file
 smtpd_tls_mandatory_ciphers = high
 smtpd_tls_ciphers = high
 smtpd_tls_mandatory_exclude_ciphers = aNULL, MD5, DES, RC4, 3DES, eNULL
 smtpd_tls_exclude_ciphers = aNULL, MD5, DES, RC4, 3DES, eNULL
+
+message_size_limit = 50000000
 ```
 
 To allow port 587 (smtp-submission), update the `/etc/postfix/master.cf` file to uncomment the line:
