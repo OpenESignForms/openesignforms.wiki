@@ -480,6 +480,7 @@ firewall-cmd --permanent --zone=public --add-service=smtp --permanent
 firewall-cmd --permanent --zone=public --add-service=smtp-submission --permanent
 
 firewall-cmd --permanent --list-all --zone=public
+firewall-cmd --direct --get-all-rules
 firewall-cmd --reload
 systemctl status firewalld
 ```
