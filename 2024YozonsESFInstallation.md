@@ -332,6 +332,9 @@ smtpd_tls_mandatory_exclude_ciphers = aNULL, MD5, DES, RC4, 3DES, eNULL
 smtpd_tls_exclude_ciphers = aNULL, MD5, DES, RC4, 3DES, eNULL
 
 message_size_limit = 50000000
+
+# Good to do, required for PCI
+disable_vrfy_command = yes
 ```
 
 To allow port 587 (smtp-submission), update the `/etc/postfix/master.cf` file to uncomment the line:
