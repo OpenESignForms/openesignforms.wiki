@@ -8,7 +8,7 @@
 
 # Introduction
 
-These are the steps to create a new user account. You can see more in the [System Administrator Guide](SystemAdminGuide#Create_a_new_user_account).
+These are the steps to create a new user account. You can see more in the [System Administrator Guide](SystemAdminGuide#Create_a_new_user_account).  You may also [bulk import users in CSV format](SystemAdminGuide#csv-upload-to-create-users-).
 
 # Details
 
