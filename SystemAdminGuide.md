@@ -72,7 +72,7 @@ Of course, you will have to click the **Save** button after your have made your 
 
 # Users ![](https://open.esignforms.com/images/HowToGuidesWiki/usersIcon.png)
 
-Click on **Access control->Users** to list and update user records.
+Click on **Access control->Users** to list and update user records.  You may also download selected users' configuration (not including passwords and property sets) to a CSV file, [suitable for importing into another system](#CSVUploadUsers).
 
 Each user who can start transactions, run reports, or process work via the To Do queue needs a user account. While you can share user accounts, we recommend you give each user his or her own login and password to aid in tracking user activity and to make it easier to handle password issues should one of the users no longer need access to the system.
 
