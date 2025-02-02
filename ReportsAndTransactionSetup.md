@@ -138,6 +138,7 @@ You can drag to re-order existing fields to control the order they will appear i
     * **esf_expire_timestamp** is the date/time the transaction is set to expire and be deleted from the system (this is set based on the transaction template's retention values).
     * **esf_last_updated_by_user** is the user who last updated the transaction, when it's not last updated by an external user.
     * **esf_last_updated_timestamp** is the date/time the transaction was last updated.
+    * **esf_completed_timestamp** is the date/time the transaction was completed.
     * **esf_literal** allows you to specify a fixed *Literal value* that will always appear in the column. This is mostly used for CSV integration with other systems where you need to provide a fixed value.
     * **esf_package_name** is the PathName of the package referenced by the transaction.
     * **esf_resume_transaction_button** will produce a "Resume tran" button (you may override the button label in your report fields setup) that will resume a suspended transaction. This button will only appear if the transaction is currently suspended. 
