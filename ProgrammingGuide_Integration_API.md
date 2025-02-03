@@ -155,7 +155,7 @@ Next, you can add various named-value parameters to control the CSV export proce
   * **ESFLOGINUSER** - Required user name; the email address of the user account used to authenticate the request to run the report.
   * **ESFLOGINPASSWORD** - Required user password; the password to authenticate the request.
   * **ESFTEST** - Optional type of transactions to retrieve; if not present, assumes Production transactions should be retrieved. If present, assumes Test transactions unless the value is set to N or F or 0 to turn it off.
-  * **dateType** - Optional meaning of the startDate/endDate; assumes **started** unless set to **lastUpdated**.
+  * **dateType** - Optional meaning of the startDate/endDate; assumes **started** unless set to **lastUpdated** or **completed**.
   * **startDate** - Optional start date (oldest to retrieve); assumes **now** (today at 00:00:00 in the user's default time zone). Use -1 for yesterday or -N for N days ago. Use YYYY-MM-DD format to specify a particular date.
   * **endDate** - Optional end date (most recent to retrieve); assumes **now** (today at 23:59:59 in the user's default time zone). Use -1 for yesterday or -N for N days ago. Use YYYY-MM-DD format to specify a particular date.
   * **startedByMe** - Optional; assumes **Y**. If **N**, you must allow one of the two other 'started by' options or this will still assume **Y**.
@@ -206,7 +206,7 @@ Next, you can add various named-value parameters to control the archive process:
   * **ESFLOGINUSER** - Required user name; the email address of the user account used to authenticate the request to run the report.
   * **ESFLOGINPASSWORD** - Required user password; the password to authenticate the request.
   * **ESFTEST** - Optional type of transactions to retrieve; if not present, assumes Production transactions should be retrieved. If present, assumes Test transactions unless the value is set to N or F or 0 to turn it off.
-  * **dateType** - Optional meaning of the startDate/endDate; assumes **started** unless set to **lastUpdated**.
+  * **dateType** - Optional meaning of the startDate/endDate; assumes **started** unless set to **lastUpdated** or **completed**.
   * **startDate** - Optional start date (oldest to retrieve); assumes **now** (today at 00:00:00 in the user's default time zone). Use -1 for yesterday or -N for N days ago. Use YYYY-MM-DD format to specify a particular date.
   * **endDate** - Optional end date (most recent to retrieve); assumes **now** (today at 23:59:59 in the user's default time zone). Use -1 for yesterday or -N for N days ago. Use YYYY-MM-DD format to specify a particular date.
   * **startedByMe** - Optional; assumes **Y**. If **N**, you must allow one of the two other 'started by' options or this will still assume **Y**.
@@ -260,7 +260,7 @@ Next, you can add various named-value parameters to control the archive process:
   * **ESFLOGINUSER** - Required user name; the email address of the user account used to authenticate the request to run the report.
   * **ESFLOGINPASSWORD** - Required user password; the password to authenticate the request.
   * **ESFTEST** - Optional type of transactions to retrieve; if not present, assumes Production transactions should be retrieved. If present, assumes Test transactions unless the value is set to N or F or 0 to turn it off.
-  * **dateType** - Optional meaning of the startDate/endDate; assumes **started** unless set to **lastUpdated**.
+  * **dateType** - Optional meaning of the startDate/endDate; assumes **started** unless set to **lastUpdated** or **completed**.
   * **startDate** - Optional start date (oldest to retrieve); assumes **now** (today at 00:00:00 in the user's default time zone). Use -1 for yesterday or -N for N days ago. Use YYYY-MM-DD format to specify a particular date.
   * **endDate** - Optional end date (most recent to retrieve); assumes **now** (today at 23:59:59 in the user's default time zone). Use -1 for yesterday or -N for N days ago. Use YYYY-MM-DD format to specify a particular date.
   * **startedByMe** - Optional; assumes **Y**. If **N**, you must allow one of the two other 'started by' options or this will still assume **Y**.
