@@ -332,6 +332,7 @@ The response includes the overall transaction status information, followed by ea
     <statusCode>C</statusCode>
     <statusText>Completed</statusText>
     <lastUpdatedTimestamp>2015-08-07T22:40:03Z</lastUpdatedTimestamp>
+    <completedTimestamp>2015-08-07T22:40:03Z</completedTimestamp>
     <cancelTimestamp/>
     <expireTimestamp>2015-11-07T22:34:16Z</expireTimestamp>
     <Party>
