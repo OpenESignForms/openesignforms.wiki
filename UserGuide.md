@@ -252,11 +252,13 @@ Click on any transaction row to bring up details and additional controls regardi
 
 Fields that allow text field searching are case insensitive. 
 
-By default it will perform a 'contains' search, meaning that data matches if what you enter is anywhere in the data. So searching for `cat` would match `cat`, `catamaran`, `scatter` and `fatcat`.
+By default it will perform a 'contains' search, meaning that data matches if what you enter is anywhere in the data. So searching for `cat` would match `cat`, `catamaran`, `scatter` and `fatcat`.  The default can be changed with the system property ESF.ReportsDefaultSearchPrefix.
 
-Use a '`=`' prefix for exact email match. Searching for `=cat` would match `cat`, but nothing else.  If it's just '`=`' it will match only blank values.
+Use a '`=`' prefix for 'exact' match. This is the most efficient search type. Searching for `=cat` would match `cat`, but nothing else.  If it's just '`=`' it will match only blank values.
 
-Use a '`^`' prefix for a starts with match. Searching for `^cat` would match `cat` and `catamaran`, but not `scatter` or `fatcat`.
+Use a '`^`' prefix for a 'starts with' match. This is the next most efficient search type. Searching for `^cat` would match `cat` and `catamaran`, but not `scatter` or `fatcat`.
+
+Use a '`~`' prefix for a 'contains' match. This is the least efficient search type. Searching for `~cat` would match `cat`, `catamaran`, `scatter` and `fatcat`.
 
 Use a '`!`' prefix (only allowed as first character) to negate the match: '`!=`' means "not an exact match", just '`!cat`' means "not contains 'cat', and '`!^`' means "not starts with".  **If it's just '`!=`' it will match only non-blank values.**
 
