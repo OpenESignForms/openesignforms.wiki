@@ -347,6 +347,29 @@ Click on **Programming->Libraries->ESF/Library/Template** to update the **Passwo
   * Set **MinLength** to the number 4 to 100 to set the shortest password or phrase allowed. The default is 4. For those not using Two-Factor Authentication, the longer the pass phrase the better.
   * Set **Tip** to a short statement of the password limits so users know what the requirements are. The default is: `Your password must have between 4 and 100 characters. Longer pass phrases, including a variety of character types (uppercase, lowercase, digit, special character), are more secure.`
 
+# ClassLink LaunchPad Single Sign-On (SSO) using OAuth2/OpenId Multi-Factor Authentication (MFA)
+
+Click on **Programming->Libraries->ESF/Library/Template** to update the **ClassLinkSSO** property set.
+
+To activate ClassLink SSO, you must update the **ClassLinkSSO** property set.
+
+  * Set **ClientId** to the API client ID from the ClassLink Partner portal's OAuth2 Connection for your Application.
+  * Set **ClientSecret** to the API client secret from the ClassLink Partner portal's OAuth2 Connection for your Application.
+  * Set **Enabled** to true for ClassLink SSO to be used for user logins.
+
+## ClassLink LaunchPad setup
+
+You must be a customer/partner of ClassLink with a compatible directory connected to them so they can access it to do login authentications. 
+Please [work directly with ClassLink](https://www.classlink.com).
+
+ClassLink [partner portal](https://partnerportal.classlink.com/) settings for OAuth2/OpenId connections:
+  * Domains: Your server's name, i.e. www.example.com
+  * Initiation Type: Partner Initiated
+  * Launch URL: Your server's main URL for login
+  * User Scopes: openid
+  * Enable PKCE: No
+  * Your Client ID and Client Secret are shown in the Authentication Details.
+
 <a name="Groups"/>
 
 # Groups ![](https://open.esignforms.com/images/HowToGuidesWiki/groupsIcon.png)
