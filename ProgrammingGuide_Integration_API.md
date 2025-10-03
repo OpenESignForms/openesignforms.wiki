@@ -425,7 +425,7 @@ Error XML is returned for no such document or no such party when specified.  For
 
 ## GetDocumentSnapshot
 
-The GetDocumentSnapshot request-name is used to get a completed document snapshot in various formats.
+The GetDocumentSnapshot request-name is used to get a completed document snapshot in various formats. It can also be used to retrieve uploaded files in a given transaction.
 
 Request URL:
 `https://esign.example.com/WEBAPP/tranadmin/GetDocumentSnapshot`
@@ -439,7 +439,7 @@ Params:
   * **ESFDOCUMENT** - Optional document name, if missing or has no value, assumes all completed documents. You may specify this parameter multiple times to select more than one document, but not all.
   * **ESFPARTY** - Optional party name, if missing or no value, assumes _latest_ party to have completed the associated document(s).
   * **FORMAT** - Optional value of  HTML|PDF|XMLDSIG|PDFMERGE, if missing or has no value, assumes XMLDSIG.
-    * **HTML** is the native document format;
+    * **HTML** is the native document format and is the most compact;
     * **PDF** is the HTML document converted to PDF;
     * **XMLDSIG** is the XML digitally signed HTML;
     * **PDFMERGE** is all documents merged into a single PDF
@@ -447,10 +447,12 @@ Params:
     * **XMLDSIG** returns the XML digitally signed data;
     * **XML** returns the data in XML format.
     * **NONE** means do not return the data
+  * **INCLUDEUPLOADEDFILES** Optional value of document's File Upload field name, if missing or no value, assumes uploaded files should not be returned. Note that you may specify this parameter multiple times if there are multiple file upload fields to retrieve. If no files are found or the file upload field name doesn't match, no error is issued, but no file is returned.
+    * `fileUploadFieldEsfName` param value that is the document's file upload field name
 
 Response XML:
 
-The response includes the basic transaction status information, followed by each document (latest or for one party) requested in the `<PartyDocument>` element.  Documents that have no snapshot are not included in the response. If the `FORMAT=PDFMERGE` option is used, no `<snapshotDocument>` element will be present in the `<PartyDocument>` element; instead there will be a single `<PDFMerge>` element.  The `<snapshotData>` element is only present if the `INCLUDEDATA` param requests it.
+The response includes the basic transaction status information, followed by each document (latest or for one party) requested in the `<PartyDocument>` element.  Documents that have no snapshot are not included in the response. If the `FORMAT=PDFMERGE` option is used, no `<snapshotDocument>` element will be present in the `<PartyDocument>` element; instead there will be a single `<PDFMerge>` element.  The `<snapshotData>` element is only present if the `INCLUDEDATA` param requests it. The `<TransactionFile>` element is only present if one or more `INCLUDEUPLOADEDFILES' specifies a valid file upload field that also has a file uploaded to it; multiple transaction file elements will be returned if more than one file was uploaded across the requested file upload field names.
 
 ```xml
 <GetDocumentSnapshotResponse xmlns="http://open.esignforms.com/XMLSchema/TranAdminApi/2015">
@@ -509,6 +511,15 @@ The response includes the basic transaction status information, followed by each
  </nameValue>
 </nameValues>
 </esfRecord></snapshotData>
+    <TransactionFile>
+     <id>159909f3-4d32-40be-b7f3-cd0d7c0b7f77</id>
+     <fieldName>jobDescription</fieldName>
+     <uploadTimestamp>2025-09-30T12:33:00-07:00</uploadTimestamp>
+     <fileName>Some job posting.pdf</fileName>
+     <fileSize>1293742</fileSize>
+     <fileMimeType>application/pdf</fileMimeType>
+     <fileBytes>...base64 encoded file bytes...</fileBytes>
+    </TransactionFile>
   </PartyDocument>
  <PDFMerge>(this element is present only if FORMAT=PDFMERGE is used -- it will be the merged PDF file Base-64 encoded.)</PDFMerge>
  </Transaction>
@@ -531,6 +542,7 @@ On success, a `GetDocumentSnapshotResponse` is returned with the primary `Transa
     * `esignTimestamp` is the date-time when the party electronically signed; blank if not e-signed.
     * `snapshotDocument` is a container that holds the HTML, PDF or Digitally Signed XML document contents when this party completed it.
     * `snapshotData` is a container that holds the XML or Digitally Signed XML data structure of name-value pairs for each field in the document at the time when this party completed it.
+    * `TransactionFile` is returned for each requested file uploaded into the requested File Upload fields. It contains elements for the Transaction File's unique `id`, the `fieldName` of the File Upload field, the `uploadTimestamp` when the file was uploaded in XML Date-Time format, the `fileName` when it was uploaded, the `fileSize` in bytes, the `fileMimeType` when it was uploaded, and the `fileBytes` as a Base64 encoded string.
   * `PDFMerge` this element is included when the FORMAT requested is PDFMERGE (and the PartyDocument elements will not have its corresponding snapshotDocument element as each document is not returned, but the merged documents is returned)
 
 Error XML is returned for no such document, no such party, unexpected format or unexpected include-data format. An error is also returned if no document snapshots can be found. The `<reason>` element describes the error.
