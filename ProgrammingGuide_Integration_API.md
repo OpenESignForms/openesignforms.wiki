@@ -443,16 +443,17 @@ Params:
     * **PDF** is the HTML document converted to PDF;
     * **XMLDSIG** is the XML digitally signed HTML;
     * **PDFMERGE** is all documents merged into a single PDF
-  * **INCLUDEDATA** Optional value of XMLDSIG|XML|NONE, if missing or no value, assumes NONE.
+  * **INCLUDEDATA** Optional value of XMLDSIG|XML|XMLCURRENT|NONE, if missing or no value, assumes NONE.
     * **XMLDSIG** returns the XML digitally signed data;
     * **XML** returns the data in XML format.
+    * **XMLCURRENT** returns the current data in XML format, not the snapshot data associated with the document and party. This is mostly useful for situations where the Update API or esf_reports_access for EDIT mode changes the data outside of the normal workflow.
     * **NONE** means do not return the data
   * **INCLUDEUPLOADEDFILES** Optional value of document's File Upload field name, if missing or no value, assumes uploaded files should not be returned. Note that you may specify this parameter multiple times if there are multiple file upload fields to retrieve. If no files are found or the file upload field name doesn't match, no error is issued, but no file is returned.
     * `fileUploadFieldEsfName` param value that is the document's file upload field name
 
 Response XML:
 
-The response includes the basic transaction status information, followed by each document (latest or for one party) requested in the `<PartyDocument>` element.  Documents that have no snapshot are not included in the response. If the `FORMAT=PDFMERGE` option is used, no `<snapshotDocument>` element will be present in the `<PartyDocument>` element; instead there will be a single `<PDFMerge>` element.  The `<snapshotData>` element is only present if the `INCLUDEDATA` param requests it. The `<TransactionFile>` element is only present if one or more `INCLUDEUPLOADEDFILES' specifies a valid file upload field that also has a file uploaded to it; multiple transaction file elements will be returned if more than one file was uploaded across the requested file upload field names.
+The response includes the basic transaction status information, followed by each document (latest or for one party) requested in the `<PartyDocument>` element.  Documents that have no snapshot are not included in the response. If the `FORMAT=PDFMERGE` option is used, no `<snapshotDocument>` element will be present in the `<PartyDocument>` element; instead there will be a single `<PDFMerge>` element.  The `<snapshotData>` element is only present if the `INCLUDEDATA` param requests it, unless using `INCLUDEDATA=XMLCURRENT` in which case the containing element will be `<currentData>` instead. The `<TransactionFile>` element is only present if one or more `INCLUDEUPLOADEDFILES' specifies a valid file upload field that also has a file uploaded to it; multiple transaction file elements will be returned if more than one file was uploaded across the requested file upload field names.
 
 ```xml
 <GetDocumentSnapshotResponse xmlns="http://open.esignforms.com/XMLSchema/TranAdminApi/2015">
