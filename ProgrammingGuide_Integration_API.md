@@ -425,7 +425,7 @@ Error XML is returned for no such document or no such party when specified.  For
 
 ## GetDocumentSnapshot
 
-The GetDocumentSnapshot request-name is used to get a completed document snapshot in various formats. It can also be used to retrieve uploaded files in a given transaction.
+The GetDocumentSnapshot request-name is used to get a completed document snapshot in various formats. It can also be used to retrieve uploaded files in a given transaction, as well as the current document data instead of the snapshot data.
 
 Request URL:
 `https://esign.example.com/WEBAPP/tranadmin/GetDocumentSnapshot`
