@@ -531,7 +531,7 @@ Note that only fields can overlay the image. If you need to position property va
 
 We recommend setting a label for field templates that overlay an image even if you don't show the label because it will be used in error messages for missing/invalid input.
 
-The top left corner of the image is considered to be a top position 0, left position 0.  The bottom right corner of the image essentially has a top position of the image's height, and the left position of the image's width.  
+The top left corner of the image is considered to be a top position 0, left position 0.  The bottom right corner of the image essentially has a top position of the image's height, and the left position of the image's width.  When doing this, be sure the image you are working on has the same width specified in any CSS for your `div.imageOverlay` element.
 
 ![](http://open.esignforms.com/images/HowToGuidesWiki/imageOverlayFieldPosition.png)
 
@@ -546,12 +546,6 @@ The top left corner of the image is considered to be a top position 0, left posi
 Note that the width and height create a "box" where the field will be placed.  If width specified is wider than than the field will naturally display, you likely want to change the field template to use 100% width so it fills the entire box's width.
 
 Click **Ok** to save your change, **Cancel** to abandon the change, and **Close** to dismiss the field overlay positioning window.
-
-<a name="Image_overlay_tool"/>
-
-#### Image overlay tool
-
-For those who use image overlays, [a new image overlay tool](https://open.esignforms.com/demo/test/imageOverlay.html) has been added to make it easy to determine the top, left, width and height of one or more fields. It's not currently integrated, but you can specify an image, drag and drop as many fields areas (similar to selecting regions on the image), provide a handy name reference, and then have it calculate the all of the specified field overlay positions.
 
 <a name="Microsoft_Paint_tip"/>
 
