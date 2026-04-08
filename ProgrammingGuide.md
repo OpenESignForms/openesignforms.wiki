@@ -1164,7 +1164,7 @@ Sometimes you may wish to add your own 'Save' button outside of the default loca
 
 For a BUTTON/INPUT elements used for auto-post (versus Save), you must supply the 'id' attribute as that's used by the script `esf.autoPost(this)`.
 
-For an INPUT element, the 'name' attribute is 'DocumentSaveButton_' followed by the document id, in which all '-' are replaced by '_'.  If the document id starts with a number, you'll prefix it with 'X'. You can use the built-in `${document:id_esfname}` for this purpose, which in JSP syntax would be something like `name="DocumentSaveButton_<%=esf.getFieldSpecValue("${document:id_esfname}")%>"`
+For a BUTTON element, the 'name' attribute is 'DocumentSaveButton_' followed by the document id, in which all '-' are replaced by '_'.  If the document id starts with a number, you'll prefix it with 'X'. You can use the built-in `${document:id_esfname}` for this purpose, which in JSP syntax would be something like `name="DocumentSaveButton_<%=esf.getFieldSpecValue("${document:id_esfname}")%>"`
 
 #### JavaScript code examples
 
