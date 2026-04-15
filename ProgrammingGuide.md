@@ -702,6 +702,7 @@ To insert the value of a configured property, you may use this notation:
 
 #### Built-in fields used in Package documents
   * `${transaction:documents.todo}` specifies where the generated list of documents the specified party has access to are listed.
+  * `${transaction:start_like_button}` specifies where the generated button will be placed that if clicked will start another transaction like the current one.
 
 #### Built-in fields used in Email notifications configuration (must be fully capitalized)
   * `${LINK}` specifies where the generated HTTP Link or URL will be placed in the email notification.
