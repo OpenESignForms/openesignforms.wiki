@@ -703,16 +703,19 @@ The **ESF** property set contains a few configurable elements to personalize you
 
 ### `HtmlToPdf` property set (optional)
 
-The optional **HtmlToPdf** property set may be used to override some aspects of the HTML to PDF conversion (via the [wkhtmltopdf tool](https://wkhtmltopdf.org/usage/wkhtmltopdf.txt)).  Since this mostly applies to PDFs created from documents in a transaction, you may override these values in your brand library or even a user's specific property set.  
+The optional **HtmlToPdf** property set may be used to override some aspects of the HTML to PDF conversion (via the [wkhtmltopdf tool](https://wkhtmltopdf.org/usage/wkhtmltopdf.txt) or the Chrome headless browser).  Since this mostly applies to PDFs created from documents in a transaction, you may override these values in your brand library or even a user's specific property set.  The Chrome converter seems to support the most modern HTML+CSS, but it is considered experimental now because it has no direct support for landscape mode (Google suggests your HTML head's style should set <code>@page { size: landscape; }</code> ) or any header/footer control besides turning it on/off.
 
 * **CommandName** sets the command name run the 'wkhtmltopdf' tool.  This is mostly used when testing different versions of the tool. By default, it uses 'wkhtmltopdf' or 'wkhtmltopdf.exe' on Window.
-* **PageSize** sets page size.  By default, it uses 'Letter'
-* **DisableSmartShrinking** sets whether the --disable-smart-shrinking option is included.  By default, it is set to 'true'. 
+* **DebugKeepGeneratedFiles** defaults to false, but will keep the generated PDF files when debugging the converter. Works for both wkhtmltopdf and chromehtmltopdf.
+* **PageSize** sets page size for wkhtmltopdf.  By default, it uses 'Letter'
+* **DisableSmartShrinking** sets whether the --disable-smart-shrinking option is included for wkhtmltopdf.  By default, it is set to 'true'. 
  Unless needed because of wkhtmltopdf version issues, we do not recommend configuring this property set.
-* **EnabledDigitalSignature** sets whether generated PDFs are digitally signed or not.  By default, it is set to 'true'.
-* **HeaderText** and/or **FooterText** can be used to add generated headers/footers to each PDF page.  Typical settings for this include '[title] - Page [page] of [topage]' to show the document title, the page number and the total number of pages. By default, no header or footer is generated.
-* **HeaderAlign** and/or **FooterAlign** sets the alignment for HeaderText/FooterText.  It defaults to 'center' but can be set to 'left' or 'right'.
-* **MergeMultipleDocumentsSeparately** defaults to false, but if true, will convert multiple HTML documents into multiple PDF files, so header/footer text settings can apply to each document versus the combined PDF, which are then merged and then digitally signed. Merging them separately does have a performance cost as it takes longer to convert documents one at a time and merge them.
+* **EnabledDigitalSignature** sets whether generated PDFs are digitally signed or not for both wkhtmltopdf and chromehtmltopdf.  By default, it is set to 'true'.
+* **HeaderText** and/or **FooterText** can be used to add generated headers/footers to each PDF page for wkhtmltopdf.  Typical settings for this include '[title] - Page [page] of [topage]' to show the document title, the page number and the total number of pages. By default, no header or footer is generated.
+* **HeaderAlign** and/or **FooterAlign** sets the alignment for HeaderText/FooterText for wkhtmltopdf.  It defaults to 'center' but can be set to 'left' or 'right'.
+* **MergeMultipleDocumentsSeparately** defaults to false, but if true, will convert multiple HTML documents into multiple PDF files, so header/footer text settings can apply to each document versus the combined PDF, which are then merged and then digitally signed. Merging them separately does have a performance cost as it takes longer to convert documents one at a time and merge them. For chromehtmltopdf, this is always 'true' as it doesn't support converting multiple HTML files together.
+* **PdfConverter** defaults to 'wkhtmltopdf' but can be set to 'chromehtmltopdf' to use Chrome headless browser instead.
+* **ShowChromeHeaders** defaults to false to show Chrome standard headers for chromehtmltopdf.
 
 <a name="XML_Digital_Signatures"/>
 
