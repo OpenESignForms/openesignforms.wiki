@@ -499,7 +499,7 @@ systemctl status firewalld
   * `systemctl enable postfix`
   * `systemctl start dovecot`
   * `systemctl enable dovecot`
-  * Here is a sample init script for auto-starting/stopping the application on boot and shutdown (so you can use `service esignforms start` and `service esignforms stop` for example). The latest Red Hat and CentOS has programs named `start` and `stop` so our start/stop scripts are often renamed to `yostart` and `yostop` along with similar changes in their contents in the `bin` subdirectory:
+  * Here is a sample init script for auto-starting/stopping the application on boot and shutdown (so you can use `systemctl start esignforms` and `systemctl stop esignforms` for example). The latest Red Hat and CentOS has programs named `start` and `stop` so our start/stop scripts are often renamed to `yostart` and `yostop` along with similar changes in their contents in the `bin` subdirectory:
 ```
 #!/bin/bash
 #
