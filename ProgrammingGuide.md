@@ -54,7 +54,7 @@
       * [HTTP Send action](#http-send-data-action )
       * [Change tran/party status action](#Change_tran_party_status_action) - Cancel transaction, clear cancel transaction, suspend transaction, resume suspended transaction, skip document, skip document party, skip party, activate party, redo document party, redo party
       * [Show error/message action](#Show_error_message_action)
-      * [PayPal credit card charge action](#paypal-credit-card-charge-action)
+      * [PayPal credit card charge action - PayPal will obsolete this NVP API in January 2027](#paypal-credit-card-charge-action)
       * [Change File field access action](#change-file-field-access-action)
       * [Set/cancel timer action](#Set_cancel_timer_action) - Set timer, cancel timer, cancel all timers
     * [Map report fields](#Map_report_fields)
@@ -1811,7 +1811,7 @@ Click on the **Create new custom logic** button ![](http://open.esignforms.com/i
     * Choose [**HTTP send data**](#http-send-data-action) to send data to another system via HTTP(S) GET/POST.
     * Choose [**Change tran/party status**](#change-tranparty-status-action) to [cancel the transaction](#cancel-transaction-action) now or in the future, [clear a future auto-cancel](#clear-cancel-transaction-action), [suspend a transaction](#suspend-transaction-action), [resume a suspended transaction](#resume-suspended-transaction-action), [skip a party](#skip-party-action) step, [skip a document party](#skip-document-party-action), [skip an entire document](#skip-document-action), or [activate a party](#activate-party-action) out of normal sequence. 
     * Choose [**Show error/message**](#show-errormessage-action) to display a message or report an error to the user (mostly used during the **Party review document** and **Party completed page** events).
-    * Choose [**PayPal credit card charge**](#paypal-credit-card-charge-action) to specify credit card fields in your document that will be submitted to the PayPal DoDirectPayment NVP or PayPal Payflow Pro API for a credit card sale.
+    * Choose [**PayPal credit card charge**](#paypal-credit-card-charge-action) to specify credit card fields in your document that will be submitted to the PayPal DoDirectPayment NVP or PayPal Payflow Pro API for a credit card sale.  PayPal will obsolete this API in January 2027.
     * Choose [**Change File field access**](#change-file-field-access-action) to block or make optional the need for a party to view/download the files associated with this field. Of course, if the party is supposed to upload files, this has no bearing. 
     * Choose [**Set/cancel timer**](#setcancel-timer-action) to [set a new timer](#set-timer-action) that will fire a **Timer expired** event in the future, or to [cancel a previously set timer](#cancel-timer-action). You may also [cancel all timers](#cancel-all-timers-action).  
   * Check **Run before document rules** to make this rule run before the same event triggers document custom logic. This may be necessary for document rules that operate on field values that you wish to prefill from another document first. By default, package custom logic rules run after the document's rules.
@@ -2467,6 +2467,8 @@ _Tip: To save your changes, you will want to click the **Ok** button on the cust
 ### PayPal credit card charge action
 
 When you need to charge a credit card using your PayPal Web Site Pro or Payflow Pro account, use the **PayPal credit card charge** action. Click the **Add PayPal charge** button ![](http://open.esignforms.com/images/HowToGuidesWiki/paypalChargeButton.png) to add a new payment to be charged. Or you can click on a previously created rule to update it.
+
+**PayPal will obsolete the NVP API in January 2027. Consider using PayPal's Smart Payment Buttons (which include standard credit/debit card buttons alongside PayPal/Venmo) that can run a 100% client-side (your HTML documents) integration.**
 
 Use the **Show on failure** option to display a payment error to the party (typically on the package event "Party completed document") so the party can try again rather than have the party be completed for the document.
 
