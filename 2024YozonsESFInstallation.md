@@ -10,7 +10,7 @@
 
 For YozonsESF releases prior to 23.12.15, [please see the prior installation guide using Vaadin 8](https://github.com/OpenESignForms/openesignforms/wiki/InstallationUsingVaadin8-(obsolete)).  
 
-This guide is for YozonsESF releases starting with 23.12.15.
+This guide is for YozonsESF releases starting with 23.12.15.  It is updated for the Java Jakarta Servlet spec as of version 26.3.14, using the Tomcat webapps-javaee folder to allow for migration from javax.servlet to jakarta.servlet of various older libraries as the YozonsESF code base was updated for Jakarta support directly.
 
 These instructions are pretty high level right now, so we'll want to nail it down to a more easily repeatable set of instructions, but we had to start somewhere! 
 
