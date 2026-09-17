@@ -20,9 +20,9 @@ These instructions are pretty high level right now, so we'll want to nail it dow
 
 ## Java 8 development and OpenJDK 14 runtime
 
-Currently, the software is compiled targeting Java 8, but we use the OpenJDK 14 (and later) runtime for deployments.
+Currently, the software is compiled targeting Java 8, but we use the OpenJDK 21 (and later) runtime for deployments.
 
-We start by installing the latest version of [Java 8 SE](http://www.oracle.com/technetwork/java/javase/downloads/) or [OpenJDK 14](https://jdk.java.net) available. OpenJDK 14 is now supported for runtime as well, but is not yet used for development.
+We start by installing the latest version of [Java 8 SE](http://www.oracle.com/technetwork/java/javase/downloads/) or [OpenJDK 21](https://jdk.java.net/archive/) available. OpenJDK 22 is now supported for runtime as well, but is not yet used for development.
 
 If using Java 8, because of the sophisticated encryption we use, you'll need the Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files installed in your `jre/lib/security` folder. Note that encryption entails issues with the U.S. government's misguided and impractical export rules. For Windows, be careful you may have 32-bit and 64-bit JREs installed and you'll want to update both as much depends on which Eclipse uses when it starts Tomcat, or if you run Tomcat directly yourself.  You can download these files from the Java download site (often at the bottom of the page).  The JCE policy files are no longer used if running on Java 9 or later.
 
@@ -32,14 +32,15 @@ You can test as you see fit, but we're basically running the latest releases of 
 
 ## Apache Tomcat
 
-For testing, we generally run Tomcat from Eclipse, so it's best to download and install Tomcat next. The version tested here was 9.0.16.
+For testing, we generally run Tomcat from Eclipse, so it's best to download and install Tomcat next. The version tested here was 10.1.60.
 
 On Tomcat version upgrades, we basically make the following changes on Linux:
   * `profile` - configure the following (only include the debug info if you remotely debug your Tomcat, and your memory values will need to match your server):
 ```
-CATALINA_HOME=~/tomcat/tomcat9.0
+CATALINA_BASE=~/tomcat/base-tomcat10.1   (if you want to keep your conf, keys, logs, temp, webapps and work separate for easier new Tomcat releases)
+CATALINA_HOME=~/tomcat/tomcat10.1
 CATALINA_OPTS="-server -Xms500m -Xmx500m -Desf.deploybase=$ESF_DEPLOYMENT_BASE"
-export CATALINA_HOME CATALINA_OPTS
+export CATALINA_BASE CATALINA_HOME CATALINA_OPTS
 ```
   * `webapps` - Move all webapps except perhaps 'manager' up a subdirectory so that they are no longer deployed. Obviously, we put the Yozons eSignForms webapp here. You can just move them from the prior Tomcat webapps location.
 ```
@@ -58,32 +59,22 @@ export CATALINA_HOME CATALINA_OPTS
   <role rolename="manager-gui"/>
   <user username="admin" password="PUT-SECURE-PASSWORD-HERE" roles="manager-gui"/>
 ```
-  * `conf/server.xml` - You can set up as you need, such as if you have an Apache HTTPD server front-end and use the APR, but for a simple stand-alone Tomcat, we make the following changes. Under the "Catalina" `<Service>` entry (of course, if you have SSL, you want to point to your keystore and its password). We also comment our the AJP Connector on port 8009, but you may need it if you put HTTP in front:
+  * `conf/server.xml` - You can set up as you need, such as if you have an Apache HTTPD server front-end and use the APR, but for a simple stand-alone Tomcat, we make the following changes. Under the "Catalina" `<Service>` entry (of course, if you have SSL, you want to point to your keystore and its password).
 ```xml
     <Connector port="8080" protocol="HTTP/1.1"
                connectionTimeout="20000" acceptorThreadCount="2" URIEncoding="UTF-8" redirectPort="443" />
 
-    <Connector port="8443" protocol="HTTP/1.1" SSLEnabled="true" scheme="https" secure="true" maxThreads="200"
-               connectionTimeout="20000" acceptorThreadCount="2" URIEncoding="UTF-8" maxPostSize="10485760"
-               compression="on" compressibleMimeType="text/html,text/css,text/xml,text/plain,application/xml,application/json,application/javascript,application/pdf">
-        <SSLHostConfig certificateVerification="none" protocols="TLSv1.2,TLSv1.3" honorCipherOrder="true"
-                       ciphers="TLS_AES_128_GCM_SHA256,
+    <Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol" SSLEnabled="true" scheme="https" secure="true" maxThreads="200"
+               connectionTimeout="20000" maxPostSize="64000000" maxSwallowSize="10485760" maxPartCount="1000"
+               maxParameterCount="1000" TLS_AES_128_GCM_SHA256,
 TLS_AES_256_GCM_SHA384,
 TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
 TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,
-TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256,
-TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384,
 TLS_DHE_RSA_WITH_AES_128_GCM_SHA256,
-TLS_DHE_RSA_WITH_AES_256_GCM_SHA384,
-TLS_DHE_RSA_WITH_AES_128_CBC_SHA256,
-TLS_DHE_RSA_WITH_AES_256_CBC_SHA256">
+TLS_DHE_RSA_WITH_AES_256_GCM_SHA384">
             <Certificate certificateKeystoreFile="keys/mytomcatkeystore" certificateKeystorePassword="PUT-KEYSTORE-PASSWORD-HERE" type="RSA" />
         </SSLHostConfig>
     </Connector>
-
-<!--
-    <Connector port="8009" protocol="AJP/1.3" redirectPort="8443" />
--->
 ```
   * If your esign server will accept large API requests to submit data, generally this only occurs if receiving big files as named params, you can increase Tomcat's ability to process them by adding the following option to your Connector:  
       `maxPostSize="10485760"`  
@@ -111,9 +102,9 @@ You are free to setup Tomcat's keystore for HTTPS/SSL using any standard scheme.
 
 ## Eclipse
 
-Install the latest version of [Eclipse IDE for Java EE](http://www.eclipse.org) developers.  The version tested here is 2019-03 (4.11.0).
+Install the latest version of [Eclipse IDE for Java EE](http://www.eclipse.org) developers.  The version tested here is 2026-03 (4.39.0).
 
-We find that for debugging on your local computer, it's nice to be able to make changes without having the webapp reload, which you can often do because of the hotspot code changes Java allows.  Open the view "Servers" -- if the "tab" is not shown at the bottom of your edit area along with Problems, Console, Error, History, etc., you can use the Window->Show View->Other to pick Server->Servers.  If no servers appear, right-click New->Server; then choose Apache->Tomcat v9.0 Server, click Next and choose the location where you installed Tomcat (i.e. something like C:\apache-tomcat-9.0.16). Double-click your server (named Tomcat v9.0 Server at localhost or whatever version you are using) so you display the Overview and Modules "tabs". Click on Modules, then for your project (/Yozons-eSignFormsVaadin8 for us -- see below for downloading the project code first) click the Edit button to uncheck the 'Auto reloading enabled'. 
+We find that for debugging on your local computer, it's nice to be able to make changes without having the webapp reload, which you can often do because of the hotspot code changes Java allows.  Open the view "Servers" -- if the "tab" is not shown at the bottom of your edit area along with Problems, Console, Error, History, etc., you can use the Window->Show View->Other to pick Server->Servers.  If no servers appear, right-click New->Server; then choose Apache->Tomcat v10.0 Server, click Next and choose the location where you installed Tomcat (i.e. something like C:\apache-tomcat-10.0). Double-click your server (named Tomcat v10.0 Server at localhost or whatever version you are using) so you display the Overview and Modules "tabs". Click on Modules, then for your project (/Yozons-eSignFormsVaadin8 for us -- see below for downloading the project code first) click the Edit button to uncheck the 'Auto reloading enabled'. 
 
 Using the same Servers configuration, we make the following changes:
 
@@ -128,7 +119,7 @@ _Tip: For production deployments, you will not use Eclipse and you won't run Tom
 
 ## Building Yozons eSignForms Using Eclipse
 
-Create the Vaadin Eclipse project by downloading the code from CVS, project Yozons-eSignFormsVaadin8.
+Create the Vaadin Eclipse project by downloading the code from GIT, project Yozons-eSignFormsVaadin8Jakarta.
 
 ## Passwords
 
@@ -140,7 +131,9 @@ yozonsesignforms.properties - Sets the two boot passwords to 'test1' and 'test2'
 
 connectionpools.properties - Sets the database user and password for each deployment. The default user and password is the same for both: esignforms
 
-log4j.properties - Be sure to fix up the location where to store the log files for your deployment, such as `log4j.appender.ROOTLOG.File=${esf.deploybase}/deployid/archive/logs/esf.log`
+log4j2.xml - Be sure to fix up the location where to store the log files for your deployment, such as 
+`<RollingFile name="ESFLOG" fileName="${sys:esf.deploybase}/demo/archive/logs/esf.log" append="true"
+    filePattern="${sys:esf.deploybase}/demo/archive/logs/esf-%d{yyyy-MM-dd-HH-mm-ss}.log">`
 
 _Remember, in production, you never want to use such passwords._
 
@@ -148,7 +141,7 @@ In Linux, often the IP address 127.0.0.1 is mapped to `localhost.localdomain` as
 
 ## Database using PostgreSQL
 
-Install PostgreSQL 13 per its usual mechanisms. The version tested here was 13.3.
+Install PostgreSQL 13 per its usual mechanisms. The version tested here was 13.23.
 
 It's just a convention, but we use the DB role 'esignforms' for our admin account, and each 'deployment' (a customer system that has its own webapp and database on the server) uses a roughly 5 character unique name (longer/shorter deployids can be used) that is used as that application's DB role/user.  The name is also the base name in the deployment folder for its database tables, log files, etc.  Its base directory is set in 'profile' environment variable `ESF_DEPLOYMENT_BASE`.
 
@@ -176,11 +169,11 @@ To create a DB, use (if you deploy your webapp in ROOT, use ROOT as the WEBAPPNA
   ./rundbsetup WEBAPPNAME
   or
   In Eclipse, create a Java Application (debug configuration) for 'DbSetup' like below and then run it:
-    Project: Yozons-eSignFormsVaadin8
+    Project: Yozons-eSignFormsVaadin8Jakarta
     Main class: com.esignforms.yozons.db.tools.DbSetup
-    Program Arguments: Yozons-eSignFormsVaadin8
+    Program Arguments: Yozons-eSignFormsVaadin8Jakarta
     VM Arguments: -Xmx512m -Desf.deploybase=C:\deployments
-    Working directory: C:\project\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\Yozons-eSignFormsVaadin8\
+    Working directory: C:\project\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\Yozons-eSignFormsVaadin8Jakarta\
 
     (Obviously, you'll need to tweak any of the specific locations/names to match your environment.)
     
@@ -361,9 +354,9 @@ For Linux deployment servers, we use a layout like this in the home directory fo
   * `~/bashrc` and `profile` are here; tweak as necessary for your setup.  
   * `~/bin` contains our shell scripts.  Add wherever you install these to your `.bash_profile` PATH.
   * `~/deployments` contains the `template` folder hierarchy and is used to store the PostgreSQL database per web app deployment (via PostgreSQL's tablespace directive).  This folder is set as the ESF_DEPLOYMENT_BASE environment variable setup in the 'profile' file.  Permissions on this folder and all subfolders is typically 075.
-  * `~/java` is where we install our OpenJDK 17, and we create a softlink of that to 'jdk17' which is referenced in the `profile`. This allows updates to Java by changing where the softlink points. (i.e. `ln -s jdk-17 jdk17`)
-  * `~/postgresql` contains the location where PostgreSQL is installed. It has folders like `bin`, `data13` (where the main db is stored, but each web app's tablespace puts those databases in the `deployments` folder), `ddl`, `logs`, `pg13` (where PostgreSQL installs to) and `postgresql-13.3` (were we unzipped PostgreSQL and compiled it).
-  * `~/tomcat` where we unzipped Tomcat into a folder like apache-tomcat-9.0.83, and then we create a softlink from that version to `tomcat9.0` which is referenced in the `profile` script. (i.e. `ln -s apache-tomcat-9.0.83 tomcat9.0`). The 'profile' script also sets Tomcat's CATALINA_OPTS variable used when starting Java for Tomcat.
+  * `~/java` is where we install our OpenJDK 22, and we create a softlink of that to 'jdk22' which is referenced in the `profile`. This allows updates to Java by changing where the softlink points. (i.e. `ln -s jdk-22 jdk22`)
+  * `~/postgresql` contains the location where PostgreSQL is installed. It has folders like `bin`, `data13` (where the main db is stored, but each web app's tablespace puts those databases in the `deployments` folder), `ddl`, `logs`, `pg13` (where PostgreSQL installs to) and `postgresql-13.23` (were we unzipped PostgreSQL and compiled it).
+  * `~/tomcat` where we unzipped Tomcat into a folder like apache-tomcat-10.1.60, and then we create a softlink from that version to `tomcat10.1` which is referenced in the `profile` script. (i.e. `ln -s apache-tomcat-10.1.60 tomcat10.1`). The 'profile' script also sets Tomcat's CATALINA_OPTS variable used when starting Java for Tomcat.
   * `~/wk0.12.6.1-2.almalinux9` which contains the code to [wkhtmltopdf generate PDFs from HTML]. We then create a softlink of the executable to our `bin` with something like `ln -s ../wk0.12.6.1-2.almalinux9/usr/local/bin/wkhtmltopdf wkhtmltopdf` (command run from the `bin` directory).  If you use the RPM installs, you should be good to go as long as /usr/local/bin is in your PATH.
   * After you update your profile and the rest, be sure to include `. profile` in your `.bash_profile` and `. bashrc` in your `.bash_rc` file (or put both dot commands in your .bash_profile like we generally do), and if not already done, ensure that your '~/bin' is in your PATH, so `.bash_profile` looks something like:
     ```
@@ -428,14 +421,14 @@ As `esignforms` do:
   * `chmod 600 authorized_keys`
   * For compiling PostgreSQL, we use this configure commands:
 ```
-    cd ~/postgresql/postgresql-13.3
+    cd ~/postgresql/postgresql-13.23
     ./configure --prefix=/home/esignforms/postgresql/pg13 --with-pam
     gmake
     gmake install
     cd contrib/vacuumlo
     gmake
     cp -p vacuumlo ../../../bin/
-    cd ../pg_standby
+    cd ../pg_standby     (only required if using DB replication for a warm standby server)
     gmake
     cp -p pg_standby ../../../bin/
     cd ~/postgresql
