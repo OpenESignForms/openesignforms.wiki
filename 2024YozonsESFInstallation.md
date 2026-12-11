@@ -37,6 +37,8 @@ For testing, we generally run Tomcat from Eclipse, so it's best to download and 
 On Tomcat version upgrades, we basically make the following changes on Linux:
   * `profile` - configure the following (only include the debug info if you remotely debug your Tomcat, and your memory values will need to match your server):
 ```
+LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib64
+export LD_LIBRARY_PATH
 CATALINA_BASE=~/tomcat/base-tomcat10.1   (if you want to keep your conf, keys, logs, temp, webapps and work separate for easier new Tomcat releases)
 CATALINA_HOME=~/tomcat/tomcat10.1
 CATALINA_OPTS="-server -Xms500m -Xmx500m -Desf.deploybase=$ESF_DEPLOYMENT_BASE"
@@ -64,16 +66,22 @@ export CATALINA_BASE CATALINA_HOME CATALINA_OPTS
     <Connector port="8080" protocol="HTTP/1.1"
                connectionTimeout="20000" acceptorThreadCount="2" URIEncoding="UTF-8" redirectPort="443" />
 
-    <Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol" SSLEnabled="true" scheme="https" secure="true" maxThreads="200"
-               connectionTimeout="20000" maxPostSize="64000000" maxSwallowSize="10485760" maxPartCount="1000"
-               maxParameterCount="1000" TLS_AES_128_GCM_SHA256,
-TLS_AES_256_GCM_SHA384,
-TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
-TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,
-TLS_DHE_RSA_WITH_AES_128_GCM_SHA256,
-TLS_DHE_RSA_WITH_AES_256_GCM_SHA384">
-            <Certificate certificateKeystoreFile="keys/mytomcatkeystore" certificateKeystorePassword="PUT-KEYSTORE-PASSWORD-HERE" type="RSA" />
-        </SSLHostConfig>
+    <Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol"
+           sslImplementationName="org.apache.tomcat.util.net.openssl.OpenSSLImplementation"
+           SSLEnabled="true" scheme="https" secure="true"
+           maxThreads="200" connectionTimeout="20000" maxPostSize="64000000" maxSwallowSize="6400000" maxPartCount="1000"
+           compression="on" compressibleMimeType="text/html,text/css,text/plain,text/xml,application/xml,application/json,text/javascript,application/javascript,application/pdf"
+           maxParameterCount="1000">
+      <UpgradeProtocol className="org.apache.coyote.http2.Http2Protocol" />
+      <SSLHostConfig protocols="+TLSv1.2,+TLSv1.3"
+                     honorCipherOrder="true"
+	             groups="X25519MLKEM768,secp256r1,secp384r1"
+                     ciphers="ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:!aNULL:!eNULL:!DES:!RC4:!3DES:!MD5:!PSK:!SRP:!CAMELLIA">
+      <Certificate certificateKeyFile="/home/esignforms/certs/open.esignforms.com/privkey.pem"
+                   certificateFile="/home/esignforms/certs/open.esignforms.com/cert.pem"
+	           certificateChainFile="/home/esignforms/certs/open.esignforms.com/chain.pem"
+                   type="EC" />
+      </SSLHostConfig>
     </Connector>
 ```
   * If your esign server will accept large API requests to submit data, generally this only occurs if receiving big files as named params, you can increase Tomcat's ability to process them by adding the following option to your Connector:  
@@ -380,7 +388,7 @@ As `root` do the following on your new Linux instance:
   * `passwd root`  (be sure to set good passwords)
   * `passwd esignforms`  (be sure to set good passwords)
   * `yum update`  (to ensure you are up-to-date with everything)
-  * `yum install dos2unix dovecot firewalld cpp gcc gcc-c++ glibc-devel lynx make ncurses-devel pam-devel postfix python readline-devel zlib-devel`
+  * `yum install dos2unix dovecot firewalld cpp gcc gcc-c++ glibc-devel lynx make ncurses-devel pam-devel postfix python readline-devel tomcat=native zlib-devel`
   * Also for scripts: `yum install bind-utils bzip2 chrony gpg lftp libgcc mailx mutt ncurses openssl pam readline rsync telnet traceroute unzip wget zip zlib`
   * For Amazon Linux 2023 'cron' ability:
     * `yum install cronie`
