@@ -362,7 +362,6 @@ For Linux deployment servers, we use a layout like this in the home directory fo
   * `~/bashrc` and `profile` are here; tweak as necessary for your setup.  
   * `~/bin` contains our shell scripts.  Add wherever you install these to your `.bash_profile` PATH.
   * `~/deployments` contains the `template` folder hierarchy and is used to store the PostgreSQL database per web app deployment (via PostgreSQL's tablespace directive).  This folder is set as the ESF_DEPLOYMENT_BASE environment variable setup in the 'profile' file.  Permissions on this folder and all subfolders is typically 075.
-  * `~/java` is where we install our OpenJDK 22, and we create a softlink of that to 'jdk22' which is referenced in the `profile`. This allows updates to Java by changing where the softlink points. (i.e. `ln -s jdk-22 jdk22`)
   * `~/postgresql` contains the location where PostgreSQL is installed. It has folders like `bin`, `data13` (where the main db is stored, but each web app's tablespace puts those databases in the `deployments` folder), `ddl`, `logs`, `pg13` (where PostgreSQL installs to) and `postgresql-13.23` (were we unzipped PostgreSQL and compiled it).
   * `~/tomcat` where we unzipped Tomcat into a folder like apache-tomcat-10.1.60, and then we create a softlink from that version to `tomcat10.1` which is referenced in the `profile` script. (i.e. `ln -s apache-tomcat-10.1.60 tomcat10.1`). The 'profile' script also sets Tomcat's CATALINA_OPTS variable used when starting Java for Tomcat.
   * `~/wk0.12.6.1-2.almalinux9` which contains the code to [wkhtmltopdf generate PDFs from HTML]. We then create a softlink of the executable to our `bin` with something like `ln -s ../wk0.12.6.1-2.almalinux9/usr/local/bin/wkhtmltopdf wkhtmltopdf` (command run from the `bin` directory).  If you use the RPM installs, you should be good to go as long as /usr/local/bin is in your PATH.
@@ -388,7 +387,7 @@ As `root` do the following on your new Linux instance:
   * `passwd root`  (be sure to set good passwords)
   * `passwd esignforms`  (be sure to set good passwords)
   * `yum update`  (to ensure you are up-to-date with everything)
-  * `yum install dos2unix dovecot firewalld cpp gcc gcc-c++ glibc-devel lynx make ncurses-devel pam-devel postfix python readline-devel tomcat=native zlib-devel`
+  * `yum install dos2unix dovecot firewalld cpp gcc gcc-c++ glibc-devel java-21-amazon-corretto-devel.x86_64 lynx make ncurses-devel pam-devel postfix python readline-devel tomcat=native zlib-devel`
   * Also for scripts: `yum install bind-utils bzip2 chrony gpg lftp libgcc mailx mutt ncurses openssl pam readline rsync telnet traceroute unzip wget zip zlib`
   * For Amazon Linux 2023 'cron' ability:
     * `yum install cronie`
